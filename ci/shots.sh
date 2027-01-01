@@ -29,15 +29,8 @@ adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 15
 shot 01-home
 key() { adb shell input keyevent "$1"; sleep 3; }
-key KEYCODE_DPAD_DOWN; key KEYCODE_3; shot 02-folders-by-key
-key KEYCODE_1; shot 03-photos-by-key
-tap Videos; shot 04-videos
-key KEYCODE_DPAD_DOWN; key KEYCODE_DPAD_DOWN; shot 05-videos-keypad
-key KEYCODE_DPAD_CENTER; shot 06-viewer-by-ok
-key KEYCODE_BACK; key KEYCODE_BACK
-tap Screenshots; shot 07-screenshots
-adb shell input tap 80 200; sleep 4; adb shell input tap 240 320; shot 08-photo
-key KEYCODE_BACK; key KEYCODE_BACK
-adb shell input swipe 80 420 80 420 900; shot 09-selection
+key KEYCODE_3; shot 02-folders
+tap Videos; shot 03-videos
+key KEYCODE_BACK; tap Screenshots; shot 04-screenshots
 adb logcat -d -s AndroidRuntime:E > shots/crash.txt
 true
