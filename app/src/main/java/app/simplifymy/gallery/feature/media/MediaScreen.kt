@@ -1,5 +1,17 @@
 package app.simplifymy.gallery.feature.media
 
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.nativeKeyEvent
+import app.simplifymy.gallery.core.model.VIDEOS_BUCKET_ID
+import app.simplifymy.gallery.core.model.SCREENSHOTS_BUCKET_ID
 import app.simplifymy.gallery.core.model.fits
 import app.simplifymy.gallery.feature.viewer.MetadataEditor
 import app.simplifymy.gallery.R
@@ -125,6 +137,8 @@ fun MediaScreen(
     onPick: (List<Medium>) -> Unit = {},
     viewedId: Long? = null,
     onViewedShown: () -> Unit = {},
+    home: (@Composable () -> Unit)? = null,
+    onSelecting: (Boolean) -> Unit = {},
     viewModel: MediaViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -135,6 +149,8 @@ fun MediaScreen(
     BackHandler(enabled = state.selecting && state.target == null, onBack = viewModel::clearSelection)
 
     val overlay = state.settings.overlayUi
+    val leading = if (home == null) 0 else 1
+    LaunchedEffect(state.selecting) { onSelecting(state.selecting) }
     val gridState = rememberLazyGridState()
     var barHeight by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
@@ -195,7 +211,8 @@ fun MediaScreen(
     LaunchedEffect(viewedId, state.items.isNotEmpty()) {
         val id = viewedId ?: return@LaunchedEffect
         if (state.items.isEmpty()) return@LaunchedEffect
-        val index = state.items.indexOfFirst { (it as? GridItem.Item)?.medium?.id == id }
+        val found = state.items.indexOfFirst { (it as? GridItem.Item)?.medium?.id == id }
+        val index = if (found < 0) found else found + leading
         val layout = gridState.layoutInfo
         val shown = layout.visibleItemsInfo.any {
             it.index == index && it.offset.y >= layout.viewportStartOffset && it.offset.y + it.size.height <= layout.viewportEndOffset
@@ -225,10 +242,30 @@ fun MediaScreen(
                     else -> viewModel::selectAll
                 },
             )
+        } else if (home != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 13.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.app_name),
+                    style = GalleryTheme.type.display,
+                    color = colors.text,
+                    modifier = Modifier.weight(1f),
+                )
+                OverflowMenu { dismiss ->
+                    MenuEntry(stringResource(R.string.action_search)) { dismiss(); onOpenSearch() }
+                    MenuEntry(stringResource(R.string.menu_refresh)) { dismiss(); viewModel.refresh() }
+                    MenuEntry(stringResource(R.string.menu_sort_layout)) { dismiss(); arranging = true }
+                    MenuEntry(stringResource(R.string.menu_settings)) { dismiss(); onOpenSettings() }
+                }
+            }
         } else {
             BrowseBar(
                 title = state.title,
-                subtitle = stringResource(
+                subtitle = if (viewModel.bucketId == VIDEOS_BUCKET_ID || viewModel.bucketId == SCREENSHOTS_BUCKET_ID) {
+                    stringResource(R.string.from_all_folders, formatCount(state.totalCount))
+                } else stringResource(
                     R.string.media_summary,
                     formatCount(state.totalCount),
                     formatSize(state.totalSize),
@@ -314,6 +351,9 @@ fun MediaScreen(
                 horizontalArrangement = Arrangement.spacedBy(state.settings.thumbnailSpacing.gap),
                 verticalArrangement = Arrangement.spacedBy(state.settings.thumbnailSpacing.gap),
             ) {
+                if (home != null) {
+                    item(key = "strip", span = { GridItemSpan(maxLineSpan) }) { home() }
+                }
                 items(
                     count = state.items.size,
                     key = { index -> state.items[index].key },
@@ -335,7 +375,7 @@ fun MediaScreen(
                 }
             }
 
-            if (state.settings.fastScroll) {
+            if (state.settings.fastScroll && home == null) {
                 FastScroller(
                     grid = gridState,
                     rows = rows,
@@ -525,14 +565,12 @@ private fun headerLabel(header: GridItem.Header): String {
 @Composable
 private fun GroupHeader(header: GridItem.Header) {
     val label = headerLabel(header)
-    Row(
-        modifier = Modifier.padding(start = 13.dp, top = 14.dp, bottom = 2.dp),
-        verticalAlignment = Alignment.Bottom,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.base),
-    ) {
-        Text(label, style = GalleryTheme.type.label, color = GalleryTheme.colors.text)
-        Text(formatCount(header.count), style = GalleryTheme.type.meta, color = GalleryTheme.colors.textFaint)
-    }
+    Text(
+        label,
+        style = GalleryTheme.type.title,
+        color = GalleryTheme.colors.text,
+        modifier = Modifier.padding(start = 12.dp, top = 12.dp, bottom = 7.dp),
+    )
 }
 
 @Composable
@@ -546,10 +584,34 @@ internal fun MediaTile(
     onHold: () -> Unit,
 ) {
     val colors = GalleryTheme.colors
+    val interactions = remember { MutableInteractionSource() }
+    // Keypad only. Touch is handled by the grid, which also does drag selection.
+    var keyDown by remember { mutableStateOf(false) }
+    var keyHeld by remember { mutableStateOf(false) }
     Box(
         modifier = Modifier
             .aspectRatio(1f)
-            .background(if (selected) colors.accent else Color.Transparent, RoundedCornerShape(4.dp))
+            .background(if (selected) colors.accent else Color.Transparent)
+            .onKeyEvent { event ->
+                if (event.key != Key.DirectionCenter && event.key != Key.Enter && event.key != Key.NumPadEnter) {
+                    return@onKeyEvent false
+                }
+                if (event.type == KeyEventType.KeyDown) {
+                    if (event.nativeKeyEvent.repeatCount == 0) {
+                        keyDown = true
+                        keyHeld = false
+                    } else if (keyDown && !keyHeld) {
+                        keyHeld = true
+                        onHold()
+                    }
+                } else if (event.type == KeyEventType.KeyUp) {
+                    if (keyDown && !keyHeld) onTap()
+                    keyDown = false
+                }
+                true
+            }
+            .focusable(interactionSource = interactions)
+            .indication(interactions, LocalIndication.current)
             .semantics(mergeDescendants = true) {
                 this.selected = selected
                 onClick { onTap(); true }
@@ -563,23 +625,21 @@ internal fun MediaTile(
             modifier = Modifier.fillMaxSize().then(if (selected) Modifier.padding(SELECTION_BORDER) else Modifier),
         )
         if (medium.type == MediaType.Video && showDuration) {
-            Text(
-                formatDuration(medium.durationMs),
-                style = GalleryTheme.type.meta,
-                color = Color(0xFFEDEDEF),
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(5.dp)
-                    .background(Color(0x990B0B0C), RoundedCornerShape(2.dp))
-                    .padding(horizontal = 4.dp),
-            )
+            Row(
+                modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).background(Color(0x99000000)).padding(horizontal = 3.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                Text(formatDuration(medium.durationMs), style = GalleryTheme.type.meta, color = colors.text)
+                Icon(GalleryIcons.Play, contentDescription = null, tint = colors.text, modifier = Modifier.size(9.dp))
+            }
         }
         if (medium.isFavorite) {
             Icon(
                 GalleryIcons.Heart,
                 contentDescription = null,
-                tint = Color(0xFFEDEDEF),
-                modifier = Modifier.align(Alignment.TopEnd).padding(5.dp).size(12.dp),
+                tint = Color.White,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(5.dp).size(12.dp),
             )
         }
         if (selected) {

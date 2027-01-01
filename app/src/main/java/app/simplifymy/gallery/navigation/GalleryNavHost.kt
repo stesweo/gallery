@@ -22,7 +22,7 @@ import app.simplifymy.gallery.feature.editor.EditorScreen
 import app.simplifymy.gallery.feature.editor.VideoEditorScreen
 import app.simplifymy.gallery.core.model.MediaType
 import app.simplifymy.gallery.core.model.RECENT_BUCKET_ID
-import app.simplifymy.gallery.feature.folders.FoldersScreen
+import app.simplifymy.gallery.feature.home.HomeScreen
 import app.simplifymy.gallery.core.model.MediaFilter
 import app.simplifymy.gallery.core.model.Medium
 import app.simplifymy.gallery.feature.media.MediaScreen
@@ -118,15 +118,22 @@ fun GalleryNavHost(
         enterTransition = { EnterTransition.None },
         exitTransition = { ExitTransition.None },
     ) {
-        composable<Folders> {
-            FoldersScreen(
-                onOpenFolder = { navController.navigate(Media(it.bucketId, it.name, only = pick?.filter)) },
+        composable<Folders> { entry ->
+            val viewed by entry.savedStateHandle.getStateFlow<Long?>(VIEWED_MEDIUM, null).collectAsStateWithLifecycle()
+            HomeScreen(
+                onOpenFolder = { bucketId, name -> navController.navigate(Media(bucketId, name, only = pick?.filter)) },
                 onNewFolder = { name, path -> navController.navigate(Media(RECENT_BUCKET_ID, name, path)) },
+                onOpenMedium = { navController.navigate(Viewer(RECENT_BUCKET_ID, it.id)) },
+                onEdit = openEditor,
                 onOpenSearch = { openSearch() },
                 onOpenSettings = { openSettings() },
                 onOpenIgnored = { navController.navigate(IgnoredFolders) },
                 onOpenTrash = { navController.navigate(Trash) },
                 onOpenPrivate = { navController.navigate(PrivateFolders) },
+                pick = pick,
+                onPick = onPick,
+                viewedId = viewed,
+                onViewedShown = { entry.savedStateHandle[VIEWED_MEDIUM] = null },
             )
         }
         composable<PrivateFolders> {

@@ -1,5 +1,12 @@
 package app.simplifymy.gallery.feature.folders
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.vector.ImageVector
+import app.simplifymy.gallery.ui.theme.ControlRadius
 import android.app.Activity
 import app.simplifymy.gallery.R
 import androidx.compose.ui.res.stringResource
@@ -94,6 +101,9 @@ fun FoldersScreen(
     onOpenIgnored: () -> Unit,
     onOpenTrash: () -> Unit,
     onOpenPrivate: () -> Unit,
+    tab: Boolean = false,
+    onOpenFavourites: () -> Unit = {},
+    onSelecting: (Boolean) -> Unit = {},
     viewModel: FoldersViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -108,7 +118,8 @@ fun FoldersScreen(
     var sortingOpen by remember { mutableStateOf(false) }
     val labelled = state.settings.showFolderNames
     val below = state.settings.detailsPlacement == DetailsPlacement.Below
-    val gap = state.settings.thumbnailSpacing.gap
+    val gap = if (tab) 12.dp else state.settings.thumbnailSpacing.gap
+    LaunchedEffect(state.selecting) { onSelecting(state.selecting) }
     val captioned = labelled || state.settings.showFolderDetails
 
     val overlay = state.settings.overlayUi
@@ -125,6 +136,19 @@ fun FoldersScreen(
     val pinch = rememberPinchColumns(state.settings.folderColumns, FOLDER_COLUMN_RANGE, viewModel::setColumns)
     val density = LocalDensity.current
     val scrolled by remember { derivedStateOf { gridState.canScrollBackward } }
+
+    val menuEntries: @Composable (() -> Unit) -> Unit = { dismiss ->
+                MenuEntry(stringResource(R.string.files_new_folder)) { dismiss(); creating = true }
+                MenuEntry(stringResource(R.string.menu_sort_layout)) { dismiss(); sortingOpen = true }
+                if (state.settings.folderSorting.key == FolderSortKey.Custom) {
+                    MenuEntry(stringResource(R.string.menu_arrange_folders)) { dismiss(); arrange() }
+                }
+                MenuEntry(stringResource(R.string.menu_show), value = stringResource(state.settings.mediaFilter.labelRes)) { viewModel.cycleFilter() }
+                MenuEntry(stringResource(R.string.setting_ignored)) { dismiss(); onOpenIgnored() }
+                MenuEntry(stringResource(R.string.vault_title)) { dismiss(); onOpenPrivate() }
+                MenuEntry(stringResource(R.string.trash_title)) { dismiss(); onOpenTrash() }
+                MenuEntry(stringResource(R.string.menu_settings)) { dismiss(); onOpenSettings() }
+    }
 
     val bar: @Composable () -> Unit = {
         if (arrangement.active) {
@@ -182,7 +206,7 @@ fun FoldersScreen(
                     modifier = Modifier.island(overlay).clickable(onClick = viewModel::selectAll).padding(8.dp),
                 )
             }
-        } else Row(
+        } else if (!tab) Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = Spacing.screen, end = 14.dp, top = islandGap(overlay), bottom = 16.dp),
@@ -202,18 +226,7 @@ fun FoldersScreen(
                 modifier = Modifier.island(overlay),
                 label = stringResource(R.string.action_search),
             )
-            OverflowMenu(Modifier.island(overlay)) { dismiss ->
-                MenuEntry(stringResource(R.string.files_new_folder)) { dismiss(); creating = true }
-                MenuEntry(stringResource(R.string.menu_sort_layout)) { dismiss(); sortingOpen = true }
-                if (state.settings.folderSorting.key == FolderSortKey.Custom) {
-                    MenuEntry(stringResource(R.string.menu_arrange_folders)) { dismiss(); arrange() }
-                }
-                MenuEntry(stringResource(R.string.menu_show), value = stringResource(state.settings.mediaFilter.labelRes)) { viewModel.cycleFilter() }
-                MenuEntry(stringResource(R.string.setting_ignored)) { dismiss(); onOpenIgnored() }
-                MenuEntry(stringResource(R.string.vault_title)) { dismiss(); onOpenPrivate() }
-                MenuEntry(stringResource(R.string.trash_title)) { dismiss(); onOpenTrash() }
-                MenuEntry(stringResource(R.string.menu_settings)) { dismiss(); onOpenSettings() }
-            }
+            OverflowMenu(Modifier.island(overlay)) { dismiss -> menuEntries(dismiss) }
         }
     }
 
@@ -241,8 +254,45 @@ fun FoldersScreen(
                 modifier = Modifier.fillMaxSize().pinchColumns(pinch).arrangeable(arrangement, viewModel::arrange),
                 contentPadding = PaddingValues(start = gap, end = gap, top = if (overlay) barHeight else 0.dp),
                 horizontalArrangement = Arrangement.spacedBy(gap),
-                verticalArrangement = Arrangement.spacedBy(if (captioned && below) gap + 14.dp else gap),
+                verticalArrangement = Arrangement.spacedBy(if (captioned && below && !tab) gap + 14.dp else gap),
             ) {
+                if (tab && !arrangement.active) {
+                    item(key = "shortcuts", span = { GridItemSpan(maxLineSpan) }) {
+                        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Shortcut(GalleryIcons.Heart, stringResource(R.string.folder_favourites), onOpenFavourites, Modifier.weight(1f))
+                            Shortcut(GalleryIcons.Trash, stringResource(R.string.trash_title), onOpenTrash, Modifier.weight(1f))
+                        }
+                    }
+                    item(key = "heading", span = { GridItemSpan(maxLineSpan) }) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                stringResource(R.string.tab_folders),
+                                style = GalleryTheme.type.title,
+                                color = colors.text,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Row(
+                                modifier = Modifier.clickable { sortingOpen = true }.padding(8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    stringResource(state.settings.folderSorting.key.labelRes),
+                                    style = GalleryTheme.type.label,
+                                    color = colors.textMuted,
+                                )
+                                Icon(
+                                    GalleryIcons.SortDescending,
+                                    contentDescription = null,
+                                    tint = colors.textMuted,
+                                    modifier = Modifier
+                                        .rotate(if (state.settings.folderSorting.descending) 0f else 180f)
+                                        .iconSize(16.dp),
+                                )
+                            }
+                            OverflowMenu { dismiss -> menuEntries(dismiss) }
+                        }
+                    }
+                }
                 items(folders, key = { it.bucketId }) { folder ->
                     val lifted = folder.bucketId == arrangement.dragged
                     FolderCard(
@@ -363,6 +413,23 @@ fun FoldersScreen(
 }
 
 @Composable
+private fun Shortcut(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier) {
+    val colors = GalleryTheme.colors
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(ControlRadius))
+            .background(colors.surface)
+            .clickable(onClick = onClick)
+            .height(42.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    ) {
+        Icon(icon, contentDescription = null, tint = colors.text, modifier = Modifier.iconSize(18.dp))
+        Text(label, style = GalleryTheme.type.body, color = colors.text)
+    }
+}
+
+@Composable
 private fun FolderCard(
     modifier: Modifier,
     arranging: Boolean,
@@ -460,7 +527,7 @@ private fun Caption(
         }
         if (showDetails) {
             Text(
-                "${formatCount(folder.itemCount)} · ${formatSize(folder.size)}",
+                stringResource(R.string.media_summary, formatCount(folder.itemCount), formatSize(folder.size)),
                 style = GalleryTheme.type.meta,
                 color = secondary,
                 maxLines = 1,

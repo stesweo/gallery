@@ -1,5 +1,8 @@
 package app.simplifymy.gallery.core.data
 
+import app.simplifymy.gallery.core.model.VIDEOS_BUCKET_ID
+import app.simplifymy.gallery.core.model.SCREENSHOTS_BUCKET_ID
+import app.simplifymy.gallery.core.model.FAVOURITES_BUCKET_ID
 import android.net.Uri
 
 import app.simplifymy.gallery.core.database.FavoriteDao
@@ -102,8 +105,13 @@ class MediaRepository @Inject constructor(
 
     suspend fun resetFolderView(bucketId: Long) = views.delete(bucketId)
 
-    fun mediaIn(bucketId: Long, filter: MediaFilter): Flow<List<Medium>> =
-        (if (bucketId == RECENT_BUCKET_ID) media.recent(filter.types) else media.mediaIn(bucketId, filter.types)).withFavorites()
+    fun mediaIn(bucketId: Long, filter: MediaFilter): Flow<List<Medium>> = when (bucketId) {
+        RECENT_BUCKET_ID -> media.recent(filter.types)
+        VIDEOS_BUCKET_ID -> media.videos(filter.types)
+        SCREENSHOTS_BUCKET_ID -> media.screenshots(filter.types)
+        FAVOURITES_BUCKET_ID -> media.favoriteMedia(filter.types)
+        else -> media.mediaIn(bucketId, filter.types)
+    }.withFavorites()
 
     fun search(query: String): Flow<List<Medium>> = media.search(query).withFavorites()
 

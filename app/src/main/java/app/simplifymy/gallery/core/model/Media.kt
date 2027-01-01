@@ -51,6 +51,13 @@ data class Place(val path: String, val volume: String = PRIMARY_VOLUME)
 
 const val RECENT_BUCKET_ID = Long.MIN_VALUE
 
+/** Folders made by the app: they gather media from everywhere on the phone. */
+const val VIDEOS_BUCKET_ID = Long.MIN_VALUE + 1
+const val SCREENSHOTS_BUCKET_ID = Long.MIN_VALUE + 2
+const val FAVOURITES_BUCKET_ID = Long.MIN_VALUE + 3
+
+val Long.isVirtualBucket: Boolean get() = this >= Long.MIN_VALUE && this <= FAVOURITES_BUCKET_ID
+
 fun List<Folder>.recent(): Folder? = maxByOrNull(Folder::dateTaken)?.copy(
     bucketId = RECENT_BUCKET_ID,
     name = "",

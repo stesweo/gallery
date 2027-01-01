@@ -46,6 +46,7 @@ fun OverflowMenu(
     content: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
+    OnKeypadKey { event -> event.asksForMenu().also { if (it) open = true } }
     Box(modifier) {
         IconAction(GalleryIcons.More, onClick = { open = true }, label = stringResource(R.string.action_more), tint = tint)
         DropdownMenu(

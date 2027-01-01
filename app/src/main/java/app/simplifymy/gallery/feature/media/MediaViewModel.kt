@@ -1,5 +1,6 @@
 package app.simplifymy.gallery.feature.media
 
+import app.simplifymy.gallery.core.model.isVirtualBucket
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -58,7 +59,9 @@ class MediaViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
-    private val route = savedStateHandle.toRoute<Media>()
+    // The home page shows this model without a route: it is then every photo and video.
+    private val route = if (savedStateHandle.contains("bucketId")) savedStateHandle.toRoute<Media>()
+    else Media(RECENT_BUCKET_ID, "")
     val bucketId: Long get() = route.bucketId
     private val selected = MutableStateFlow(emptySet<Long>())
     private val refreshing = MutableStateFlow(false)
@@ -84,7 +87,7 @@ class MediaViewModel @Inject constructor(
                 selected = picked,
                 settings = library.settings,
                 view = folderView,
-                recent = route.bucketId == RECENT_BUCKET_ID,
+                recent = route.bucketId.isVirtualBucket,
                 target = route.target,
                 refreshing = busy,
             )
@@ -95,7 +98,7 @@ class MediaViewModel @Inject constructor(
         refreshing.value = true
         viewModelScope.launch {
             try {
-                if (route.bucketId == RECENT_BUCKET_ID) repository.sync() else repository.rescan(setOf(route.bucketId))
+                if (route.bucketId.isVirtualBucket) repository.sync() else repository.rescan(setOf(route.bucketId))
             } finally {
                 refreshing.value = false
             }

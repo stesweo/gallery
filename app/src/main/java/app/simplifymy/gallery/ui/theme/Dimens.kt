@@ -6,7 +6,7 @@ import app.simplifymy.gallery.R
 import androidx.compose.ui.unit.dp
 
 object Spacing {
-    val gridGutter = 3.dp
+    val gridGutter = 1.dp
     val base = 8.dp
     val folderGutter = 12.dp
     val screen = 20.dp
@@ -14,16 +14,16 @@ object Spacing {
 }
 
 enum class CornerStyle(val radius: Dp) {
-    Sharp(2.dp),
-    Default(4.dp),
-    Soft(6.dp),
-    Round(14.dp),
+    Sharp(0.dp),
+    Default(0.dp),
+    Soft(0.dp),
+    Round(0.dp),
     ;
 
     val label: String get() = radius.value.toInt().toString()
 }
 
-val ControlRadius = 4.dp
+val ControlRadius = 9.dp
 
 enum class RowDensity(@StringRes val labelRes: Int, val rowHeight: Dp, val rowPadding: Dp, val sectionGap: Dp) {
     Compact(R.string.density_compact, 46.dp, 4.dp, 14.dp),
@@ -32,7 +32,7 @@ enum class RowDensity(@StringRes val labelRes: Int, val rowHeight: Dp, val rowPa
 
 enum class ThumbnailSpacing(@StringRes val labelRes: Int, val gap: Dp) {
     None(R.string.spacing_none, 0.dp),
-    Small(R.string.spacing_small, 4.dp),
+    Small(R.string.spacing_small, 1.dp),
     Large(R.string.spacing_large, 12.dp),
 }
 

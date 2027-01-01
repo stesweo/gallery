@@ -602,4 +602,10 @@
     <string name="widget_no_access">No access</string>
     <string name="widget_no_access_hint">to photos and videos</string>
     <string name="widget_allow">Allow</string>
+    <string name="tab_photos">Photos</string>
+    <string name="tab_folders">Folders</string>
+    <string name="folder_screenshots">Screenshots</string>
+    <string name="folder_videos">Videos</string>
+    <string name="folder_favourites">Favourites</string>
+    <string name="from_all_folders">From all folders · %1$s items</string>
 </resources>

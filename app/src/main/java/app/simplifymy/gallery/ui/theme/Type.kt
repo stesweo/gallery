@@ -8,7 +8,6 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import app.simplifymy.gallery.R
 
@@ -47,9 +46,11 @@ enum class TextScale(val label: String, val factor: Float, val iconFactor: Float
     Giant("XXL", 1.42f, 1.6f),
 }
 
-private val Mono = FontFamily(
-    Font(R.font.ibm_plex_mono_regular, FontWeight.Normal),
-    Font(R.font.ibm_plex_mono_medium, FontWeight.Medium),
+private val SfPro = FontFamily(
+    Font(R.font.sf_medium, FontWeight.Normal),
+    Font(R.font.sf_medium, FontWeight.Medium),
+    Font(R.font.sf_bold, FontWeight.SemiBold),
+    Font(R.font.sf_bold, FontWeight.Bold),
 )
 
 @Immutable
@@ -62,30 +63,12 @@ data class GalleryType(
     val section: TextStyle,
 )
 
-fun galleryType(font: GalleryFont, scale: TextScale): GalleryType {
-    val ui = font.family
-    val f = scale.factor
-    return GalleryType(
-        display = TextStyle(
-            fontFamily = ui,
-            fontSize = (27 * f).sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = (-0.03).em,
-        ),
-        title = TextStyle(
-            fontFamily = ui,
-            fontSize = (19 * f).sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = (-0.02).em,
-        ),
-        body = TextStyle(fontFamily = ui, fontSize = (13.5f * f).sp, fontWeight = FontWeight.Normal),
-        label = TextStyle(fontFamily = ui, fontSize = (13 * f).sp, fontWeight = FontWeight.Medium),
-        meta = TextStyle(fontFamily = Mono, fontSize = (11 * f).sp, fontWeight = FontWeight.Normal),
-        section = TextStyle(
-            fontFamily = Mono,
-            fontSize = (10.5f * f).sp,
-            fontWeight = FontWeight.Medium,
-            letterSpacing = 0.09.em,
-        ),
-    )
-}
+@Suppress("UNUSED_PARAMETER")
+fun galleryType(font: GalleryFont, scale: TextScale): GalleryType = GalleryType(
+    display = TextStyle(fontFamily = SfPro, fontSize = 19.sp, fontWeight = FontWeight.Bold),
+    title = TextStyle(fontFamily = SfPro, fontSize = 16.sp, fontWeight = FontWeight.Bold),
+    body = TextStyle(fontFamily = SfPro, fontSize = 14.sp, fontWeight = FontWeight.Medium),
+    label = TextStyle(fontFamily = SfPro, fontSize = 13.sp, fontWeight = FontWeight.Medium),
+    meta = TextStyle(fontFamily = SfPro, fontSize = 11.sp, fontWeight = FontWeight.Medium),
+    section = TextStyle(fontFamily = SfPro, fontSize = 12.sp, fontWeight = FontWeight.Bold),
+)

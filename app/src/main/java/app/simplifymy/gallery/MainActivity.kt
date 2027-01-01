@@ -1,5 +1,7 @@
 package app.simplifymy.gallery
 
+import android.view.KeyEvent
+import app.simplifymy.gallery.ui.component.KeypadKeys
 import android.content.Context
 import android.os.Bundle
 import app.simplifymy.gallery.core.settings.storedLanguage
@@ -25,6 +27,9 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var appIcons: AppIconManager
 
     @Inject lateinit var vaultLock: VaultLock
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean =
+        KeypadKeys.dispatch(event) || super.onKeyDown(keyCode, event)
 
     override fun onStop() {
         super.onStop()

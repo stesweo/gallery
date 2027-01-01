@@ -1,5 +1,10 @@
 package app.simplifymy.gallery.ui.theme
 
+import androidx.compose.foundation.IndicationNodeFactory
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.FocusInteraction
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -14,8 +19,18 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.node.DelegatableNode
+import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 @Composable
 fun ThemeMode.isDark(): Boolean = isDark(isSystemInDarkTheme())
@@ -52,50 +67,75 @@ object GalleryTheme {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GalleryTheme(
-    mode: ThemeMode = ThemeMode.System,
-    accent: Color = Accent.Indigo.color,
-    contrast: Contrast = Contrast.Normal,
-    corners: CornerStyle = CornerStyle.Default,
-    touchFeedback: Boolean = true,
-    density: RowDensity = RowDensity.Comfortable,
-    font: GalleryFont = GalleryFont.SpaceGrotesk,
-    textScale: TextScale = TextScale.Default,
-    content: @Composable () -> Unit,
-) {
-    val dark = mode.isDark()
-    val colors = remember(dark, mode, accent, contrast) {
-        galleryColors(dark, mode == ThemeMode.Black, accent, contrast)
-    }
-    val type = remember(font, textScale) { galleryType(font, textScale) }
+fun GalleryTheme(content: @Composable () -> Unit) {
+    val colors = galleryColors(true, true, Color.White, Contrast.Normal)
+    val type = remember { galleryType(GalleryFont.System, TextScale.Default) }
 
     CompositionLocalProvider(
         LocalColors provides colors,
         LocalType provides type,
-        LocalCorners provides corners,
-        LocalIconScale provides textScale.iconFactor,
-        LocalTouchFeedback provides touchFeedback,
-        LocalDensityStyle provides density,
-        LocalRippleConfiguration provides remember(colors, touchFeedback) {
-            RippleConfiguration(colors.text, if (touchFeedback) PressGlow else NoGlow)
-        },
+        LocalCorners provides CornerStyle.Sharp,
+        LocalIconScale provides TextScale.Default.iconFactor,
+        LocalTouchFeedback provides true,
+        LocalDensityStyle provides RowDensity.Comfortable,
+        LocalRippleConfiguration provides RippleConfiguration(Color.White, PressGlow),
     ) {
-        MaterialTheme(
-            colorScheme = colors.toMaterial(dark),
-            typography = type.toMaterial(),
-            content = content,
-        )
+        MaterialTheme(colorScheme = colors.toMaterial(true), typography = type.toMaterial()) {
+            CompositionLocalProvider(LocalIndication provides KeypadIndication, content = content)
+        }
+    }
+}
+
+/** A white outline on whatever the keypad has selected, and a soft grey while pressed. */
+private object KeypadIndication : IndicationNodeFactory {
+    override fun create(interactionSource: InteractionSource): DelegatableNode = KeypadIndicationNode(interactionSource)
+    override fun equals(other: Any?): Boolean = other === this
+    override fun hashCode(): Int = -1
+}
+
+private class KeypadIndicationNode(private val source: InteractionSource) : Modifier.Node(), DrawModifierNode {
+    private var focused = false
+    private var pressed = false
+
+    override fun onAttach() {
+        coroutineScope.launch {
+            var focus = 0
+            var press = 0
+            source.interactions.collect { interaction ->
+                when (interaction) {
+                    is FocusInteraction.Focus -> focus++
+                    is FocusInteraction.Unfocus -> focus--
+                    is PressInteraction.Press -> press++
+                    is PressInteraction.Release, is PressInteraction.Cancel -> press--
+                }
+                focused = focus > 0
+                pressed = press > 0
+                invalidateDraw()
+            }
+        }
+    }
+
+    override fun ContentDrawScope.draw() {
+        drawContent()
+        if (pressed) drawRect(Color.White.copy(alpha = 0.12f))
+        if (focused) {
+            val line = 2.dp.toPx()
+            drawRect(
+                color = Color.White,
+                topLeft = Offset(line / 2, line / 2),
+                size = Size(size.width - line, size.height - line),
+                style = Stroke(line),
+            )
+        }
     }
 }
 
 private val PressGlow = RippleAlpha(
     pressedAlpha = 0.16f,
-    focusedAlpha = 0.12f,
+    focusedAlpha = 0.28f,
     draggedAlpha = 0.12f,
     hoveredAlpha = 0.08f,
 )
-
-private val NoGlow = RippleAlpha(0f, 0f, 0f, 0f)
 
 private fun GalleryColors.toMaterial(dark: Boolean) = (if (dark) darkColorScheme() else lightColorScheme()).copy(
     primary = accent,

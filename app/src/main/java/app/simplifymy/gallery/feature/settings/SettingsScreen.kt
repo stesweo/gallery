@@ -84,15 +84,6 @@ enum class SettingsPage(val titleRes: Int) {
 }
 
 private val SEARCH_INDEX: List<Pair<Int, SettingsPage?>> = listOf(
-    R.string.setting_mode to SettingsPage.Appearance,
-    R.string.setting_accent to SettingsPage.Appearance,
-    R.string.setting_contrast to SettingsPage.Appearance,
-    R.string.setting_corner_radius to SettingsPage.Appearance,
-    R.string.setting_density to SettingsPage.Appearance,
-    R.string.setting_app_icon to SettingsPage.Appearance,
-    R.string.setting_font to SettingsPage.Appearance,
-    R.string.setting_interface_size to SettingsPage.Appearance,
-    R.string.setting_touch_feedback to SettingsPage.Appearance,
     R.string.setting_folder_columns to SettingsPage.Library,
     R.string.setting_preview_spacing to SettingsPage.Library,
     R.string.setting_folder_names to SettingsPage.Library,
@@ -192,12 +183,6 @@ fun SettingsScreen(
         }
 
         Column(Modifier.verticalScroll(rememberScrollState())) {
-            LinkRow(
-                stringResource(R.string.settings_appearance),
-                onClick = { onOpenPage(SettingsPage.Appearance) },
-                hint = stringResource(R.string.appearance_summary, stringResource(settings.themeMode.labelRes), settings.corners.label),
-                leading = GalleryIcons.Palette,
-            )
             LinkRow(
                 stringResource(R.string.settings_library),
                 onClick = { onOpenPage(SettingsPage.Library) },

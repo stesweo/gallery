@@ -1,6 +1,5 @@
 package app.simplifymy.gallery
 
-import androidx.compose.ui.graphics.Color
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -17,7 +16,6 @@ import app.simplifymy.gallery.core.settings.GallerySettings
 import app.simplifymy.gallery.core.settings.SettingsRepository
 import app.simplifymy.gallery.ui.LocalDateFormat
 import app.simplifymy.gallery.ui.theme.GalleryTheme
-import app.simplifymy.gallery.ui.theme.isDark
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -33,17 +31,8 @@ class ThemeViewModel @Inject constructor(settings: SettingsRepository) : ViewMod
 fun AppTheme(content: @Composable () -> Unit) {
     val viewModel: ThemeViewModel = hiltViewModel()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    GalleryTheme(
-        mode = settings.themeMode,
-        accent = Color(settings.accentArgb),
-        contrast = settings.contrast,
-        corners = settings.corners,
-        touchFeedback = settings.touchFeedback,
-        density = settings.density,
-        font = settings.font,
-        textScale = settings.textScale,
-    ) {
-        SystemBars(light = !settings.themeMode.isDark())
+    GalleryTheme {
+        SystemBars(light = false)
         CompositionLocalProvider(LocalDateFormat provides settings.dateFormat, content = content)
     }
 }

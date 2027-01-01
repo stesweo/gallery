@@ -42,6 +42,22 @@ interface MediaDao {
     @Query("SELECT * FROM media WHERE type IN (:types) AND bucket_id NOT IN (SELECT bucket_id FROM ignored_folders)")
     fun recent(types: List<Int>): Flow<List<MediumEntity>>
 
+    @Query(
+        "SELECT * FROM media WHERE type = 1 AND type IN (:types) " +
+            "AND bucket_id NOT IN (SELECT bucket_id FROM ignored_folders)"
+    )
+    fun videos(types: List<Int>): Flow<List<MediumEntity>>
+
+    @Query(
+        "SELECT * FROM media WHERE type != 1 AND type IN (:types) " +
+            "AND (lower(relative_path) LIKE '%screenshot%' OR lower(name) LIKE 'screenshot%') " +
+            "AND bucket_id NOT IN (SELECT bucket_id FROM ignored_folders)"
+    )
+    fun screenshots(types: List<Int>): Flow<List<MediumEntity>>
+
+    @Query("SELECT m.* FROM media m JOIN favorites f ON f.path = m.relative_path || m.name WHERE m.type IN (:types)")
+    fun favoriteMedia(types: List<Int>): Flow<List<MediumEntity>>
+
     @Query("SELECT * FROM media WHERE name LIKE '%' || :query || '%' ORDER BY date_taken DESC LIMIT 300")
     fun search(query: String): Flow<List<MediumEntity>>
 

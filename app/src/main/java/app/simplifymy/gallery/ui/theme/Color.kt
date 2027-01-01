@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import app.simplifymy.gallery.R
 
 enum class ThemeMode(@StringRes val labelRes: Int) {
@@ -44,66 +43,22 @@ data class GalleryColors(
     val danger: Color,
 )
 
-private val Dark = GalleryColors(
-    background = Color(0xFF0B0B0C),
-    surface = Color(0xFF141416),
-    surfaceAlt = Color(0xFF1C1C1F),
-    hairline = Color(0xFF2A2A2E),
-    text = Color(0xFFEDEDEF),
-    textMuted = Color(0xFF8A8A92),
-    textFaint = Color(0xFF5A5A62),
-    accent = Accent.Indigo.color,
-    onAccent = Color(0xFF0B0B0C),
-    danger = Color(0xFFFF7A7A),
-)
-
-private val Black = Dark.copy(
+private val Mono = GalleryColors(
     background = Color(0xFF000000),
-    surface = Color(0xFF0C0C0D),
-    surfaceAlt = Color(0xFF161618),
-    hairline = Color(0xFF232326),
+    surface = Color(0xFF141416),
+    surfaceAlt = Color(0xFF2C2C2E),
+    hairline = Color(0xFF2C2C2E),
+    text = Color(0xFFE5E5EA),
+    textMuted = Color(0xFF8E8E93),
+    textFaint = Color(0xFF7C7C80),
+    accent = Color(0xFFFFFFFF),
+    onAccent = Color(0xFF000000),
+    danger = Color(0xFFE5E5EA),
 )
 
-private val Light = GalleryColors(
-    background = Color(0xFFFFFFFF),
-    surface = Color(0xFFF5F5F6),
-    surfaceAlt = Color(0xFFE6E6E9),
-    hairline = Color(0xFFD9D9DD),
-    text = Color(0xFF131315),
-    textMuted = Color(0xFF5E5E66),
-    textFaint = Color(0xFF9A9AA2),
-    accent = Accent.Indigo.color,
-    onAccent = Color(0xFF0B0B0C),
-    danger = Color(0xFFC22B2B),
-)
-
-fun galleryColors(
-    dark: Boolean,
-    black: Boolean,
-    accent: Color,
-    contrast: Contrast,
-): GalleryColors {
-    val base = if (dark) (if (black) Black else Dark) else Light
-    return base.copy(
-        text = base.text.contrasted(base.background, contrast),
-        textMuted = base.textMuted.contrasted(base.background, contrast),
-        textFaint = base.textFaint.contrasted(base.background, contrast),
-        accent = accent,
-        onAccent = if (accent.luminance() > 0.5f) Color(0xFF0B0B0C) else Color(0xFFFFFFFF),
-    )
-}
-
-private fun Color.contrasted(background: Color, contrast: Contrast): Color {
-    if (contrast == Contrast.Normal) return this
-    val target = if (background.luminance() < 0.5f) 1f else 0f
-    val amount = contrast.shift
-    return Color(
-        red = (red + (target - red) * amount).coerceIn(0f, 1f),
-        green = (green + (target - green) * amount).coerceIn(0f, 1f),
-        blue = (blue + (target - blue) * amount).coerceIn(0f, 1f),
-        alpha = alpha,
-    )
-}
+/** The app has one look. Theme, accent and contrast choices are ignored on purpose. */
+@Suppress("UNUSED_PARAMETER")
+fun galleryColors(dark: Boolean, black: Boolean, accent: Color, contrast: Contrast): GalleryColors = Mono
 
 private const val CAPTION_SHADE_FLOOR = 0.78f
 

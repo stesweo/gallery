@@ -1,8 +1,6 @@
 package app.simplifymy.gallery.core.settings
 
 import app.simplifymy.gallery.core.model.PhotoPaging
-import app.simplifymy.gallery.ui.theme.Accent
-import androidx.compose.ui.graphics.toArgb
 import android.content.Context
 import android.content.res.Configuration
 import android.os.LocaleList
@@ -44,27 +42,27 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 data class GallerySettings(
-    val themeMode: ThemeMode = ThemeMode.System,
+    val themeMode: ThemeMode = ThemeMode.Black,
     val contrast: Contrast = Contrast.Normal,
     val font: GalleryFont = GalleryFont.System,
     val textScale: TextScale = TextScale.Default,
-    val corners: CornerStyle = CornerStyle.Default,
-    val accentArgb: Int = Accent.Indigo.color.toArgb(),
+    val corners: CornerStyle = CornerStyle.Sharp,
+    val accentArgb: Int = -1,
     val touchFeedback: Boolean = true,
     val density: RowDensity = RowDensity.Comfortable,
     val appIcon: AppIcon = AppIcon.Carbon,
-    val folderColumns: Int = 3,
+    val folderColumns: Int = 2,
     val mediaColumns: Int = 3,
     val sorting: Sorting = Sorting(),
     val folderSorting: FolderSorting = FolderSorting(),
-    val grouping: Grouping = Grouping.Day,
+    val grouping: Grouping = Grouping.Month,
     val mediaFilter: MediaFilter = MediaFilter.All,
     val scrollDirection: ScrollDirection = ScrollDirection.Down,
     val overlayUi: Boolean = false,
     val fastScroll: Boolean = true,
     val cropThumbnails: Boolean = true,
     val showFolderNames: Boolean = true,
-    val showFolderDetails: Boolean = false,
+    val showFolderDetails: Boolean = true,
     val showRecent: Boolean = false,
     val detailsPlacement: DetailsPlacement = DetailsPlacement.Below,
     val thumbnailSpacing: ThumbnailSpacing = ThumbnailSpacing.Small,
