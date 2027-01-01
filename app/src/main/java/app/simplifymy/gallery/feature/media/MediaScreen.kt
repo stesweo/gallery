@@ -9,7 +9,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.key.nativeKeyEvent
 import app.simplifymy.gallery.core.model.VIDEOS_BUCKET_ID
 import app.simplifymy.gallery.core.model.SCREENSHOTS_BUCKET_ID
 import app.simplifymy.gallery.core.model.fits
