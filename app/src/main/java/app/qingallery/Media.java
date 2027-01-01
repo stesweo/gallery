@@ -17,7 +17,7 @@ import java.util.Map;
 
 /** One photo or video, and the queries that find them. */
 final class Media {
-    long id, size, time, duration;
+    long id, size, time, modified, duration;
     int width, height;
     boolean video, favourite;
     String name = "", bucket = "", bucketName = "", path = "", mime = "image/*";
@@ -48,7 +48,8 @@ final class Media {
                 m.name = text(c.getString(2), "");
                 m.size = c.getLong(3);
                 long taken = c.getLong(4);
-                m.time = taken > 0 ? taken : c.getLong(5) * 1000;
+                m.modified = c.getLong(5) * 1000;
+                m.time = taken > 0 ? taken : m.modified;
                 m.duration = c.getLong(6);
                 m.bucket = text(c.getString(7), "");
                 m.bucketName = text(c.getString(8), "Phone");
@@ -66,6 +67,13 @@ final class Media {
         }
         out.sort((a, b) -> Long.compare(b.time, a.time));
         return out;
+    }
+
+    /** A screenshot, whichever folder it ended up in. */
+    boolean screenshot() {
+        if (video) return false;
+        return path.toLowerCase(Locale.ROOT).contains("screenshot")
+                || name.toLowerCase(Locale.ROOT).startsWith("screenshot");
     }
 
     private static String text(String s, String otherwise) {

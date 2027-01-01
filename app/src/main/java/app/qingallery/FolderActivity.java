@@ -3,8 +3,8 @@ package app.qingallery;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.KeyEvent;
+import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -15,7 +15,10 @@ import java.util.Set;
 /** The pictures of one folder (or all, favourites, videos, a search, the trash). */
 public class FolderActivity extends Screen {
     private TileGrid grid;
-    private TextView count, left, right;
+    private TopBar top;
+    private LinearLayout bar;
+    /** Opened only to select, so leaving the selection goes back home. */
+    private boolean fromHome;
     private String kind;
     private final List<Media> items = new ArrayList<>();
     /** Non-null while picking several. */
@@ -26,14 +29,24 @@ public class FolderActivity extends Screen {
         super.onCreate(b);
         kind = getIntent().getStringExtra("kind");
         LinearLayout page = column();
-        count = text("", 17, DIM, false);
-        page.addView(header(text(getIntent().getStringExtra("title"), 30, BRIGHT, true), count));
+        top = topBar(Icon.LEFT, () -> onBackPressed());
+        page.addView(top);
         grid = new TileGrid(this);
         page.addView(grid, new LinearLayout.LayoutParams(-1, 0, 1));
-        LinearLayout hints = hints("#: Options (hold)", "*: Select");
-        left = (TextView) hints.getChildAt(0);
-        right = (TextView) hints.getChildAt(1);
-        page.addView(hints);
+        bar = new LinearLayout(this);
+        bar.setBackgroundColor(CARD);
+        bar.setPadding(px(6), px(4), px(6), px(4));
+        add("Share", Icon.SHARE, () -> share(picked()));
+        add("Favourite", Icon.STAR, () -> {
+            List<Media> chosen = picked();
+            boolean all = true;
+            for (Media m : chosen) all &= m.favourite;
+            favourite(chosen, !all, this::done);
+        });
+        add("Move", Icon.MOVE, () -> transfer(picked(), false, this::done));
+        add("Delete", Icon.TRASH, () -> trash(picked(), true, this::done));
+        bar.setVisibility(View.GONE);
+        page.addView(bar);
         setContentView(page);
         grid.listen(new TileGrid.Listener() {
             @Override
@@ -71,6 +84,12 @@ public class FolderActivity extends Screen {
         grid.requestFocus();
     }
 
+    private void add(String label, int icon, Runnable run) {
+        bar.addView(action(label, icon, () -> {
+            if (marked != null && !marked.isEmpty()) run.run();
+        }), new LinearLayout.LayoutParams(0, -2, 1));
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -91,9 +110,10 @@ public class FolderActivity extends Screen {
                 if (!kind.equals("folder") && !kind.equals("trash") && hidden.contains(m.bucket)) continue;
                 if (kind.equals("favourites") && !m.favourite) continue;
                 if (kind.equals("videos") && !m.video) continue;
+                if (kind.equals("screenshots") && !m.screenshot()) continue;
                 if (kind.equals("search") && !m.name.toLowerCase(Locale.ROOT)
                         .contains(query.toLowerCase(Locale.ROOT))) continue;
-                if (!kind.equals("videos") && !kind.equals("trash")) {
+                if (!kind.equals("videos") && !kind.equals("screenshots") && !kind.equals("trash")) {
                     if (show.equals("Photos") && m.video || show.equals("Videos") && !m.video) continue;
                 }
                 if (type != null && !type.startsWith("*") && !m.mime.startsWith(type.split("/")[0])) continue;
@@ -104,12 +124,20 @@ public class FolderActivity extends Screen {
                 items.clear();
                 items.addAll(found);
                 fill();
+                if (getIntent().hasExtra("select")) {
+                    long first = getIntent().getLongExtra("select", -1);
+                    getIntent().removeExtra("select");
+                    fromHome = true;
+                    select(true);
+                    if (first >= 0) marked.add(first);
+                    title();
+                }
             });
         });
     }
 
     private void fill() {
-        String group = prefs().getString("group", "Day");
+        String group = prefs().getString("group", "Month");
         String sort = prefs().getString("sort", "Newest first");
         boolean dated = sort.equals("Newest first") || sort.equals("Oldest first");
         List<TileGrid.Tile> tiles = new ArrayList<>();
@@ -137,16 +165,25 @@ public class FolderActivity extends Screen {
     }
 
     private void title() {
-        count.setText(marked != null ? marked.size() + " selected"
-                : items.isEmpty() ? "Nothing here" : items.size() + (items.size() == 1 ? " item" : " items"));
-        left.setText("#: Options (hold)");
-        right.setText(marked != null ? "*: Done" : "*: Select");
+        String kindName = getIntent().getStringExtra("title");
+        int n = items.size();
+        boolean picking = marked != null;
+        top.title.setText(picking ? marked.size() + " selected" : kindName);
+        top.lead.setImageDrawable(new Icon(picking ? Icon.CLOSE : Icon.LEFT, BRIGHT, px(26)));
+        String what = kind.equals("videos") ? "video" : kind.equals("screenshots") ? "screenshot" : "item";
+        String many = n == 0 ? "Nothing here" : n + " " + what + (n == 1 ? "" : "s");
+        boolean everywhere = kind.equals("videos") || kind.equals("screenshots");
+        top.note.setText(everywhere ? "From all folders  \u00b7  " + many : many);
+        top.note.setVisibility(picking ? View.GONE : View.VISIBLE);
+        bar.setVisibility(picking && !kind.equals("trash") ? View.VISIBLE : View.GONE);
     }
 
     private void select(boolean on) {
         marked = on ? new HashSet<>() : null;
         grid.marked(marked);
         title();
+        if (!on && fromHome) finish();
+        else if (!on) grid.requestFocus();
     }
 
     private void mark(Media m) {
@@ -212,8 +249,8 @@ public class FolderActivity extends Screen {
         }
         if (marked == null) {
             choice(rows, "Sort by", "sort", "Newest first", "Newest first", "Oldest first", "Name", "Largest first");
-            choice(rows, "Group by", "group", "Day", "Day", "Month", "None");
-            if (!kind.equals("videos") && !kind.equals("trash")) {
+            choice(rows, "Group by", "group", "Month", "Day", "Month", "None");
+            if (!kind.equals("videos") && !kind.equals("screenshots") && !kind.equals("trash")) {
                 choice(rows, "Show", "show", "Photos and videos", "Photos and videos", "Photos", "Videos");
             }
             int columns = prefs().getInt("columns", 3);

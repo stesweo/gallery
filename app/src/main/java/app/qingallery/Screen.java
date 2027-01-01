@@ -105,6 +105,109 @@ public abstract class Screen extends Activity {
         return l;
     }
 
+    /** Title at the left, with an optional back or close icon before it and the options dots after. */
+    static final class TopBar extends LinearLayout {
+        TextView title, note;
+        android.widget.ImageView lead;
+
+        TopBar(Context c) {
+            super(c);
+        }
+    }
+
+    TopBar topBar(int leadIcon, Runnable lead) {
+        TopBar bar = new TopBar(this);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(px(16), px(14), px(6), px(10));
+        bar.lead = tap(leadIcon < 0 ? Icon.LEFT : leadIcon, lead);
+        bar.lead.setPadding(0, px(8), px(10), px(8));
+        bar.addView(bar.lead, new LinearLayout.LayoutParams(px(38), px(44)));
+        if (leadIcon < 0) bar.lead.setVisibility(View.GONE);
+        LinearLayout words = new LinearLayout(this);
+        words.setOrientation(LinearLayout.VERTICAL);
+        bar.title = text("", 28, BRIGHT, true);
+        bar.title.setSingleLine();
+        bar.note = text("", 15, DIM, false);
+        bar.note.setPadding(0, px(5), 0, 0);
+        bar.note.setVisibility(View.GONE);
+        words.addView(bar.title);
+        words.addView(bar.note);
+        bar.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
+        android.widget.ImageView more = tap(Icon.MORE, this::options);
+        more.setPadding(px(10), px(10), px(10), px(10));
+        bar.addView(more, new LinearLayout.LayoutParams(px(44), px(44)));
+        return bar;
+    }
+
+    /** An icon for touch only; the keys reach the same things through # and Back. */
+    private android.widget.ImageView tap(int icon, Runnable run) {
+        android.widget.ImageView v = new android.widget.ImageView(this);
+        v.setImageDrawable(new Icon(icon, BRIGHT, px(26)));
+        v.setScaleType(android.widget.ImageView.ScaleType.CENTER);
+        v.setOnClickListener(x -> {
+            if (run != null) run.run();
+        });
+        v.setFocusable(false);
+        return v;
+    }
+
+    /** An icon over a word in a bottom bar; the focused one sits on a grey card and turns white. */
+    TextView action(String label, int icon, Runnable run) {
+        TextView t = text(label, 15, TEXT, false);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(0, px(8), 0, px(8));
+        t.setCompoundDrawables(null, new Icon(icon, BRIGHT, px(28)), null, null);
+        t.setCompoundDrawablePadding(px(6));
+        t.setBackground(look(px(16)));
+        t.setFocusable(true);
+        t.setDefaultFocusHighlightEnabled(false);
+        t.setOnFocusChangeListener((v, on) -> {
+            t.setTextColor(on ? 0xFFFFFFFF : TEXT);
+            t.setTypeface(on ? bold : medium);
+        });
+        t.setOnClickListener(v -> run.run());
+        return t;
+    }
+
+    /** A small menu under the top right, the current choice ticked. */
+    void menu(String[] options, String current, java.util.function.Consumer<String> then) {
+        Dialog d = new Dialog(this);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(new Frame(CARD, px(16)));
+        box.setPadding(px(8), px(8), px(8), px(8));
+        View first = null;
+        for (String o : options) {
+            boolean now = o.equals(current);
+            TextView t = text(o, 20, now ? 0xFFFFFFFF : TEXT, now);
+            t.setPadding(px(14), px(14), px(14), px(14));
+            t.setCompoundDrawables(new Icon(Icon.CHECK, now ? 0xFFFFFFFF : 0, px(22)), null, null, null);
+            t.setCompoundDrawablePadding(px(10));
+            t.setBackground(look(px(10)));
+            t.setFocusable(true);
+            t.setDefaultFocusHighlightEnabled(false);
+            t.setOnClickListener(v -> {
+                d.dismiss();
+                then.accept(o);
+            });
+            box.addView(t, new LinearLayout.LayoutParams(-1, -2));
+            if (now) first = t;
+        }
+        d.setContentView(box);
+        Window w = d.getWindow();
+        w.setBackgroundDrawable(new ColorDrawable(0));
+        w.setGravity(Gravity.TOP | Gravity.END);
+        WindowManager.LayoutParams p = w.getAttributes();
+        p.x = px(14);
+        p.y = px(140);
+        w.setAttributes(p);
+        w.setLayout(px(240), ViewGroup.LayoutParams.WRAP_CONTENT);
+        w.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        d.show();
+        if (first != null) first.requestFocus();
+    }
+
     /** The key hints along the bottom. */
     LinearLayout hints(String left, String right) {
         LinearLayout l = new LinearLayout(this);

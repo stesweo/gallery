@@ -113,14 +113,22 @@ public class ViewerActivity extends Screen {
         root.addView(video, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
 
         top = new LinearLayout(this);
-        top.setOrientation(LinearLayout.VERTICAL);
-        top.setGravity(Gravity.CENTER_HORIZONTAL);
-        top.setPadding(px(20), px(14), px(20), px(10));
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.setPadding(px(16), px(12), px(16), px(12));
         top.setBackgroundColor(0x99000000);
-        heading = text("", 20, BRIGHT, true);
-        sub = text("", 14, TEXT, false);
-        top.addView(heading);
-        top.addView(sub);
+        ImageView back = new ImageView(this);
+        back.setImageDrawable(new Icon(Icon.LEFT, BRIGHT, px(26)));
+        back.setOnClickListener(v -> finish());
+        back.setFocusable(false);
+        top.addView(back, new LinearLayout.LayoutParams(px(40), px(44)));
+        LinearLayout words = new LinearLayout(this);
+        words.setOrientation(LinearLayout.VERTICAL);
+        heading = text("", 21, BRIGHT, true);
+        sub = text("", 15, DIM, false);
+        sub.setPadding(0, px(5), 0, 0);
+        words.addView(heading);
+        words.addView(sub);
+        top.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
         root.addView(top, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
 
         bottom = new LinearLayout(this);
@@ -130,12 +138,9 @@ public class ViewerActivity extends Screen {
         state.setGravity(Gravity.CENTER);
         bottom.addView(state);
         bar = new LinearLayout(this);
-        bar.setBackground(new Frame(CARD, px(24)));
-        bar.setPadding(px(6), px(8), px(6), px(8));
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.setMargins(px(12), px(8), px(12), 0);
-        bottom.addView(bar, p);
-        bottom.addView(hints("#: Options (hold)", "{up}: Details"));
+        bar.setBackgroundColor(BLACK);
+        bar.setPadding(px(6), px(4), px(6), px(4));
+        bottom.addView(bar, new LinearLayout.LayoutParams(-1, -2));
         root.addView(bottom, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
         setContentView(root);
         root.requestFocus();
@@ -199,19 +204,7 @@ public class ViewerActivity extends Screen {
     }
 
     private void button(String label, int icon, Runnable run) {
-        TextView t = text(label, 13, TEXT, false);
-        t.setGravity(Gravity.CENTER);
-        t.setPadding(0, px(9), 0, px(9));
-        t.setCompoundDrawables(null, new Icon(icon, BRIGHT, px(28)), null, null);
-        t.setCompoundDrawablePadding(px(5));
-        android.graphics.drawable.StateListDrawable look = new android.graphics.drawable.StateListDrawable();
-        look.addState(new int[]{android.R.attr.state_focused}, new Frame(HIGH, px(16)));
-        look.addState(new int[]{}, new android.graphics.drawable.ColorDrawable(0));
-        t.setBackground(look);
-        t.setFocusable(true);
-        t.setDefaultFocusHighlightEnabled(false);
-        t.setOnClickListener(v -> run.run());
-        bar.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        bar.addView(action(label, icon, run), new LinearLayout.LayoutParams(0, -2, 1));
     }
 
     private void buttons() {
@@ -219,10 +212,11 @@ public class ViewerActivity extends Screen {
         Media m = media();
         button("Share", Icon.SHARE, () -> share(Collections.singletonList(m)));
         if (m.id >= 0) {
-            button("Favourite", m.favourite ? Icon.HEART_FULL : Icon.HEART,
+            button("Favourite", m.favourite ? Icon.STAR_FULL : Icon.STAR,
                     () -> favourite(Collections.singletonList(m), !m.favourite, this::buttons));
         }
         button(m.video ? "Trim" : "Edit", m.video ? Icon.TRIM : Icon.EDIT, this::edit);
+        button("Details", Icon.INFO, this::details);
         if (m.id >= 0) button("Delete", Icon.TRASH, this::delete);
     }
 
@@ -230,8 +224,9 @@ public class ViewerActivity extends Screen {
         Media m = media();
         zoomTo(1);
         stop();
-        heading.setText(m.id < 0 ? m.name : date(m.time, "EEE, MMM d"));
-        sub.setText(m.id < 0 ? "" : date(m.time, "HH:mm") + "  \u00b7  " + (at + 1) + " of " + list.size());
+        heading.setText(m.id < 0 ? m.name : date(m.time, "d MMMM"));
+        sub.setText(m.id < 0 ? "" : date(m.time, "h:mm a").toLowerCase(java.util.Locale.US) + "  \u00b7  "
+                + (m.bucketName.isEmpty() ? (at + 1) + " of " + list.size() : m.bucketName));
         state.setText("");
         buttons();
         chrome(true);
