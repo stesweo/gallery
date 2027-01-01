@@ -136,7 +136,7 @@ fun MediaScreen(
     onPick: (List<Medium>) -> Unit = {},
     viewedId: Long? = null,
     onViewedShown: () -> Unit = {},
-    home: (@Composable () -> Unit)? = null,
+    home: Boolean = false,
     onSelecting: (Boolean) -> Unit = {},
     viewModel: MediaViewModel = hiltViewModel(),
 ) {
@@ -148,7 +148,6 @@ fun MediaScreen(
     BackHandler(enabled = state.selecting && state.target == null, onBack = viewModel::clearSelection)
 
     val overlay = state.settings.overlayUi
-    val leading = if (home == null) 0 else 1
     LaunchedEffect(state.selecting) { onSelecting(state.selecting) }
     val gridState = rememberLazyGridState()
     var barHeight by remember { mutableStateOf(0.dp) }
@@ -210,8 +209,7 @@ fun MediaScreen(
     LaunchedEffect(viewedId, state.items.isNotEmpty()) {
         val id = viewedId ?: return@LaunchedEffect
         if (state.items.isEmpty()) return@LaunchedEffect
-        val found = state.items.indexOfFirst { (it as? GridItem.Item)?.medium?.id == id }
-        val index = if (found < 0) found else found + leading
+        val index = state.items.indexOfFirst { (it as? GridItem.Item)?.medium?.id == id }
         val layout = gridState.layoutInfo
         val shown = layout.visibleItemsInfo.any {
             it.index == index && it.offset.y >= layout.viewportStartOffset && it.offset.y + it.size.height <= layout.viewportEndOffset
@@ -241,7 +239,7 @@ fun MediaScreen(
                     else -> viewModel::selectAll
                 },
             )
-        } else if (home != null) {
+        } else if (home) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(start = 13.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -350,9 +348,6 @@ fun MediaScreen(
                 horizontalArrangement = Arrangement.spacedBy(state.settings.thumbnailSpacing.gap),
                 verticalArrangement = Arrangement.spacedBy(state.settings.thumbnailSpacing.gap),
             ) {
-                if (home != null) {
-                    item(key = "strip", span = { GridItemSpan(maxLineSpan) }) { home() }
-                }
                 items(
                     count = state.items.size,
                     key = { index -> state.items[index].key },
@@ -374,7 +369,7 @@ fun MediaScreen(
                 }
             }
 
-            if (state.settings.fastScroll && home == null) {
+            if (state.settings.fastScroll) {
                 FastScroller(
                     grid = gridState,
                     rows = rows,

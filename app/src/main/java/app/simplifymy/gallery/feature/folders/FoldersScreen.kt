@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.simplifymy.gallery.core.model.Folder
+import app.simplifymy.gallery.core.model.SCREENSHOTS_BUCKET_ID
 import app.simplifymy.gallery.core.model.FolderSortKey
 import app.simplifymy.gallery.core.model.Medium
 import app.simplifymy.gallery.feature.vault.MoveToPrivate
@@ -102,6 +103,7 @@ fun FoldersScreen(
     onOpenTrash: () -> Unit,
     onOpenPrivate: () -> Unit,
     tab: Boolean = false,
+    albums: List<Folder> = emptyList(),
     onOpenFavourites: () -> Unit = {},
     onSelecting: (Boolean) -> Unit = {},
     viewModel: FoldersViewModel = hiltViewModel(),
@@ -127,7 +129,11 @@ fun FoldersScreen(
     var barHeight by remember { mutableStateOf(0.dp) }
     val gridState = rememberLazyGridState()
     val arrangement = rememberFolderArrangement(gridState)
-    val folders = arrangement.folders ?: state.folders.map { if (it.isRecent) it.copy(name = recentName) else it }
+    val folders = arrangement.folders ?: state.folders
+        .filterNot { folder ->
+            folder.name.equals("Screenshots", ignoreCase = true) && albums.any { it.bucketId == SCREENSHOTS_BUCKET_ID }
+        }
+        .map { if (it.isRecent) it.copy(name = recentName) else it }
     val arrange = {
         viewModel.clearSelection()
         arrangement.open(state.folders)
@@ -203,7 +209,7 @@ fun FoldersScreen(
                     stringResource(R.string.action_select_all),
                     style = GalleryTheme.type.label,
                     color = colors.text,
-                    modifier = Modifier.island(overlay).clickable(onClick = viewModel::selectAll).padding(8.dp),
+                    modifier = Modifier.island(overlay).clickable { viewModel.selectAll(folders.map { it.bucketId }.toSet()) }.padding(8.dp),
                 )
             }
         } else if (!tab) Row(
@@ -295,6 +301,25 @@ fun FoldersScreen(
                             }
                             OverflowMenu { dismiss -> menuEntries(dismiss) }
                         }
+                    }
+                }
+                if (!arrangement.active) {
+                    items(albums, key = { it.bucketId }) { album ->
+                        FolderCard(
+                            modifier = Modifier,
+                            arranging = false,
+                            folder = album,
+                            selected = false,
+                            selecting = state.selecting,
+                            onLongClick = {},
+                            crop = true,
+                            showName = true,
+                            showDetails = state.settings.showFolderDetails,
+                            below = true,
+                            shade = state.settings.viewerScrim,
+                            compact = pinch.columns >= 4,
+                            onClick = { if (!state.selecting) onOpenFolder(album) },
+                        )
                     }
                 }
                 items(folders, key = { it.bucketId }) { folder ->

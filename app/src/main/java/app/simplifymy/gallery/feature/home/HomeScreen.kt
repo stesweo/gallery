@@ -1,6 +1,5 @@
 package app.simplifymy.gallery.feature.home
 
-import android.net.Uri
 import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -8,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -18,8 +16,6 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -37,7 +33,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,14 +47,11 @@ import app.simplifymy.gallery.feature.folders.FoldersViewModel
 import app.simplifymy.gallery.feature.media.MediaScreen
 import app.simplifymy.gallery.feature.media.PickRequest
 import app.simplifymy.gallery.ui.component.GalleryIcons
-import app.simplifymy.gallery.ui.component.MediaThumbnail
 import app.simplifymy.gallery.ui.component.OnKeypadKey
 import app.simplifymy.gallery.ui.theme.GalleryTheme
 
 private const val PHOTOS = 0
 private const val FOLDERS = 1
-
-private data class StripFolder(val bucketId: Long, val name: String, val cover: Uri?)
 
 @Composable
 fun HomeScreen(
@@ -82,7 +74,7 @@ fun HomeScreen(
     var tab by rememberSaveable { mutableIntStateOf(PHOTOS) }
     var selecting by remember { mutableStateOf(false) }
     val folders by foldersModel.state.collectAsStateWithLifecycle()
-    val covers by homeModel.covers.collectAsStateWithLifecycle()
+    val auto by homeModel.albums.collectAsStateWithLifecycle()
     val screenshots = stringResource(R.string.folder_screenshots)
     val videos = stringResource(R.string.folder_videos)
     val favourites = stringResource(R.string.folder_favourites)
@@ -103,13 +95,6 @@ fun HomeScreen(
     Column(Modifier.fillMaxSize().background(GalleryTheme.colors.background)) {
         Box(Modifier.weight(1f).consumeWindowInsets(WindowInsets.navigationBars)) {
             if (tab == PHOTOS) {
-                val strip = listOf(
-                    StripFolder(SCREENSHOTS_BUCKET_ID, screenshots, covers.screenshots),
-                    StripFolder(VIDEOS_BUCKET_ID, videos, covers.videos),
-                ) + folders.folders
-                    // The automatic Screenshots folder already covers the phone's own one.
-                    .filter { it.bucketId != RECENT_BUCKET_ID && !it.name.equals("Screenshots", ignoreCase = true) }
-                    .map { StripFolder(it.bucketId, it.name, it.coverUri) }
                 MediaScreen(
                     onBack = {},
                     onOpenMedium = onOpenMedium,
@@ -121,7 +106,7 @@ fun HomeScreen(
                     onPick = onPick,
                     viewedId = viewedId,
                     onViewedShown = onViewedShown,
-                    home = { FolderStrip(strip) { onOpenFolder(it.bucketId, it.name) } },
+                    home = true,
                     onSelecting = { selecting = it },
                 )
             } else {
@@ -134,6 +119,10 @@ fun HomeScreen(
                     onOpenTrash = onOpenTrash,
                     onOpenPrivate = onOpenPrivate,
                     tab = true,
+                    albums = listOfNotNull(
+                        auto.screenshots?.copy(name = screenshots),
+                        auto.videos?.copy(name = videos),
+                    ),
                     onOpenFavourites = { onOpenFolder(FAVOURITES_BUCKET_ID, favourites) },
                     onSelecting = { selecting = it },
                     viewModel = foldersModel,
@@ -144,27 +133,6 @@ fun HomeScreen(
             Row(Modifier.fillMaxWidth().background(GalleryTheme.colors.surface).navigationBarsPadding()) {
                 Tab(GalleryIcons.TabPhotos, stringResource(R.string.tab_photos), tab == PHOTOS, Modifier.weight(1f).focusRequester(tabFocus[PHOTOS])) { show(PHOTOS) }
                 Tab(GalleryIcons.TabFolders, stringResource(R.string.tab_folders), tab == FOLDERS, Modifier.weight(1f).focusRequester(tabFocus[FOLDERS])) { show(FOLDERS) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun FolderStrip(folders: List<StripFolder>, onOpen: (StripFolder) -> Unit) {
-    LazyRow(
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
-    ) {
-        items(folders, key = { it.bucketId }) { folder ->
-            Column(Modifier.width(64.dp).clickable { onOpen(folder) }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                MediaThumbnail(model = folder.cover, modifier = Modifier.width(64.dp))
-                Text(
-                    folder.name,
-                    style = GalleryTheme.type.meta,
-                    color = GalleryTheme.colors.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
             }
         }
     }
