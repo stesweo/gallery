@@ -3,7 +3,7 @@
 mkdir -p shots
 adb shell wm size 480x640
 adb shell wm density 240
-adb install -g app/build/outputs/apk/debug/*.apk
+adb install -g app/build/outputs/apk/release/*.apk
 PKG=$(adb shell pm list packages | grep qingallery | head -1 | cut -d: -f2 | tr -d '\r')
 adb shell appops set "$PKG" MANAGE_MEDIA allow
 adb push media/Camera /sdcard/DCIM/ >/dev/null

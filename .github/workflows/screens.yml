@@ -18,7 +18,8 @@ jobs:
           ndk=$(sed -n 's/.*ndkVersion = "\(.*\)".*/\1/p' app/build.gradle.kts)
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ndk" > /dev/null
           ABIS=x86_64 sh scripts/ffmpeg.sh > /dev/null
-          ./gradlew :app:assembleDebug -Pabis=x86_64
+          mkdir -p ~/.android; [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 30 -dname CN=ci
+          ./gradlew :app:assembleRelease -Pabis=x86_64
       - name: Make sample media
         run: |
           sudo apt-get install -y ffmpeg imagemagick > /dev/null
