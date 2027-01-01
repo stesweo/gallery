@@ -34,7 +34,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -87,13 +88,13 @@ fun HomeScreen(
     val favourites = stringResource(R.string.folder_favourites)
 
     val show: (Int) -> Unit = { selecting = false; tab = it }
-    val focus = LocalFocusManager.current
+    val tabFocus = remember { List(2) { FocusRequester() } }
     BackHandler(enabled = tab == FOLDERS && !selecting) { show(PHOTOS) }
     OnKeypadKey { event ->
         when {
             selecting -> false
-            event.keyCode == KeyEvent.KEYCODE_1 -> { focus.clearFocus(); show(PHOTOS); true }
-            event.keyCode == KeyEvent.KEYCODE_3 -> { focus.clearFocus(); show(FOLDERS); true }
+            event.keyCode == KeyEvent.KEYCODE_1 -> { show(PHOTOS); tabFocus[PHOTOS].requestFocus(); true }
+            event.keyCode == KeyEvent.KEYCODE_3 -> { show(FOLDERS); tabFocus[FOLDERS].requestFocus(); true }
             event.keyCode == KeyEvent.KEYCODE_STAR -> { onOpenSearch(); true }
             else -> false
         }
@@ -141,8 +142,8 @@ fun HomeScreen(
         }
         if (!selecting) {
             Row(Modifier.fillMaxWidth().background(GalleryTheme.colors.surface).navigationBarsPadding()) {
-                Tab(GalleryIcons.TabPhotos, stringResource(R.string.tab_photos), tab == PHOTOS, Modifier.weight(1f)) { show(PHOTOS) }
-                Tab(GalleryIcons.TabFolders, stringResource(R.string.tab_folders), tab == FOLDERS, Modifier.weight(1f)) { show(FOLDERS) }
+                Tab(GalleryIcons.TabPhotos, stringResource(R.string.tab_photos), tab == PHOTOS, Modifier.weight(1f).focusRequester(tabFocus[PHOTOS])) { show(PHOTOS) }
+                Tab(GalleryIcons.TabFolders, stringResource(R.string.tab_folders), tab == FOLDERS, Modifier.weight(1f).focusRequester(tabFocus[FOLDERS])) { show(FOLDERS) }
             }
         }
     }
