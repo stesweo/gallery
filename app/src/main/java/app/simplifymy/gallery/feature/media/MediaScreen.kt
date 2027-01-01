@@ -530,7 +530,7 @@ private fun SelectionBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(islandGap(island)),
     ) {
-        BackAction(onClick = onClose, modifier = Modifier.island(island))
+        IconAction(GalleryIcons.Close, onClick = onClose, modifier = Modifier.island(island))
         Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
             Text(stringResource(R.string.selection_count, count), style = GalleryTheme.type.title.shadowed(island), color = colors.accent)
             Text(hint, style = GalleryTheme.type.meta.shadowed(island), color = colors.textMuted)
