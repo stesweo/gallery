@@ -276,7 +276,11 @@ fun FoldersScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    stringResource(state.settings.folderSorting.key.labelRes),
+                                    stringResource(
+                                        state.settings.folderSorting.key.let {
+                                            if (it == FolderSortKey.DateTaken) R.string.sort_recent else it.labelRes
+                                        }
+                                    ),
                                     style = GalleryTheme.type.label,
                                     color = colors.textMuted,
                                 )

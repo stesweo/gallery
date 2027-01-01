@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -86,12 +87,13 @@ fun HomeScreen(
     val favourites = stringResource(R.string.folder_favourites)
 
     val show: (Int) -> Unit = { selecting = false; tab = it }
+    val focus = LocalFocusManager.current
     BackHandler(enabled = tab == FOLDERS && !selecting) { show(PHOTOS) }
     OnKeypadKey { event ->
         when {
             selecting -> false
-            event.keyCode == KeyEvent.KEYCODE_1 -> { show(PHOTOS); true }
-            event.keyCode == KeyEvent.KEYCODE_3 -> { show(FOLDERS); true }
+            event.keyCode == KeyEvent.KEYCODE_1 -> { focus.clearFocus(); show(PHOTOS); true }
+            event.keyCode == KeyEvent.KEYCODE_3 -> { focus.clearFocus(); show(FOLDERS); true }
             event.keyCode == KeyEvent.KEYCODE_STAR -> { onOpenSearch(); true }
             else -> false
         }
@@ -103,7 +105,10 @@ fun HomeScreen(
                 val strip = listOf(
                     StripFolder(SCREENSHOTS_BUCKET_ID, screenshots, covers.screenshots),
                     StripFolder(VIDEOS_BUCKET_ID, videos, covers.videos),
-                ) + folders.folders.filter { it.bucketId != RECENT_BUCKET_ID }.map { StripFolder(it.bucketId, it.name, it.coverUri) }
+                ) + folders.folders
+                    // The automatic Screenshots folder already covers the phone's own one.
+                    .filter { it.bucketId != RECENT_BUCKET_ID && !it.name.equals("Screenshots", ignoreCase = true) }
+                    .map { StripFolder(it.bucketId, it.name, it.coverUri) }
                 MediaScreen(
                     onBack = {},
                     onOpenMedium = onOpenMedium,
