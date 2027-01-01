@@ -1,1 +1,2 @@
-# No extra rules.
+-dontwarn org.slf4j.**
+-keepnames class app.simplifymy.gallery.core.model.MediaFilter

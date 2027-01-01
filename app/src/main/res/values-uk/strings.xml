@@ -1,0 +1,617 @@
+<resources>
+    <string name="app_name">Галерея</string>
+
+    <!-- Панель і вибір -->
+    <string name="action_search">Пошук</string>
+    <string name="action_more">Більше дій</string>
+    <string name="action_ignore">Ігнорувати</string>
+    <string name="action_pin">Закріпити</string>
+    <string name="action_unpin">Відкріпити</string>
+    <string name="pinned">Закріплено</string>
+    <string name="action_delete">Видалити</string>
+    <string name="action_share">Поділитися</string>
+    <string name="action_favorite">Обране</string>
+    <string name="action_select_all">Усе</string>
+    <string name="selection_count">Вибрано %1$d</string>
+    <string name="selection_hint_long_press">Утримуйте, щоб вибрати</string>
+    <string name="selection_hint_tap">Торкніться, щоб додати або прибрати</string>
+
+    <!-- Меню -->
+    <string name="menu_show">Показувати</string>
+    <string name="menu_group_by">Групувати за</string>
+    <string name="menu_ignore_folder">Ігнорувати теку</string>
+    <string name="menu_refresh">Оновити</string>
+    <string name="menu_settings">Налаштування</string>
+
+    <!-- Сітка медіа -->
+    <string name="media_summary">%1$s елем. · %2$s</string>
+
+    <!-- Пошук -->
+    <string name="search_placeholder">Пошук за назвою файлу</string>
+    <string name="search_no_matches">Нічого не знайдено</string>
+    <string name="search_results">Знайдено: %1$s</string>
+
+    <!-- Перегляд -->
+    <string name="details_title">ДЕТАЛІ</string>
+    <string name="details_size">Розмір</string>
+    <string name="details_dimensions">Роздільність</string>
+    <string name="details_camera">Камера</string>
+    <string name="details_exposure">Експозиція</string>
+    <string name="details_path">Шлях</string>
+
+    <!-- Дозволи -->
+    <string name="permission_title">Галереї потрібен доступ до ваших фото та відео</string>
+    <string name="permission_body">Нічого не залишає ваш пристрій — застосунок не має доступу до мережі.</string>
+    <string name="permission_open_settings">Відкрити налаштування</string>
+
+    <!-- Розділи налаштувань -->
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_search">Пошук серед %d налаштувань</string>
+    <string name="settings_no_matches">Нічого не знайдено</string>
+    <string name="settings_appearance">Вигляд</string>
+    <string name="settings_library">Папки і фото</string>
+    <string name="settings_viewer">Перегляд і відео</string>
+    <string name="appearance_summary">%1$s, радіус %2$s</string>
+    <string name="viewer_summary">Панелі дій, 360°, відтворення</string>
+    <string name="section_general">Загальні</string>
+    <string name="section_text">Текст</string>
+    <string name="section_labels">Підписи</string>
+    <string name="section_start">Запуск</string>
+    <string name="section_scrolling">Прокручування</string>
+    <string name="section_viewer">Перегляд</string>
+    <string name="tab_photos">Фото</string>
+    <string name="setting_columns">Колонки</string>
+    <string name="setting_spacing">Відступи</string>
+    <string name="setting_position">Розташування</string>
+    <string name="setting_shade_labels">Затемнення під підписами</string>
+    <string name="setting_sort_by">Сортувати за</string>
+    <string name="setting_order">Порядок</string>
+    <string name="setting_group_by">Групувати за</string>
+    <string name="setting_folder_names">Назви папок</string>
+    <string name="setting_size_count">Розмір і кількість</string>
+    <string name="setting_hold_speed_hint">Утримуйте праву частину екрана</string>
+    <string name="setting_app_icon_hint">Застосується, коли ви вийдете із застосунку</string>
+    <string name="color_lightness">Світлість</string>
+    <plurals name="settings_found">
+        <item quantity="one">%d налаштування</item>
+        <item quantity="few">%d налаштування</item>
+        <item quantity="many">%d налаштувань</item>
+        <item quantity="other">%d налаштування</item>
+    </plurals>
+    <plurals name="preview_columns">
+        <item quantity="one">%d колонка</item>
+        <item quantity="few">%d колонки</item>
+        <item quantity="many">%d колонок</item>
+        <item quantity="other">%d колонки</item>
+    </plurals>
+    <string name="section_theme">Тема</string>
+    <string name="section_language">Мова</string>
+    <string name="section_grid">Сітка</string>
+    <string name="section_folders">Теки</string>
+    <string name="section_video">Відео</string>
+    <string name="section_backup">Резервна копія</string>
+    <string name="setting_export">Експорт налаштувань</string>
+    <string name="setting_export_hint">Також зберігає обране й вибір папок</string>
+    <string name="setting_import">Імпорт налаштувань</string>
+    <string name="setting_import_hint">Замінює те, що є зараз</string>
+    <string name="backup_import_confirm">Поточні налаштування, обране, закріплені та приховані папки буде замінено даними з резервної копії.</string>
+    <string name="backup_import_action">Вибрати файл</string>
+    <string name="backup_exported">Резервну копію збережено</string>
+    <string name="backup_export_failed">Не вдалося зберегти резервну копію</string>
+    <string name="backup_imported">Налаштування відновлено</string>
+    <string name="backup_import_failed">Цей файл не є резервною копією Simplify Gallery</string>
+    <string name="section_support">Підтримка</string>
+
+    <!-- Рядки налаштувань -->
+    <string name="setting_mode">Режим</string>
+    <string name="setting_accent">Акцент</string>
+    <string name="setting_custom_accent">Свій акцент</string>
+    <string name="setting_app_icon">Іконка застосунку</string>
+    <string name="setting_contrast">Контраст тексту</string>
+    <string name="setting_corner_radius">Радіус кутів</string>
+    <string name="setting_density">Відстань між рядками</string>
+    <string name="density_compact">Щільно</string>
+    <string name="density_comfortable">Просторо</string>
+    <string name="setting_font">Шрифт</string>
+    <string name="setting_interface_size">Розмір інтерфейсу</string>
+    <string name="setting_language">Мова застосунку</string>
+    <string name="setting_date_format">Формат дати</string>
+    <string name="date_format_device">Як на пристрої</string>
+    <string name="section_sorting">Сортування</string>
+    <string name="setting_sort_all">Сортувати фото й відео за</string>
+    <string name="order_old_new">Старіші</string>
+    <string name="order_new_old">Новіші</string>
+    <string name="order_a_z">А–Я</string>
+    <string name="order_z_a">Я–А</string>
+    <string name="order_small_large">Найменші</string>
+    <string name="order_large_small">Найбільші</string>
+    <string name="order_photos_gifs">Спершу фото</string>
+    <string name="order_gifs_photos">Спершу GIF</string>
+    <string name="setting_folder_columns">Стовпців тек</string>
+    <string name="setting_media_columns">Стовпців медіа</string>
+    <string name="setting_group_media">Групувати медіа за</string>
+    <string name="setting_scroll_direction">Напрямок прокручування</string>
+    <string name="setting_overlay_ui">Панель поверх сітки</string>
+    <string name="setting_overlay_ui_hint">Фото прокручуються під заголовком</string>
+    <string name="setting_fast_scroll">Швидке гортання</string>
+    <string name="setting_fast_scroll_hint">Тягніть повзунок, щоб перейти між датами</string>
+    <string name="setting_touch_feedback">Підсвітка дотику</string>
+    <string name="setting_details_position">Розташування підпису</string>
+    <string name="setting_ignored">Ігноровані теки</string>
+    <string name="setting_preview_spacing">Відступ між мініатюрами</string>
+    <string name="setting_crop">Обрізати у квадрат</string>
+    <string name="setting_crop_hint">Якщо вимкнено, зберігається початкова форма</string>
+    <string name="setting_video_duration">Тривалість відео</string>
+    <string name="setting_autoplay">Автовідтворення наступного відео</string>
+    <string name="setting_autoplay_hint">Якщо вимкнено, повторюється поточне</string>
+    <string name="setting_start_muted">Відео без звуку</string>
+    <string name="setting_background_playback">Відтворювати у згорнутому застосунку</string>
+    <string name="setting_background_playback_hint">Керування зі сповіщення</string>
+    <string name="setting_hold_speed">Утримуйте для прискорення</string>
+    <string name="hold_speed_off">Вимк.</string>
+    <string name="setting_contact">Звʼязатися з нами</string>
+
+    <!-- Попередній перегляд тек -->
+    <string name="preview_label">ПЕРЕГЛЯД</string>
+
+    <!-- Ігноровані теки -->
+    <string name="ignored_title">Ігноровані теки</string>
+    <string name="ignored_hint">Ігнорується: %1$d. Позначте папку, щоб сховати її з галереї.</string>
+
+    <!-- Режим теми -->
+    <string name="mode_auto">Авто</string>
+    <string name="mode_light">Світла</string>
+    <string name="mode_dark">Темна</string>
+    <string name="mode_black">Чорна</string>
+
+    <!-- Контраст -->
+    <string name="contrast_soft">М’який</string>
+    <string name="contrast_normal">Звичайний</string>
+    <string name="contrast_high">Високий</string>
+
+    <!-- Сортування -->
+    <string name="sort_date_taken">Датою зйомки</string>
+    <string name="sort_modified">Датою зміни</string>
+    <string name="sort_name">Назвою</string>
+    <string name="sort_size">Розміром</string>
+    <string name="sort_type">Типом вмісту</string>
+
+    <!-- Групування -->
+    <string name="group_today">Сьогодні</string>
+    <string name="group_yesterday">Учора</string>
+    <string name="group_none">Без груп</string>
+    <string name="group_day">Днем</string>
+    <string name="group_month">Місяцем</string>
+
+    <!-- Фільтр медіа -->
+    <string name="filter_all">Усі медіа</string>
+    <string name="filter_images">Зображення</string>
+    <string name="filter_videos">Відео</string>
+
+    <!-- Відступи -->
+    <string name="spacing_none">Немає</string>
+    <string name="spacing_small">Малий</string>
+    <string name="spacing_large">Великий</string>
+
+    <!-- Напрямок прокручування -->
+    <string name="scroll_down">Униз</string>
+    <string name="scroll_up">Угору</string>
+
+    <!-- Розташування підпису -->
+    <string name="placement_below">Знизу</string>
+    <string name="placement_overlay">На зображенні</string>
+
+    <!-- Вписування відео -->
+    <string name="fit_fit">Вписати</string>
+    <string name="fit_fill">Заповнити</string>
+    <string name="fit_stretch">Розтягнути</string>
+    <string name="video_unsupported">Це відео не вдається відтворити тут</string>
+    <string name="video_open_with">Відкрити в іншому застосунку</string>
+
+    <!-- Кольори іконки -->
+    <string name="icon_carbon">Вугільний</string>
+    <string name="icon_blue">Синій</string>
+    <string name="icon_purple">Фіолетовий</string>
+    <string name="icon_magenta">Пурпуровий</string>
+    <string name="icon_teal">Бірюзовий</string>
+    <string name="icon_green">Зелений</string>
+
+    <!-- Вибір, що слідує за системою -->
+    <string name="follow_system">Системна</string>
+
+    <!-- Редактор -->
+    <string name="editor_crop">Обрізати</string>
+    <string name="editor_adjust">Корекція</string>
+    <string name="editor_brightness">Яскравість</string>
+    <string name="editor_contrast">Контраст</string>
+    <string name="editor_saturation">Насиченість</string>
+    <string name="editor_saved">Збережено як копію</string>
+    <string name="action_save">Зберегти</string>
+    <string name="action_next">Далі</string>
+    <string name="action_reset">Скинути</string>
+    <string name="action_close">Закрити</string>
+    <string name="action_mirror">Дзеркально</string>
+    <string name="crop_free">Вільно</string>
+    <string name="editor_exposure">Експозиція</string>
+    <string name="editor_highlights">Світлі тони</string>
+    <string name="editor_shadows">Тіні</string>
+    <string name="editor_whites">Білі</string>
+    <string name="editor_blacks">Чорні</string>
+    <string name="editor_vibrance">Соковитість</string>
+    <string name="editor_temperature">Температура</string>
+    <string name="editor_tint">Відтінок</string>
+    <string name="action_undo">Відмінити</string>
+    <string name="action_redo">Повторити</string>
+    <string name="action_edit">Редагувати</string>
+    <string name="action_panorama">Перегляд 360°</string>
+    <string name="action_cancel">Скасувати</string>
+    <string name="editor_reset_all">Скинути все</string>
+    <string name="crop_original">Оригінал</string>
+    <string name="editor_straighten">Вирівняти</string>
+    <string name="action_done">Готово</string>
+    <string name="action_duplicate">Дублювати</string>
+    <string name="action_lock">Заблокувати</string>
+    <string name="action_unlock">Розблокувати</string>
+    <string name="blend_screen">Екран</string>
+    <string name="blend_overlay">Перекриття</string>
+    <string name="blend_multiply">Множення</string>
+    <string name="camera_digital">Цифрова</string>
+    <string name="camera_pocket">Кишенькова</string>
+    <string name="camera_zoom">Зум</string>
+    <string name="camera_instant">Миттєва</string>
+    <string name="camera_camcorder">Відеокамера</string>
+    <string name="camera_glare">Відблиск</string>
+    <string name="camera_hint_pick">Оберіть камеру, щоб надати фото її вигляд</string>
+    <string name="camera_hint_settings">Торкніться вибраної камери, щоб налаштувати її</string>
+    <string name="date_classic">Класична</string>
+    <string name="date_led">LED</string>
+    <string name="date_white">Біла</string>
+    <string name="date_ink">Чорнило</string>
+    <string name="editor_markup">Розмітка</string>
+    <string name="markup_pen">Ручка</string>
+    <string name="markup_pencil">Олівець</string>
+    <string name="markup_marker">Маркер</string>
+    <string name="markup_highlighter">Текстовиділювач</string>
+    <string name="markup_line">Лінія</string>
+    <string name="markup_arrow">Стрілка</string>
+    <string name="markup_rectangle">Прямокутник</string>
+    <string name="markup_ellipse">Еліпс</string>
+    <string name="markup_eraser">Гумка</string>
+    <string name="markup_clear">Очистити розмітку</string>
+    <string name="adjust_light">Світло</string>
+    <string name="adjust_color">Колір</string>
+    <string name="adjust_detail">Деталі</string>
+    <string name="curve_all">Усі канали</string>
+    <string name="markup_shapes">Фігури</string>
+    <string name="markup_size">Товщина лінії</string>
+    <string name="ink_custom">Свій колір</string>
+    <string name="camera_back">Назад до камер</string>
+    <string name="crop_left">Ліворуч</string>
+    <string name="crop_right">Праворуч</string>
+    <string name="crop_flip">Догори</string>
+    <string name="crop_skew">Нахил</string>
+    <string name="split_amount">Сила</string>
+    <string name="effect_none">Немає</string>
+    <string name="text_gesture_hint">Зведіть пальці, щоб змінити розмір · поверніть, щоб обернути</string>
+    <plurals name="adjust_changed">
+        <item quantity="one">змінено %d</item>
+        <item quantity="few">змінено %d</item>
+        <item quantity="many">змінено %d</item>
+        <item quantity="other">змінено %d</item>
+    </plurals>
+    <plurals name="effects_on">
+        <item quantity="one">%d ефект</item>
+        <item quantity="few">%d ефекти</item>
+        <item quantity="many">%d ефектів</item>
+        <item quantity="other">%d ефекту</item>
+    </plurals>
+    <plurals name="markup_marks">
+        <item quantity="one">%d позначка</item>
+        <item quantity="few">%d позначки</item>
+        <item quantity="many">%d позначок</item>
+        <item quantity="other">%d позначки</item>
+    </plurals>
+    <string name="editor_presets">Пресети</string>
+    <string name="editor_cameras">Камери</string>
+    <string name="editor_effects">Ефекти</string>
+    <string name="editor_text">Текст</string>
+    <string name="editor_fade">Вицвітання</string>
+    <string name="editor_clarity">Чіткість</string>
+    <string name="editor_sharpen">Різкість</string>
+    <string name="editor_glow">Сяйво</string>
+    <string name="editor_grain">Зерно</string>
+    <string name="editor_vignette">Віньєтка</string>
+    <string name="editor_curves">Криві</string>
+    <string name="editor_hsl">HSL</string>
+    <string name="editor_split">Розділення</string>
+    <string name="editor_title_curves">Тонова крива</string>
+    <string name="editor_title_hsl">Змішування кольорів</string>
+    <string name="editor_title_split">Розділене тонування</string>
+    <string name="editor_hue">Тон</string>
+    <string name="editor_luminance">Яскравість</string>
+    <string name="editor_intensity">Інтенсивність</string>
+    <string name="editor_opacity">Непрозорість</string>
+    <string name="editor_blend">Режим накладання</string>
+    <string name="editor_save_changes">Зберегти зміни</string>
+    <string name="editor_discard_changes">Відкинути зміни</string>
+    <string name="editor_hold_to_compare">Утримуйте, щоб порівняти</string>
+    <string name="effect_leak">Засвітка</string>
+    <string name="effect_dust">Пил</string>
+    <string name="effect_scratches">Подряпини</string>
+    <string name="effect_burn">Опік</string>
+    <string name="effect_vhs">VHS</string>
+    <string name="effect_date">Дата</string>
+    <string name="hue_red">Червоний</string>
+    <string name="hue_orange">Помаранчевий</string>
+    <string name="hue_yellow">Жовтий</string>
+    <string name="hue_green">Зелений</string>
+    <string name="hue_aqua">Бірюзовий</string>
+    <string name="hue_blue">Синій</string>
+    <string name="hue_purple">Фіолетовий</string>
+    <string name="hue_magenta">Пурпуровий</string>
+    <string name="pack_all">Усі</string>
+    <string name="pack_natural">Природні</string>
+    <string name="pack_warm">Теплі</string>
+    <string name="pack_cool">Холодні</string>
+    <string name="pack_film">Плівка</string>
+    <string name="pack_mono">Моно</string>
+    <string name="preset_clear">Чистий</string>
+    <string name="preset_soft">М’який</string>
+    <string name="preset_vivid">Яскравий</string>
+    <string name="preset_matte">Матовий</string>
+    <string name="preset_golden">Золотий</string>
+    <string name="preset_amber">Бурштин</string>
+    <string name="preset_sunset">Захід</string>
+    <string name="preset_peach">Персик</string>
+    <string name="preset_ocean">Океан</string>
+    <string name="preset_frost">Іній</string>
+    <string name="preset_dusk">Сутінки</string>
+    <string name="preset_mint">М’ята</string>
+    <string name="preset_faded">Вицвілий</string>
+    <string name="preset_classic">Класика</string>
+    <string name="preset_retro">Ретро</string>
+    <string name="preset_chrome">Хром</string>
+    <string name="preset_mono">Моно</string>
+    <string name="preset_mono_soft">Моно м’який</string>
+    <string name="preset_mono_deep">Моно глибокий</string>
+    <string name="preset_silver">Срібло</string>
+    <string name="split_balance">Баланс</string>
+    <string name="stock_soft">М’яка</string>
+    <string name="stock_cool">Холодна</string>
+    <string name="stock_mono">Моно</string>
+    <string name="text_add">Додати текст</string>
+    <string name="text_align">Вирівнювання</string>
+    <string name="text_hint">Торкніться тексту на фото або додайте новий</string>
+    <string name="text_placeholder">Почніть вводити</string>
+    <string name="text_plate">Тло</string>
+    <string name="action_copy">Копіювати</string>
+    <string name="action_copy_to">Копіювати до</string>
+    <string name="action_move_to">Перемістити до</string>
+    <string name="action_rename">Перейменувати</string>
+    <string name="action_copy_path">Копіювати шлях</string>
+    <string name="paths_copied">Шляхи скопійовано</string>
+    <string name="files_new_folder">Нова папка</string>
+    <string name="files_search_folders">Пошук папки</string>
+    <string name="files_copy_failed">Деякі файли не вдалося скопіювати</string>
+    <string name="files_move_failed">Деякі файли не вдалося перемістити</string>
+    <string name="files_delete_failed">Деякі файли не вдалося видалити</string>
+    <string name="files_rename_failed">Не вдалося перейменувати файл</string>
+    <string name="files_needs_access">%1$s · потрібен доступ</string>
+    <string name="files_access_title">Дозволити доступ до «%1$s»?</string>
+    <string name="files_access_message">Android дозволяє застосункам самостійно зберігати фото й відео лише в кількох стандартних папках, як-от DCIM і Pictures. «%1$s» до них не належить, тому потрібен ваш дозвіл — лише один раз.\n\nДалі Android відкриє цю папку: підтвердьте її та дозвольте доступ. Галерея отримає доступ тільки до цієї папки й більше не питатиме.\n\nЯкщо не дозволити, нічого не буде переміщено чи скопійовано, а файли залишаться на своїх місцях.</string>
+    <string name="files_access_continue">Продовжити</string>
+    <string name="location_loss_title">Продовжити без місця зйомки?</string>
+    <string name="location_loss_message">Без доступу до місця зйомки Android приховує його від застосунку. Скопійовані або перенесені файли втратять дані про місце.</string>
+    <string name="files_access_denied">Немає доступу до «%1$s». Нічого не переміщено й не скопійовано.</string>
+    <string name="files_access_wrong_folder">Це інша папка. Щоб продовжити, виберіть «%1$s».</string>
+    <string name="menu_rename_folder">Перейменувати папку</string>
+    <string name="folders_rename_failed">Не вдалося перейменувати папку</string>
+    <string name="new_folder_hint">Виберіть файли, які треба перемістити в нову папку</string>
+    <string name="action_create">Створити</string>
+    <string name="folder_recent">Нещодавні</string>
+    <string name="setting_show_recent">Показувати «Нещодавні»</string>
+    <string name="setting_show_recent_hint">Усі фото й відео першою плиткою</string>
+    <string name="setting_start_folder">Відкривати при запуску</string>
+    <string name="start_folder_all">Усі теки</string>
+    <string name="setting_paging">Гортати фото</string>
+    <string name="setting_paging_hint">Тап по лівому або правому краю. Відео завжди гортається свайпом.</string>
+    <string name="paging_swipe">Свайп</string>
+    <string name="paging_tap">Тап</string>
+    <string name="paging_both">Обидва</string>
+    <string name="setting_bars_photos">Показувати панелі при відкритті фото</string>
+    <string name="setting_bars_videos">Показувати панелі при відкритті відео</string>
+    <string name="setting_bars_hint">Якщо вимкнено, відкривається на весь екран. Торкніться, щоб повернути панелі.</string>
+    <string name="setting_top_bar">Верхня панель</string>
+    <string name="action_details">Деталі</string>
+    <string name="setting_viewer_scrim">Затемнення під панелями</string>
+    <string name="setting_viewer_scrim_hint">Також під назвами папок на обкладинках</string>
+    <string name="setting_panorama_all">360° для всіх медіа</string>
+    <string name="setting_panorama_all_hint">Додає кнопку до файлів без даних 360°</string>
+    <string name="setting_skip_prompts">Не питати перед змінами</string>
+    <string name="setting_skip_prompts_hint">Остаточне видалення все одно питає</string>
+    <string name="setting_sharp_pixels">Чіткі пікселі при збільшенні</string>
+    <string name="setting_sharp_pixels_hint">Для піксель-арту й малих зображень</string>
+    <string name="action_metadata">Метадані</string>
+    <string name="metadata_date">Дата</string>
+    <string name="metadata_time">Час</string>
+    <string name="metadata_description">Опис</string>
+    <string name="metadata_author">Автор</string>
+    <string name="metadata_location">Місце</string>
+    <string name="metadata_remove_location">Прибрати місце</string>
+    <string name="metadata_read_only">Змінювати можна лише фото JPEG, PNG і WebP</string>
+    <string name="metadata_save_failed">Не вдалося зберегти зміни</string>
+    <string name="details_lens">Об\'єктив</string>
+    <string name="details_focal_length">Фокусна відстань</string>
+    <string name="action_set_as">Встановити як</string>
+    <string name="action_wallpaper">Встановити як шпалери</string>
+    <string name="wallpaper_home">Головний екран</string>
+    <string name="wallpaper_lock">Екран блокування</string>
+    <string name="wallpaper_both">Головний екран і екран блокування</string>
+    <string name="wallpaper_set">Шпалери встановлено</string>
+    <string name="wallpaper_failed">Не вдалося встановити шпалери</string>
+    <string name="section_actions">Панелі дій</string>
+    <string name="setting_selection_bar">Під час вибору</string>
+    <string name="setting_viewer_bar">Під час перегляду</string>
+    <string name="actions_hint">Перетягуйте, щоб змінити порядок. Торкніться дії, щоб перемістити її між панеллю та меню ⋮, зніміть галочку, щоб приховати.</string>
+    <string name="actions_in_menu">У меню</string>
+    <string name="setting_actions_hint">Порядок, меню і приховані дії</string>
+    <string name="actions_overflow_hint">Якщо на панелі бракує місця, останні дії самі переходять у ⋮ і повертаються, коли місце з’явиться.</string>
+    <string name="setting_about">Про застосунок</string>
+    <string name="about_tagline">Галерея, що береже приватність. Без інтернету, без акаунта, без реклами.</string>
+    <string name="about_version">Версія</string>
+    <string name="about_badges">БЕЗ РЕКЛАМИ · БЕЗ АКАУНТА · БЕЗ МЕРЕЖІ</string>
+    <string name="about_info">Simplify my Gallery відкривається на ваших папках, такими, якими вони є на телефоні, а не на стрічці, яку хтось упорядкував за вас. Фото й відео читаються напряму з MediaStore і ніколи не залишають пристрій. Немає аналітики, звітів про збої чи акаунта, а в маніфесті немає дозволу на мережу, щоб усе це взагалі було можливим.</string>
+    <string name="about_license">Ліцензія</string>
+    <string name="about_section_app">Про застосунок</string>
+    <string name="about_section_credits">Відкритий код</string>
+    <string name="about_credits_hint">Simplify my Gallery — відкритий код за ліцензією Mozilla Public License 2.0, і він побудований на роботі цих проєктів.</string>
+    <string name="about_section_links">Посилання</string>
+    <string name="about_website">Вебсайт</string>
+    <string name="about_website_hint">simplifymy.app</string>
+    <string name="trash_title">Кошик</string>
+    <string name="trash_hint">Видалені файли зникають назавжди через 30 днів</string>
+    <string name="trash_empty">Кошик порожній</string>
+    <string name="trash_refused_message">Android не зміг перемістити ці файли в кошик. Видалити їх із телефону? Це не можна скасувати.</string>
+    <plurals name="trash_days_left">
+        <item quantity="one">ще %d день</item>
+        <item quantity="few">ще %d дні</item>
+        <item quantity="many">ще %d днів</item>
+        <item quantity="other">ще %d дня</item>
+    </plurals>
+    <string name="action_restore">Відновити</string>
+    <string name="action_delete_forever">Видалити назавжди</string>
+    <string name="editor_saved_to_pictures">Збережено в папку Pictures</string>
+    <string name="editor_save_failed">Не вдалося зберегти фото</string>
+    <string name="editor_trim">Обрізка</string>
+    <string name="editor_no_changes">Без змін</string>
+    <string name="video_full_length">Повна довжина</string>
+    <string name="video_trimmed">Обрізано</string>
+    <string name="video_length">Тривалість</string>
+    <string name="video_save_copy">Зберегти копію</string>
+    <string name="video_resolution">Роздільність</string>
+    <string name="video_quality">Якість</string>
+    <string name="quality_high">Висока</string>
+    <string name="quality_medium">Середня</string>
+    <string name="quality_low">Низька</string>
+    <string name="video_saving">Збереження</string>
+    <string name="video_saved_to_movies">Збережено в папку Movies</string>
+    <string name="video_save_failed">Не вдалося зберегти відео</string>
+    <string name="action_play">Відтворити</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_mute">Вимкнути звук</string>
+    <string name="action_unmute">Увімкнути звук</string>
+    <string name="egg_kicker">simplify my gallery · пасхалка</string>
+    <string name="egg_found">Ви знайшли\nпасхалку</string>
+    <string name="egg_tap_to_play">торкніться, щоб грати</string>
+    <string name="egg_credit">космічна качка · музика: Overclocked Heart</string>
+    <string name="egg_quack">кря</string>
+    <string name="egg_mute">тихо</string>
+    <string name="egg_sound">звук</string>
+    <string name="egg_exit">вийти</string>
+    <string name="egg_steer">Керування</string>
+    <string name="egg_scroll">SIMPLIFY MY GALLERY ПРЕДСТАВЛЯЄ ... КОСМІЧНА КАЧКА ... ВИ ТОРКНУЛИСЯ КАЧКИ П’ЯТЬ РАЗІВ, І ОСЬ ВИ ТУТ ... У ПОПЕРЕДНІХ СЕРІЯХ: ХТОСЬ ВИСМИКНУВ ПРОБКУ, І ВСЯ ВАННА КІМНАТА ВИЙШЛА НА ОРБІТУ. КАЧКА ВДЯГЛА ШОЛОМ. З КАЧКОЮ ВСЕ ГАРАЗД ... КАЧКА ОЗБРОЄНА БУЛЬБАШКОВИМ БЛАСТЕРОМ. ДЕСЬ ПОРУЧ ПЛАВАЄ ДРУГИЙ - ЗЛОВІТЬ ЙОГО, І БУЛЬБАШОК СТАНЕ ВДВІЧІ БІЛЬШЕ ... ЛУСКАЙТЕ ЗАМЕРЗЛЕ МИЛО, УХИЛЯЙТЕСЯ ВІД ШАМПУНЮ, РЯТУЙТЕ КАЧЕНЯТ, ТРИМАЙТЕСЯ ПОДАЛІ ВІД ЗЛИВІВ І НЕ ДОВІРЯЙТЕ ПРОБЦІ ... ДЖОЙСТИК - ЛЕТІТИ, КРЯ - СТРІЛЯТИ. АБО ПРОСТО ДИВІТЬСЯ, КАЧКА ЗНАЄ, ЩО РОБИТЬ ... МУЗИКА - OVERCLOCKED HEART, КЕЙГЕН-МЕЛОДІЯ, ЯКА ГРАЄ НАЖИВО З ФАЙЛУ .XM ... БЕЗ РЕКЛАМИ, БЕЗ АКАУНТА, БЕЗ МЕРЕЖІ. КАЧКА ТЕЖ НІЧОГО НЕ ЗБИРАЄ, КРІМ КАЧЕНЯТ ... ВІТАННЯ ВСІМ ВАННИМ АСТРОНАВТАМ І ВАМ, БО ВИ ЦЕ ЗНАЙШЛИ ♥ ... КРЯ</string>
+    <string name="egg_blaster_incoming">СЮДИ ПЛИВЕ БЛАСТЕР</string>
+    <string name="egg_plug_awakens">ПРОБКА ПРОКИДАЄТЬСЯ</string>
+    <string name="egg_spaghettified">СПАГЕТИФІКАЦІЯ!</string>
+    <string name="egg_double_blaster">ПОДВІЙНИЙ БЛАСТЕР!</string>
+    <string name="egg_drain_cleared">ЗЛИВ ПРОЧИЩЕНО!</string>
+    <string name="egg_popped">ЛУСНУТО</string>
+    <string name="egg_ducklings">КАЧЕНЯТА</string>
+    <string name="egg_bath_plug">ПРОБКА</string>
+    <string name="egg_muted">БЕЗ ЗВУКУ</string>
+    <string name="egg_tap_to_squeak">ТОРКНІТЬСЯ, ЩОБ ПИСНУТИ</string>
+    <string-array name="egg_bonks">
+        <item>БАМ!</item>
+        <item>ОЙ!</item>
+        <item>ПІСК?!</item>
+        <item>ГРУБО!</item>
+    </string-array>
+    <string-array name="egg_quacks">
+        <item>КРЯ!</item>
+        <item>ВРЯТОВАНО!</item>
+        <item>ПІ!</item>
+        <item>+1 КАЧЕНЯ</item>
+    </string-array>
+
+    <string name="menu_sort_layout">Сортування й вигляд</string>
+    <string name="sort_path">Шляхом</string>
+    <string name="sort_custom">Власним порядком</string>
+    <string name="menu_arrange_folders">Упорядкувати папки</string>
+    <string name="arrange_hint">Утримуйте папку й перетягніть її на нове місце</string>
+    <string name="setting_sort_folders">Сортувати папки за</string>
+
+    <string name="menu_sort">Сортувати за</string>
+    <string name="sort_reset">Скинути до типових</string>
+    <string name="sort_reset_hint">Сортування, групування й колонки з Налаштувань</string>
+    <string name="level_brightness">Яскравість</string>
+    <string name="level_volume">Гучність</string>
+    <string name="action_private">Перенести в приватне</string>
+    <string name="vault_title">Приватні папки</string>
+    <string name="vault_hint">Сховані від інших застосунків на цьому телефоні</string>
+    <string name="vault_warning">Видалення застосунку або очищення його даних назавжди знищить приватні файли.</string>
+    <string name="vault_empty">Тут поки порожньо. Виберіть фото або папки й натисніть «Перенести в приватне».</string>
+    <string name="vault_new_folder">Нова приватна папка</string>
+    <string name="vault_moving">Переносимо в приватне…</string>
+    <string name="vault_moving_hint">Копіюємо файли, потім Android попросить видалити оригінали</string>
+    <string name="vault_move_failed">Деякі елементи не вдалося перенести</string>
+    <string name="vault_restore_failed">Деякі елементи не вдалося відновити</string>
+    <string name="vault_delete_title">Видалити назавжди?</string>
+    <string name="vault_delete_message">Вибрані елементи буде видалено з телефону. Це не можна скасувати.</string>
+    <string name="lock_pin">PIN</string>
+    <string name="lock_password">Пароль</string>
+    <string name="lock_pattern">Ключ</string>
+    <string name="lock_enter_pin">Введіть PIN</string>
+    <string name="lock_enter_password">Введіть пароль</string>
+    <string name="lock_draw_pattern">Намалюйте ключ</string>
+    <string name="lock_choose">Захист приватних папок</string>
+    <string name="lock_confirm">Повторіть для підтвердження</string>
+    <string name="lock_too_short">Щонайменше 4 цифри, символи або точки</string>
+    <string name="lock_mismatch">Не збігається. Почніть спочатку</string>
+    <string name="lock_wrong">Неправильно. Спробуйте ще</string>
+    <string name="lock_fingerprint">Розблоковувати відбитком</string>
+    <string name="lock_fingerprint_hint">PIN, пароль або ключ теж працюватимуть</string>
+    <string name="lock_use_fingerprint">Відбиток пальця</string>
+    <string name="lock_forgot">Забули?</string>
+    <string name="lock_reset_title">Підтвердьте, що це ви, щоб задати новий захист</string>
+    <string name="lock_change">Змінити захист</string>
+
+    <string name="widget_name">Фото</string>
+    <string name="widget_name_mosaic">Фотомозаїка</string>
+    <string name="widget_name_strip">Фотострічка</string>
+    <string name="widget_description">Фото з Обраного і ваших тек</string>
+    <string name="widget_title">Віджет «Фото»</string>
+    <string name="widget_sources">Джерела</string>
+    <string name="widget_favorites">Обране</string>
+    <string name="widget_boost">Частіше з Обраного</string>
+    <string name="widget_boost_hint">кожне друге фото — з Обраного</string>
+    <string name="widget_display">Показ</string>
+    <string name="widget_order">Порядок</string>
+    <string name="widget_order_random">Випадково</string>
+    <string name="widget_order_recent">Нові</string>
+    <string name="widget_order_on_this_day">Цей день</string>
+    <string name="widget_layout">Вигляд</string>
+    <string name="widget_layout_single">Одне</string>
+    <string name="widget_layout_mosaic">Мозаїка</string>
+    <string name="widget_layout_strip">Смужка</string>
+    <string name="widget_refresh">Оновлення</string>
+    <string name="widget_refresh_quarter">15 хв</string>
+    <string name="widget_refresh_hour">1 год</string>
+    <string name="widget_refresh_day">День</string>
+    <string name="widget_refresh_manual">Вручну</string>
+    <string name="widget_tap">Натиск</string>
+    <string name="widget_tap_open">Відкрити</string>
+    <string name="widget_tap_next">Наступне</string>
+    <string name="widget_appearance">Вигляд віджета</string>
+    <string name="widget_captions">Підписи</string>
+    <string name="widget_show_name">Назва теки</string>
+    <string name="widget_show_date">Дата зйомки</string>
+    <string name="widget_photos_only">Лише фото</string>
+    <string name="widget_photos_only_hint">відео пропускаються</string>
+    <string name="widget_save">Зберегти</string>
+    <string name="widget_empty">Немає фото</string>
+    <string name="widget_empty_hint">у вибраних джерелах</string>
+    <string name="widget_setup">Налаштувати</string>
+    <string name="widget_no_access">Немає доступу</string>
+    <string name="widget_no_access_hint">до фото й відео</string>
+    <string name="widget_allow">Дозволити</string>
+</resources>

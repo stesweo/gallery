@@ -1,0 +1,611 @@
+<resources>
+    <string name="app_name">Galería</string>
+
+    <!-- Toolbar and selection -->
+    <string name="action_search">Buscar</string>
+    <string name="action_more">Más opciones</string>
+    <string name="action_ignore">Ignorar</string>
+    <string name="action_pin">Fijar</string>
+    <string name="action_unpin">Desfijar</string>
+    <string name="pinned">Fijada</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_share">Compartir</string>
+    <string name="action_favorite">Favorito</string>
+    <string name="action_select_all">Todo</string>
+    <string name="selection_count">%1$d seleccionados</string>
+    <string name="selection_hint_long_press">Mantén pulsado para seleccionar</string>
+    <string name="selection_hint_tap">Toca para añadir o quitar</string>
+
+    <!-- Menus -->
+    <string name="menu_show">Mostrar</string>
+    <string name="menu_group_by">Agrupar por</string>
+    <string name="menu_ignore_folder">Ignorar carpeta</string>
+    <string name="menu_refresh">Actualizar</string>
+    <string name="menu_settings">Ajustes</string>
+
+    <!-- Media grid -->
+    <string name="media_summary">%1$s elementos · %2$s</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Buscar por nombre de archivo</string>
+    <string name="search_no_matches">Sin resultados</string>
+    <string name="search_results">%1$s resultados</string>
+
+    <!-- Viewer -->
+    <string name="details_title">DETALLES</string>
+    <string name="details_size">Tamaño</string>
+    <string name="details_dimensions">Dimensiones</string>
+    <string name="details_camera">Cámara</string>
+    <string name="details_exposure">Exposición</string>
+    <string name="details_path">Ruta</string>
+
+    <!-- Permission -->
+    <string name="permission_title">Galería necesita acceso a tus fotos y vídeos</string>
+    <string name="permission_body">Nada sale de tu dispositivo: la app no tiene permiso de red.</string>
+    <string name="permission_open_settings">Abrir ajustes</string>
+
+    <!-- Settings sections -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_search">Buscar en %d ajustes</string>
+    <string name="settings_no_matches">Sin resultados</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_library">Carpetas y fotos</string>
+    <string name="settings_viewer">Visor y vídeo</string>
+    <string name="appearance_summary">%1$s, radio %2$s</string>
+    <string name="viewer_summary">Barras de acciones, 360°, reproducción</string>
+    <string name="section_general">General</string>
+    <string name="section_text">Texto</string>
+    <string name="section_labels">Etiquetas</string>
+    <string name="section_start">Inicio</string>
+    <string name="section_scrolling">Desplazamiento</string>
+    <string name="section_viewer">Visor</string>
+    <string name="tab_photos">Fotos</string>
+    <string name="setting_columns">Columnas</string>
+    <string name="setting_spacing">Espaciado</string>
+    <string name="setting_position">Posición</string>
+    <string name="setting_shade_labels">Sombra tras las etiquetas</string>
+    <string name="setting_sort_by">Ordenar por</string>
+    <string name="setting_order">Orden</string>
+    <string name="setting_group_by">Agrupar por</string>
+    <string name="setting_folder_names">Nombres de carpetas</string>
+    <string name="setting_size_count">Tamaño y cantidad</string>
+    <string name="setting_hold_speed_hint">Mantén pulsado el lado derecho</string>
+    <string name="setting_app_icon_hint">Se aplica al salir de la app</string>
+    <string name="color_lightness">Luminosidad</string>
+    <plurals name="settings_found">
+        <item quantity="one">%d ajuste</item>
+        <item quantity="many">%d ajustes</item>
+        <item quantity="other">%d ajustes</item>
+    </plurals>
+    <plurals name="preview_columns">
+        <item quantity="one">%d columna</item>
+        <item quantity="many">%d columnas</item>
+        <item quantity="other">%d columnas</item>
+    </plurals>
+    <string name="section_theme">Tema</string>
+    <string name="section_language">Idioma</string>
+    <string name="section_grid">Cuadrícula</string>
+    <string name="section_folders">Carpetas</string>
+    <string name="section_video">Vídeo</string>
+    <string name="section_backup">Copia de seguridad</string>
+    <string name="setting_export">Exportar ajustes</string>
+    <string name="setting_export_hint">También guarda favoritos y opciones de carpetas</string>
+    <string name="setting_import">Importar ajustes</string>
+    <string name="setting_import_hint">Sustituye lo que tienes ahora</string>
+    <string name="backup_import_confirm">Tus ajustes, favoritos y carpetas fijadas y ocultas actuales se sustituirán por los de la copia.</string>
+    <string name="backup_import_action">Elegir archivo</string>
+    <string name="backup_exported">Copia guardada</string>
+    <string name="backup_export_failed">No se pudo guardar la copia</string>
+    <string name="backup_imported">Ajustes restaurados</string>
+    <string name="backup_import_failed">Este archivo no es una copia de Simplify Gallery</string>
+    <string name="section_support">Soporte</string>
+
+    <!-- Settings rows -->
+    <string name="setting_mode">Modo</string>
+    <string name="setting_accent">Color de acento</string>
+    <string name="setting_custom_accent">Acento propio</string>
+    <string name="setting_app_icon">Icono de la app</string>
+    <string name="setting_contrast">Contraste del texto</string>
+    <string name="setting_corner_radius">Radio de esquinas</string>
+    <string name="setting_density">Espacio entre filas</string>
+    <string name="density_compact">Compacto</string>
+    <string name="density_comfortable">Amplio</string>
+    <string name="setting_font">Fuente</string>
+    <string name="setting_interface_size">Tamaño de la interfaz</string>
+    <string name="setting_language">Idioma de la app</string>
+    <string name="setting_date_format">Formato de fecha</string>
+    <string name="date_format_device">Según el dispositivo</string>
+    <string name="section_sorting">Ordenación</string>
+    <string name="setting_sort_all">Ordenar fotos y vídeos por</string>
+    <string name="order_old_new">Más antiguas</string>
+    <string name="order_new_old">Más recientes</string>
+    <string name="order_a_z">A a Z</string>
+    <string name="order_z_a">Z a A</string>
+    <string name="order_small_large">Más pequeñas</string>
+    <string name="order_large_small">Más grandes</string>
+    <string name="order_photos_gifs">Fotos primero</string>
+    <string name="order_gifs_photos">GIF primero</string>
+    <string name="setting_folder_columns">Columnas de carpetas</string>
+    <string name="setting_media_columns">Columnas de medios</string>
+    <string name="setting_group_media">Agrupar medios por</string>
+    <string name="setting_scroll_direction">Dirección de desplazamiento</string>
+    <string name="setting_overlay_ui">Superponer la barra superior</string>
+    <string name="setting_overlay_ui_hint">Las fotos pasan por debajo del título</string>
+    <string name="setting_fast_scroll">Desplazamiento rápido</string>
+    <string name="setting_fast_scroll_hint">Arrastra el tirador para saltar entre fechas</string>
+    <string name="setting_touch_feedback">Resaltado al tocar</string>
+    <string name="setting_details_position">Posición de los detalles</string>
+    <string name="setting_ignored">Carpetas ignoradas</string>
+    <string name="setting_preview_spacing">Espaciado de miniaturas</string>
+    <string name="setting_crop">Recortar en cuadrados</string>
+    <string name="setting_crop_hint">Desactivado conserva la forma original</string>
+    <string name="setting_video_duration">Duración del vídeo</string>
+    <string name="setting_autoplay">Reproducir el siguiente vídeo</string>
+    <string name="setting_autoplay_hint">Desactivado repite el actual</string>
+    <string name="setting_start_muted">Vídeos sin sonido</string>
+    <string name="setting_background_playback">Seguir reproduciendo al minimizar</string>
+    <string name="setting_background_playback_hint">Se controla desde la notificación</string>
+    <string name="setting_hold_speed">Mantén para acelerar</string>
+    <string name="hold_speed_off">No</string>
+    <string name="setting_contact">Contacto</string>
+
+    <!-- Folder preview -->
+    <string name="preview_label">VISTA PREVIA</string>
+
+    <!-- Ignored folders -->
+    <string name="ignored_title">Carpetas ignoradas</string>
+    <string name="ignored_hint">%1$d ignoradas. Marca una carpeta para ocultarla de la galería.</string>
+
+    <!-- Theme mode -->
+    <string name="mode_auto">Auto</string>
+    <string name="mode_light">Claro</string>
+    <string name="mode_dark">Oscuro</string>
+    <string name="mode_black">Negro</string>
+
+    <!-- Contrast -->
+    <string name="contrast_soft">Suave</string>
+    <string name="contrast_normal">Normal</string>
+    <string name="contrast_high">Alto</string>
+
+    <!-- Sorting -->
+    <string name="sort_date_taken">Fecha de captura</string>
+    <string name="sort_modified">Modificación</string>
+    <string name="sort_name">Nombre</string>
+    <string name="sort_size">Tamaño</string>
+    <string name="sort_type">Tipo de contenido</string>
+
+    <!-- Grouping -->
+    <string name="group_today">Hoy</string>
+    <string name="group_yesterday">Ayer</string>
+    <string name="group_none">Ninguno</string>
+    <string name="group_day">Día</string>
+    <string name="group_month">Mes</string>
+
+    <!-- Media filter -->
+    <string name="filter_all">Todo</string>
+    <string name="filter_images">Imágenes</string>
+    <string name="filter_videos">Vídeos</string>
+
+    <!-- Spacing -->
+    <string name="spacing_none">Ninguno</string>
+    <string name="spacing_small">Pequeño</string>
+    <string name="spacing_large">Grande</string>
+
+    <!-- Scroll direction -->
+    <string name="scroll_down">Abajo</string>
+    <string name="scroll_up">Arriba</string>
+
+    <!-- Details placement -->
+    <string name="placement_below">Debajo</string>
+    <string name="placement_overlay">Sobre la imagen</string>
+
+    <!-- Video fit -->
+    <string name="fit_fit">Ajustar</string>
+    <string name="fit_fill">Rellenar</string>
+    <string name="fit_stretch">Estirar</string>
+    <string name="video_unsupported">Este vídeo no se puede reproducir aquí</string>
+    <string name="video_open_with">Abrir en otra app</string>
+
+    <!-- App icon colours -->
+    <string name="icon_carbon">Carbón</string>
+    <string name="icon_blue">Azul</string>
+    <string name="icon_purple">Morado</string>
+    <string name="icon_magenta">Magenta</string>
+    <string name="icon_teal">Verde azulado</string>
+    <string name="icon_green">Verde</string>
+
+    <!-- Language and font choices that follow the device -->
+    <string name="follow_system">Sistema</string>
+
+    <!-- Editor -->
+    <string name="editor_crop">Recortar</string>
+    <string name="editor_adjust">Ajustar</string>
+    <string name="editor_brightness">Brillo</string>
+    <string name="editor_contrast">Contraste</string>
+    <string name="editor_saturation">Saturación</string>
+    <string name="editor_saved">Guardado como copia</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_next">Siguiente</string>
+    <string name="action_reset">Restablecer</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_mirror">Reflejar</string>
+    <string name="crop_free">Libre</string>
+    <string name="editor_exposure">Exposición</string>
+    <string name="editor_highlights">Altas luces</string>
+    <string name="editor_shadows">Sombras</string>
+    <string name="editor_whites">Blancos</string>
+    <string name="editor_blacks">Negros</string>
+    <string name="editor_vibrance">Intensidad</string>
+    <string name="editor_temperature">Temperatura</string>
+    <string name="editor_tint">Matiz</string>
+    <string name="action_undo">Deshacer</string>
+    <string name="action_redo">Rehacer</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_panorama">Vista 360°</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="editor_reset_all">Restablecer todo</string>
+    <string name="crop_original">Original</string>
+    <string name="editor_straighten">Enderezar</string>
+    <string name="action_done">Listo</string>
+    <string name="action_duplicate">Duplicar</string>
+    <string name="action_lock">Bloquear</string>
+    <string name="action_unlock">Desbloquear</string>
+    <string name="blend_screen">Trama</string>
+    <string name="blend_overlay">Superponer</string>
+    <string name="blend_multiply">Multiplicar</string>
+    <string name="camera_digital">Digital</string>
+    <string name="camera_pocket">Bolsillo</string>
+    <string name="camera_zoom">Zoom</string>
+    <string name="camera_instant">Instantánea</string>
+    <string name="camera_camcorder">Videocámara</string>
+    <string name="camera_glare">Destello</string>
+    <string name="camera_hint_pick">Elige una cámara para dar su estilo a la foto</string>
+    <string name="camera_hint_settings">Toca la cámara elegida para ver sus ajustes</string>
+    <string name="date_classic">Clásica</string>
+    <string name="date_led">LED</string>
+    <string name="date_white">Blanca</string>
+    <string name="date_ink">Tinta</string>
+    <string name="editor_markup">Marcado</string>
+    <string name="markup_pen">Bolígrafo</string>
+    <string name="markup_pencil">Lápiz</string>
+    <string name="markup_marker">Rotulador</string>
+    <string name="markup_highlighter">Subrayador</string>
+    <string name="markup_line">Línea</string>
+    <string name="markup_arrow">Flecha</string>
+    <string name="markup_rectangle">Rectángulo</string>
+    <string name="markup_ellipse">Elipse</string>
+    <string name="markup_eraser">Borrador</string>
+    <string name="markup_clear">Borrar marcas</string>
+    <string name="adjust_light">Luz</string>
+    <string name="adjust_color">Color</string>
+    <string name="adjust_detail">Detalle</string>
+    <string name="curve_all">Todos los canales</string>
+    <string name="markup_shapes">Formas</string>
+    <string name="markup_size">Grosor del trazo</string>
+    <string name="ink_custom">Color propio</string>
+    <string name="camera_back">Volver a las cámaras</string>
+    <string name="crop_left">Izquierda</string>
+    <string name="crop_right">Derecha</string>
+    <string name="crop_flip">Voltear</string>
+    <string name="crop_skew">Inclinar</string>
+    <string name="split_amount">Cantidad</string>
+    <string name="effect_none">Ninguno</string>
+    <string name="text_gesture_hint">Pellizca para cambiar el tamaño · gira para rotar</string>
+    <plurals name="adjust_changed">
+        <item quantity="one">%d cambiado</item>
+        <item quantity="many">%d cambiados</item>
+        <item quantity="other">%d cambiados</item>
+    </plurals>
+    <plurals name="effects_on">
+        <item quantity="one">%d efecto activo</item>
+        <item quantity="many">%d efectos activos</item>
+        <item quantity="other">%d efectos activos</item>
+    </plurals>
+    <plurals name="markup_marks">
+        <item quantity="one">%d trazo</item>
+        <item quantity="many">%d trazos</item>
+        <item quantity="other">%d trazos</item>
+    </plurals>
+    <string name="editor_presets">Ajustes</string>
+    <string name="editor_cameras">Cámaras</string>
+    <string name="editor_effects">Efectos</string>
+    <string name="editor_text">Texto</string>
+    <string name="editor_fade">Desvanecer</string>
+    <string name="editor_clarity">Claridad</string>
+    <string name="editor_sharpen">Enfoque</string>
+    <string name="editor_glow">Brillo</string>
+    <string name="editor_grain">Grano</string>
+    <string name="editor_vignette">Viñeta</string>
+    <string name="editor_curves">Curvas</string>
+    <string name="editor_hsl">HSL</string>
+    <string name="editor_split">Dividido</string>
+    <string name="editor_title_curves">Curva de tonos</string>
+    <string name="editor_title_hsl">Mezcla de color</string>
+    <string name="editor_title_split">Virado dividido</string>
+    <string name="editor_hue">Tono</string>
+    <string name="editor_luminance">Luminancia</string>
+    <string name="editor_intensity">Intensidad</string>
+    <string name="editor_opacity">Opacidad</string>
+    <string name="editor_blend">Modo de fusión</string>
+    <string name="editor_save_changes">Guardar cambios</string>
+    <string name="editor_discard_changes">Descartar cambios</string>
+    <string name="editor_hold_to_compare">Mantén para comparar</string>
+    <string name="effect_leak">Fuga de luz</string>
+    <string name="effect_dust">Polvo</string>
+    <string name="effect_scratches">Arañazos</string>
+    <string name="effect_burn">Quemado</string>
+    <string name="effect_vhs">VHS</string>
+    <string name="effect_date">Fecha</string>
+    <string name="hue_red">Rojo</string>
+    <string name="hue_orange">Naranja</string>
+    <string name="hue_yellow">Amarillo</string>
+    <string name="hue_green">Verde</string>
+    <string name="hue_aqua">Aguamarina</string>
+    <string name="hue_blue">Azul</string>
+    <string name="hue_purple">Morado</string>
+    <string name="hue_magenta">Magenta</string>
+    <string name="pack_all">Todos</string>
+    <string name="pack_natural">Natural</string>
+    <string name="pack_warm">Cálido</string>
+    <string name="pack_cool">Frío</string>
+    <string name="pack_film">Película</string>
+    <string name="pack_mono">Mono</string>
+    <string name="preset_clear">Nítido</string>
+    <string name="preset_soft">Suave</string>
+    <string name="preset_vivid">Vívido</string>
+    <string name="preset_matte">Mate</string>
+    <string name="preset_golden">Dorado</string>
+    <string name="preset_amber">Ámbar</string>
+    <string name="preset_sunset">Atardecer</string>
+    <string name="preset_peach">Melocotón</string>
+    <string name="preset_ocean">Océano</string>
+    <string name="preset_frost">Escarcha</string>
+    <string name="preset_dusk">Anochecer</string>
+    <string name="preset_mint">Menta</string>
+    <string name="preset_faded">Desvaído</string>
+    <string name="preset_classic">Clásico</string>
+    <string name="preset_retro">Retro</string>
+    <string name="preset_chrome">Cromo</string>
+    <string name="preset_mono">Mono</string>
+    <string name="preset_mono_soft">Mono suave</string>
+    <string name="preset_mono_deep">Mono profundo</string>
+    <string name="preset_silver">Plata</string>
+    <string name="split_balance">Equilibrio</string>
+    <string name="stock_soft">Suave</string>
+    <string name="stock_cool">Fría</string>
+    <string name="stock_mono">Mono</string>
+    <string name="text_add">Añadir texto</string>
+    <string name="text_align">Alineación</string>
+    <string name="text_hint">Toca un texto de la foto o añade uno nuevo</string>
+    <string name="text_placeholder">Empieza a escribir</string>
+    <string name="text_plate">Fondo</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_copy_to">Copiar a</string>
+    <string name="action_move_to">Mover a</string>
+    <string name="action_rename">Cambiar nombre</string>
+    <string name="action_copy_path">Copiar ruta</string>
+    <string name="paths_copied">Rutas copiadas</string>
+    <string name="files_new_folder">Nueva carpeta</string>
+    <string name="files_search_folders">Buscar carpetas</string>
+    <string name="files_copy_failed">No se pudieron copiar algunos archivos</string>
+    <string name="files_move_failed">No se pudieron mover algunos archivos</string>
+    <string name="files_delete_failed">No se pudieron eliminar algunos archivos</string>
+    <string name="files_rename_failed">No se pudo cambiar el nombre del archivo</string>
+    <string name="files_needs_access">%1$s · requiere acceso</string>
+    <string name="files_access_title">¿Permitir acceso a «%1$s»?</string>
+    <string name="files_access_message">Android solo deja que las apps guarden fotos y vídeos por su cuenta en unas pocas carpetas estándar, como DCIM y Pictures. «%1$s» no es una de ellas, así que hace falta tu permiso una sola vez.\n\nA continuación, Android abrirá esta carpeta: confírmala y permite el acceso. La galería solo tendrá acceso a esta carpeta y no volverá a preguntar.\n\nSi no lo permites, no se moverá ni copiará nada y tus archivos se quedarán donde están.</string>
+    <string name="files_access_continue">Continuar</string>
+    <string name="location_loss_title">¿Continuar sin ubicación?</string>
+    <string name="location_loss_message">Sin acceso a la ubicación de las fotos, Android la oculta a la app. Los archivos copiados o movidos perderán el lugar donde se tomaron.</string>
+    <string name="files_access_denied">Sin acceso a «%1$s». No se ha movido ni copiado nada.</string>
+    <string name="files_access_wrong_folder">Es otra carpeta. Para continuar, elige «%1$s».</string>
+    <string name="menu_rename_folder">Cambiar el nombre de la carpeta</string>
+    <string name="folders_rename_failed">No se pudo cambiar el nombre de la carpeta</string>
+    <string name="new_folder_hint">Selecciona los elementos que quieres mover a la carpeta nueva</string>
+    <string name="action_create">Crear</string>
+    <string name="folder_recent">Recientes</string>
+    <string name="setting_show_recent">Mostrar Recientes</string>
+    <string name="setting_show_recent_hint">Todas las fotos y vídeos, como primer mosaico</string>
+    <string name="setting_start_folder">Abrir al iniciar</string>
+    <string name="start_folder_all">Todas las carpetas</string>
+    <string name="setting_paging">Cambiar de foto con</string>
+    <string name="setting_paging_hint">Toca el borde izquierdo o derecho. Los vídeos siempre se deslizan.</string>
+    <string name="paging_swipe">Deslizar</string>
+    <string name="paging_tap">Tocar</string>
+    <string name="paging_both">Ambos</string>
+    <string name="setting_bars_photos">Mostrar barras al abrir fotos</string>
+    <string name="setting_bars_videos">Mostrar barras al abrir vídeos</string>
+    <string name="setting_bars_hint">Desactivado abre a pantalla completa. Toca para recuperarlas.</string>
+    <string name="setting_top_bar">Barra superior</string>
+    <string name="action_details">Detalles</string>
+    <string name="setting_viewer_scrim">Sombra tras las barras</string>
+    <string name="setting_viewer_scrim_hint">También tras los nombres de carpeta en las portadas</string>
+    <string name="setting_panorama_all">360° para todo el contenido</string>
+    <string name="setting_panorama_all_hint">Añade el botón a archivos sin datos 360°</string>
+    <string name="setting_skip_prompts">No preguntar antes de los cambios</string>
+    <string name="setting_skip_prompts_hint">Eliminar para siempre sigue preguntando</string>
+    <string name="setting_sharp_pixels">Píxeles nítidos al ampliar</string>
+    <string name="setting_sharp_pixels_hint">Para pixel art e imágenes pequeñas</string>
+    <string name="action_metadata">Metadatos</string>
+    <string name="metadata_date">Fecha</string>
+    <string name="metadata_time">Hora</string>
+    <string name="metadata_description">Descripción</string>
+    <string name="metadata_author">Autor</string>
+    <string name="metadata_location">Ubicación</string>
+    <string name="metadata_remove_location">Quitar ubicación</string>
+    <string name="metadata_read_only">Solo se pueden editar fotos JPEG, PNG y WebP</string>
+    <string name="metadata_save_failed">No se pudieron guardar los cambios</string>
+    <string name="details_lens">Objetivo</string>
+    <string name="details_focal_length">Distancia focal</string>
+    <string name="action_set_as">Establecer como</string>
+    <string name="action_wallpaper">Establecer como fondo</string>
+    <string name="wallpaper_home">Pantalla de inicio</string>
+    <string name="wallpaper_lock">Pantalla de bloqueo</string>
+    <string name="wallpaper_both">Pantalla de inicio y de bloqueo</string>
+    <string name="wallpaper_set">Fondo establecido</string>
+    <string name="wallpaper_failed">No se pudo establecer el fondo</string>
+    <string name="section_actions">Barras de acciones</string>
+    <string name="setting_selection_bar">Al seleccionar</string>
+    <string name="setting_viewer_bar">Al ver</string>
+    <string name="actions_hint">Arrastra para reordenar. Toca una acción para moverla entre la barra y el menú ⋮, desmárcala para ocultarla.</string>
+    <string name="actions_in_menu">En el menú</string>
+    <string name="setting_actions_hint">Orden, menú y acciones ocultas</string>
+    <string name="actions_overflow_hint">Si la barra se queda sin sitio, las últimas acciones pasan solas a ⋮ y vuelven cuando hay espacio.</string>
+    <string name="setting_about">Acerca de</string>
+    <string name="about_tagline">Una galería que respeta tu privacidad. Sin internet, sin cuenta, sin anuncios.</string>
+    <string name="about_version">Versión</string>
+    <string name="about_badges">SIN ANUNCIOS · SIN CUENTA · SIN RED</string>
+    <string name="about_info">Simplify my Gallery se abre en tus carpetas, tal como están en el teléfono, en lugar de una cronología que otro ordenó por ti. Las fotos y los vídeos se leen directamente de MediaStore y nunca salen del dispositivo. No hay analíticas, ni informes de fallos, ni cuenta, ni permiso de red en el manifiesto que haga posible nada de eso.</string>
+    <string name="about_license">Licencia</string>
+    <string name="about_section_app">Acerca de la app</string>
+    <string name="about_section_credits">Código abierto</string>
+    <string name="about_credits_hint">Simplify my Gallery es código abierto bajo la Mozilla Public License 2.0 y se apoya en el trabajo de estos proyectos.</string>
+    <string name="about_section_links">Enlaces</string>
+    <string name="about_website">Sitio web</string>
+    <string name="about_website_hint">simplifymy.app</string>
+    <string name="trash_title">Papelera</string>
+    <string name="trash_hint">Los elementos eliminados se borran para siempre tras 30 días</string>
+    <string name="trash_empty">La papelera está vacía</string>
+    <string name="trash_refused_message">Android no pudo mover estos elementos a la papelera. ¿Eliminarlos del teléfono? No se puede deshacer.</string>
+    <plurals name="trash_days_left">
+        <item quantity="one">queda %d día</item>
+        <item quantity="many">quedan %d días</item>
+        <item quantity="other">quedan %d días</item>
+    </plurals>
+    <string name="action_restore">Restaurar</string>
+    <string name="action_delete_forever">Eliminar para siempre</string>
+    <string name="editor_saved_to_pictures">Guardado en Pictures</string>
+    <string name="editor_save_failed">No se pudo guardar la foto</string>
+    <string name="editor_trim">Acortar</string>
+    <string name="editor_no_changes">Sin cambios</string>
+    <string name="video_full_length">Duración completa</string>
+    <string name="video_trimmed">Recortado</string>
+    <string name="video_length">Duración</string>
+    <string name="video_save_copy">Guardar copia</string>
+    <string name="video_resolution">Resolución</string>
+    <string name="video_quality">Calidad</string>
+    <string name="quality_high">Alta</string>
+    <string name="quality_medium">Media</string>
+    <string name="quality_low">Baja</string>
+    <string name="video_saving">Guardando</string>
+    <string name="video_saved_to_movies">Guardado en Movies</string>
+    <string name="video_save_failed">No se pudo guardar el vídeo</string>
+    <string name="action_play">Reproducir</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_mute">Silenciar</string>
+    <string name="action_unmute">Activar sonido</string>
+    <string name="egg_kicker">simplify my gallery · huevo de pascua</string>
+    <string name="egg_found">Has encontrado\nel huevo de pascua</string>
+    <string name="egg_tap_to_play">toca para jugar</string>
+    <string name="egg_credit">space duck · música: Overclocked Heart</string>
+    <string name="egg_quack">cuac</string>
+    <string name="egg_mute">silencio</string>
+    <string name="egg_sound">sonido</string>
+    <string name="egg_exit">salir</string>
+    <string name="egg_steer">Dirigir</string>
+    <string name="egg_scroll">SIMPLIFY MY GALLERY PRESENTA ... SPACE DUCK ... HAS TOCADO EL PATO CINCO VECES Y AHORA ESTÁS AQUÍ ... ANTERIORMENTE: ALGUIEN QUITÓ EL TAPÓN Y TODO EL BAÑO ENTRÓ EN ÓRBITA. EL PATO SE PUSO UN CASCO. EL PATO ESTÁ BIEN ... EL PATO LLEVA UN BLÁSTER DE BURBUJAS. HAY OTRO FLOTANDO POR AHÍ - ATRÁPALO Y TENDRÁS EL DOBLE DE BURBUJAS ... REVIENTA EL JABÓN CONGELADO, ESQUIVA EL CHAMPÚ, RESCATA A LOS PATITOS, ALÉJATE DE LOS DESAGÜES Y NO TE FÍES DEL TAPÓN ... PALANCA PARA VOLAR, CUAC PARA DISPARAR. O SOLO MIRA, EL PATO SABE LO QUE HACE ... LA MÚSICA ES OVERCLOCKED HEART, UNA MELODÍA DE KEYGEN TOCADA EN DIRECTO DESDE UN ARCHIVO .XM ... SIN ANUNCIOS, SIN CUENTA, SIN RED. EL PATO TAMPOCO RECOPILA NADA, SALVO PATITOS ... SALUDOS A TODOS LOS ASTRONAUTAS DE BAÑERA, Y A TI POR ENCONTRAR ESTO ♥ ... CUAC</string>
+    <string name="egg_blaster_incoming">UN BLÁSTER FLOTA HACIA AQUÍ</string>
+    <string name="egg_plug_awakens">EL TAPÓN DESPIERTA</string>
+    <string name="egg_spaghettified">¡ESPAGUETIZADO!</string>
+    <string name="egg_double_blaster">¡DOBLE BLÁSTER!</string>
+    <string name="egg_drain_cleared">¡DESAGÜE DESPEJADO!</string>
+    <string name="egg_popped">REVENTADOS</string>
+    <string name="egg_ducklings">PATITOS</string>
+    <string name="egg_bath_plug">TAPÓN</string>
+    <string name="egg_muted">SILENCIADO</string>
+    <string name="egg_tap_to_squeak">TOCA PARA CHILLAR</string>
+    <string-array name="egg_bonks">
+        <item>¡PUM!</item>
+        <item>¡UF!</item>
+        <item>¿¡PIII!?</item>
+        <item>¡QUÉ MODALES!</item>
+    </string-array>
+    <string-array name="egg_quacks">
+        <item>¡CUAC!</item>
+        <item>¡A SALVO!</item>
+        <item>¡PÍO!</item>
+        <item>+1 PATITO</item>
+    </string-array>
+
+    <string name="menu_sort_layout">Orden y vista</string>
+    <string name="sort_path">Ruta</string>
+    <string name="sort_custom">Personalizado</string>
+    <string name="menu_arrange_folders">Ordenar carpetas</string>
+    <string name="arrange_hint">Mantén pulsada una carpeta y arrástrala a otro lugar</string>
+    <string name="setting_sort_folders">Ordenar carpetas por</string>
+
+    <string name="menu_sort">Ordenar por</string>
+    <string name="sort_reset">Restablecer predeterminado</string>
+    <string name="sort_reset_hint">Orden, agrupación y columnas de Ajustes</string>
+    <string name="level_brightness">Brillo</string>
+    <string name="level_volume">Volumen</string>
+    <string name="action_private">Mover a privado</string>
+    <string name="vault_title">Carpetas privadas</string>
+    <string name="vault_hint">Ocultas para otras apps de este teléfono</string>
+    <string name="vault_warning">Si desinstalas la app o borras sus datos, los archivos privados se eliminan para siempre.</string>
+    <string name="vault_empty">Aún no hay nada. Selecciona fotos o carpetas y elige Mover a privado.</string>
+    <string name="vault_new_folder">Nueva carpeta privada</string>
+    <string name="vault_moving">Moviendo a privado…</string>
+    <string name="vault_moving_hint">Se copian los archivos y luego Android pide quitar los originales</string>
+    <string name="vault_move_failed">No se pudieron mover algunos elementos</string>
+    <string name="vault_restore_failed">No se pudieron restaurar algunos elementos</string>
+    <string name="vault_delete_title">¿Eliminar para siempre?</string>
+    <string name="vault_delete_message">Los elementos seleccionados se quitarán del teléfono. No se puede deshacer.</string>
+    <string name="lock_pin">PIN</string>
+    <string name="lock_password">Contraseña</string>
+    <string name="lock_pattern">Patrón</string>
+    <string name="lock_enter_pin">Introduce el PIN</string>
+    <string name="lock_enter_password">Introduce la contraseña</string>
+    <string name="lock_draw_pattern">Dibuja el patrón</string>
+    <string name="lock_choose">Bloquear carpetas privadas</string>
+    <string name="lock_confirm">Repite para confirmar</string>
+    <string name="lock_too_short">Al menos 4 dígitos, caracteres o puntos</string>
+    <string name="lock_mismatch">No coincide. Empieza de nuevo</string>
+    <string name="lock_wrong">Incorrecto. Inténtalo de nuevo</string>
+    <string name="lock_fingerprint">Desbloquear con huella</string>
+    <string name="lock_fingerprint_hint">El PIN, la contraseña o el patrón siguen funcionando</string>
+    <string name="lock_use_fingerprint">Usar huella</string>
+    <string name="lock_forgot">¿Lo olvidaste?</string>
+    <string name="lock_reset_title">Confirma que eres tú para crear un bloqueo nuevo</string>
+    <string name="lock_change">Cambiar bloqueo</string>
+
+    <string name="widget_name">Fotos</string>
+    <string name="widget_name_mosaic">Mosaico de fotos</string>
+    <string name="widget_name_strip">Tira de fotos</string>
+    <string name="widget_description">Fotos de favoritos y carpetas</string>
+    <string name="widget_title">Widget de fotos</string>
+    <string name="widget_sources">Fuentes</string>
+    <string name="widget_favorites">Favoritos</string>
+    <string name="widget_boost">Más favoritos</string>
+    <string name="widget_boost_hint">una de cada dos fotos es favorita</string>
+    <string name="widget_display">Vista</string>
+    <string name="widget_order">Orden</string>
+    <string name="widget_order_random">Aleatorio</string>
+    <string name="widget_order_recent">Recientes</string>
+    <string name="widget_order_on_this_day">Este día</string>
+    <string name="widget_layout">Diseño</string>
+    <string name="widget_layout_single">Una</string>
+    <string name="widget_layout_mosaic">Mosaico</string>
+    <string name="widget_layout_strip">Tira</string>
+    <string name="widget_refresh">Actualizar</string>
+    <string name="widget_refresh_quarter">15 min</string>
+    <string name="widget_refresh_hour">1 h</string>
+    <string name="widget_refresh_day">Diario</string>
+    <string name="widget_refresh_manual">Manual</string>
+    <string name="widget_tap">Toque</string>
+    <string name="widget_tap_open">Abrir</string>
+    <string name="widget_tap_next">Siguiente</string>
+    <string name="widget_appearance">Apariencia</string>
+    <string name="widget_captions">Rótulos</string>
+    <string name="widget_show_name">Nombre de carpeta</string>
+    <string name="widget_show_date">Fecha de captura</string>
+    <string name="widget_photos_only">Solo fotos</string>
+    <string name="widget_photos_only_hint">se omiten los vídeos</string>
+    <string name="widget_save">Guardar</string>
+    <string name="widget_empty">Sin fotos</string>
+    <string name="widget_empty_hint">en las fuentes elegidas</string>
+    <string name="widget_setup">Configurar</string>
+    <string name="widget_no_access">Sin acceso</string>
+    <string name="widget_no_access_hint">a fotos y vídeos</string>
+    <string name="widget_allow">Permitir</string>
+</resources>

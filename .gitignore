@@ -1,5 +1,18 @@
-*.apk
+local.properties
 .gradle/
 build/
-local.properties
+*.iml
+.idea/
+.DS_Store
+design
+
+# Keep shared run configurations, drop per-user IDE state
+!.run/
+dist/
+ffmpeg/
+.cxx/
+screenshot.png
+keystore.properties
 *.jks
+*.md
+!README.md

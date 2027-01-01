@@ -4,11 +4,8 @@ on:
   push:
     branches: [main]
     paths-ignore: ['**.md']
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
-# One build at a time per branch, so run numbers (= version codes) never race.
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: false
@@ -19,50 +16,63 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       VERSION_CODE: ${{ github.run_number }}
-      VERSION_NAME: 1.0.${{ github.run_number }}
-
+      VERSION_NAME: 2.0.${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - uses: gradle/actions/setup-gradle@v4
+
+      - uses: actions/cache@v4
         with:
-          gradle-version: '8.9'
+          path: ffmpeg/android
+          key: ffmpeg-${{ hashFiles('scripts/ffmpeg.sh') }}
+
+      - name: Build the FFmpeg decoders
+        run: |
+          ndk=$(sed -n 's/.*ndkVersion = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ndk" > /dev/null
+          [ -d ffmpeg/android ] || sh scripts/ffmpeg.sh
 
       - name: Restore signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::error::Missing repo secrets KEYSTORE_BASE64 / KEYSTORE_PASSWORD. Without a fixed signing key, builds cannot update each other. See README (Releases)."
-            exit 1
-          fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-
-      - name: Build release APK
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-        run: gradle --no-daemon assembleRelease -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME"
+        run: |
+          [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] || { echo "::error::Missing signing secrets"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > release.jks
+          printf 'storeFile=release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEYSTORE_PASSWORD" > keystore.properties
+
+      - name: Test and build
+        run: |
+          set -o pipefail
+          ./gradlew :app:testReleaseUnitTest :app:assembleRelease \
+            -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME" --continue 2>&1 | tee build.log
+
+      - name: Show what failed
+        if: failure()
+        run: |
+          [ -f build.log ] || exit 0
+          grep -E '^e: |FAILED|Test.*FAIL|What went wrong' -A1 build.log | head -40 \
+            | while IFS= read -r line; do echo "::error::$line"; done
 
       - name: Verify signature and version
         run: |
-          APK=$(ls app/build/outputs/apk/release/*.apk | head -n1)
+          APK=app/build/outputs/apk/release/app-release.apk
           AS=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n1)
-          "$AS" verify --verbose --print-certs "$APK" | grep -E 'Verifies|Signer #1 certificate SHA-256|v2|v3'
+          "$AS" verify --print-certs "$APK" | tee cert.txt
+          ! grep -q "CN=Android Debug" cert.txt
           mkdir -p dist
           cp "$APK" "dist/Gallery-v$VERSION_NAME.apk"
-          ls -l dist
 
       - uses: actions/upload-artifact@v4
         with:
@@ -76,5 +86,5 @@ jobs:
         run: |
           gh release create "v$VERSION_NAME" "dist/Gallery-v$VERSION_NAME.apk" \
             --title "Gallery $VERSION_NAME" \
-            --notes "Build $VERSION_CODE from ${GITHUB_SHA::7}. Installs over the previous release (same signing key, higher version code)." \
+            --notes "Build $VERSION_CODE from ${GITHUB_SHA::7}." \
             --target "$GITHUB_SHA" --latest
