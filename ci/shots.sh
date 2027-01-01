@@ -28,18 +28,16 @@ if m:
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 15
 shot 01-home
-adb shell input keyevent KEYCODE_DPAD_DOWN; adb shell input keyevent KEYCODE_DPAD_DOWN; shot 02-home-keypad
-adb shell input keyevent KEYCODE_3; shot 03-folders
-adb shell input keyevent KEYCODE_MENU; shot 04-folders-menu
-adb shell input keyevent KEYCODE_BACK; sleep 2
-tap Favourites; shot 05-favourites
-adb shell input keyevent KEYCODE_BACK; adb shell input keyevent KEYCODE_1; sleep 2
-tap Videos; shot 06-videos
-adb shell input keyevent KEYCODE_BACK; sleep 3
-adb shell input tap 80 420; shot 07-viewer
-adb shell input keyevent KEYCODE_BACK; sleep 3
-adb shell input swipe 80 420 80 420 900; shot 08-selection
-adb shell input keyevent KEYCODE_BACK; sleep 2
-adb shell input keyevent KEYCODE_MENU; sleep 2; tap Settings; shot 09-settings
+key() { adb shell input keyevent "$1"; sleep 3; }
+key KEYCODE_DPAD_DOWN; key KEYCODE_3; shot 02-folders-by-key
+key KEYCODE_1; shot 03-photos-by-key
+tap Videos; shot 04-videos
+key KEYCODE_DPAD_DOWN; key KEYCODE_DPAD_DOWN; shot 05-videos-keypad
+key KEYCODE_DPAD_CENTER; shot 06-viewer-by-ok
+key KEYCODE_BACK; key KEYCODE_BACK
+tap Screenshots; shot 07-screenshots
+adb shell input tap 80 200; sleep 4; adb shell input tap 240 320; shot 08-photo
+key KEYCODE_BACK; key KEYCODE_BACK
+adb shell input swipe 80 420 80 420 900; shot 09-selection
 adb logcat -d -s AndroidRuntime:E > shots/crash.txt
 true
