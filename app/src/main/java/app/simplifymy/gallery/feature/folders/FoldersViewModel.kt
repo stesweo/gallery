@@ -87,7 +87,8 @@ class FoldersViewModel @Inject constructor(
         selected.value = selected.value.let { if (bucketId in it) it - bucketId else it + bucketId }
     }
 
-    fun selectAll() { selected.value = loaded.map(Folder::bucketId).toSet() }
+    /** Only what is on screen, so a hidden folder can never be picked up and deleted. */
+    fun selectAll(shown: Set<Long>) { selected.value = loaded.map(Folder::bucketId).filter { it in shown }.toSet() }
 
     fun clearSelection() { selected.value = emptySet() }
 
