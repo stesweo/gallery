@@ -14,3 +14,4 @@ open_app; key KEYCODE_DPAD_DOWN; adb shell input keyevent --longpress KEYCODE_DP
 key KEYCODE_DPAD_RIGHT; shot 14-selected-and-moved
 key KEYCODE_BACK; key KEYCODE_3; key KEYCODE_DPAD_RIGHT; shot 15-second-album
 adb shell input keyevent --longpress KEYCODE_DPAD_CENTER; sleep 2; shot 16-album-selected
+open_app; key KEYCODE_MENU; key KEYCODE_DPAD_DOWN; key KEYCODE_DPAD_DOWN; key KEYCODE_DPAD_DOWN; key KEYCODE_DPAD_CENTER; shot 17-settings
