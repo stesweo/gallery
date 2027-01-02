@@ -1,11 +1,6 @@
 package app.simplifymy.gallery.feature.home
 
-import app.simplifymy.gallery.ui.theme.HighlightCorner
 import app.simplifymy.gallery.ui.component.KeypadKeys
-import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.draw.clip
 import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -21,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,9 +25,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.simplifymy.gallery.R
@@ -129,43 +123,36 @@ fun HomeScreen(
         if (!selecting) {
             KeyHints(
                 listOf(
-                    KeyHint("1", stringResource(R.string.hint_home), tab == PHOTOS) { show(PHOTOS) },
-                    KeyHint("3", stringResource(R.string.tab_folders), tab == FOLDERS) { show(FOLDERS) },
-                    KeyHint("*", stringResource(R.string.hint_search), false, onOpenSearch),
-                    KeyHint("hold #", stringResource(R.string.hint_menu), false) { KeypadKeys.openMenu() },
+                    KeyHint("1", stringResource(R.string.hint_home)) { show(PHOTOS) },
+                    KeyHint("3", stringResource(R.string.hint_folders)) { show(FOLDERS) },
+                    KeyHint("*", stringResource(R.string.hint_search), onOpenSearch),
+                    KeyHint("hold #", stringResource(R.string.hint_menu)) { KeypadKeys.openMenu() },
                 ),
             )
         }
     }
 }
 
-private class KeyHint(val key: String, val label: String, val current: Boolean, val onClick: () -> Unit)
+private class KeyHint(val key: String, val label: String, val onClick: () -> Unit)
 
-/** What the number keys do here, in one rounded box. Each entry can also be tapped. */
+/** The same line of key hints as the other apps: small grey text on black. Each one can also be tapped. */
 @Composable
 private fun KeyHints(hints: List<KeyHint>) {
-    val colors = GalleryTheme.colors
     Row(
-        Modifier
-            .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(horizontal = 8.dp, vertical = 5.dp)
-            .clip(RoundedCornerShape(HighlightCorner))
-            .background(colors.surface)
-            .padding(horizontal = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        Modifier.fillMaxWidth().navigationBarsPadding(),
+        horizontalArrangement = Arrangement.Center,
     ) {
         hints.forEach { hint ->
             Text(
-                buildAnnotatedString {
-                    withStyle(SpanStyle(color = Color.White)) { append(hint.key) }
-                    append(": " + hint.label)
-                },
-                style = GalleryTheme.type.meta,
-                color = if (hint.current) Color.White else colors.textMuted,
+                hint.key + ": " + hint.label,
+                style = GalleryTheme.type.meta.copy(fontSize = HINT_SIZE),
+                color = GalleryTheme.colors.textFaint,
                 maxLines = 1,
-                modifier = Modifier.clickable(onClick = hint.onClick).padding(horizontal = 6.dp, vertical = 8.dp),
+                modifier = Modifier.clickable(onClick = hint.onClick).padding(horizontal = 4.dp, vertical = 6.dp),
             )
         }
     }
 }
+
+// 16 px on the 480 px wide screen, as in the other apps.
+private val HINT_SIZE = 10.7.sp
