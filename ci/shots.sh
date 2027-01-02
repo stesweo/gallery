@@ -14,8 +14,9 @@ for f in $(cd media && find . -type f | sed 's|^./||'); do
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/$p" >/dev/null
 done
 sleep 20
-shot() { sleep 4; adb exec-out screencap -p > "shots/$1.png"; }
-tap() { # tap the first element whose text is $1
+shot() { sleep 3; adb exec-out screencap -p > "shots/$1.png"; }
+key() { adb shell input keyevent "$1"; sleep 2; }
+tap() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
   xy=$(python3 -I -c 'import re,sys
@@ -23,14 +24,9 @@ x=open("/tmp/ui.xml").read()
 m=re.search(r"(?:text|content-desc)=\"%s\"[^>]*?bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"" % re.escape(sys.argv[1]),x)
 if m:
     a,b,c,d=map(int,m.groups()); print((a+c)//2,(b+d)//2)' "$1")
-  [ -n "$xy" ] && adb shell input tap $xy || echo "not found: $1"
+  if [ -n "$xy" ]; then adb shell input tap $xy; sleep 2; else echo "not found: $1"; fi
 }
-adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
-sleep 15
-shot 01-home
-key() { adb shell input keyevent "$1"; sleep 3; }
-key KEYCODE_3; shot 02-folders
-tap Videos; shot 03-videos
-key KEYCODE_BACK; tap Screenshots; shot 04-screenshots
+open_app() { adb shell am force-stop "$PKG"; adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 7; }
+. ci/tour.sh
 adb logcat -d -s AndroidRuntime:E > shots/crash.txt
 true
