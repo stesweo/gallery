@@ -39,7 +39,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.simplifymy.gallery.R
 import app.simplifymy.gallery.core.model.FAVOURITES_BUCKET_ID
 import app.simplifymy.gallery.core.model.Medium
-import app.simplifymy.gallery.core.model.RECENT_BUCKET_ID
 import app.simplifymy.gallery.core.model.SCREENSHOTS_BUCKET_ID
 import app.simplifymy.gallery.core.model.VIDEOS_BUCKET_ID
 import app.simplifymy.gallery.feature.folders.FoldersScreen
