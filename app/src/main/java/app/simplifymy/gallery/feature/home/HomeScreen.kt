@@ -1,5 +1,7 @@
 package app.simplifymy.gallery.feature.home
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.clip
 import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -30,8 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -79,13 +79,12 @@ fun HomeScreen(
     val favourites = stringResource(R.string.folder_favourites)
 
     val show: (Int) -> Unit = { selecting = false; tab = it }
-    val tabFocus = remember { List(2) { FocusRequester() } }
     BackHandler(enabled = tab == FOLDERS && !selecting) { show(PHOTOS) }
     OnKeypadKey { event ->
         when {
             selecting -> false
-            event.keyCode == KeyEvent.KEYCODE_1 -> { show(PHOTOS); tabFocus[PHOTOS].requestFocus(); true }
-            event.keyCode == KeyEvent.KEYCODE_3 -> { show(FOLDERS); tabFocus[FOLDERS].requestFocus(); true }
+            event.keyCode == KeyEvent.KEYCODE_1 -> { show(PHOTOS); true }
+            event.keyCode == KeyEvent.KEYCODE_3 -> { show(FOLDERS); true }
             event.keyCode == KeyEvent.KEYCODE_STAR -> { onOpenSearch(); true }
             else -> false
         }
@@ -129,9 +128,12 @@ fun HomeScreen(
             }
         }
         if (!selecting) {
-            Row(Modifier.fillMaxWidth().background(GalleryTheme.colors.surface).navigationBarsPadding()) {
-                Tab(GalleryIcons.TabPhotos, stringResource(R.string.tab_photos), tab == PHOTOS, Modifier.weight(1f).focusRequester(tabFocus[PHOTOS])) { show(PHOTOS) }
-                Tab(GalleryIcons.TabFolders, stringResource(R.string.tab_folders), tab == FOLDERS, Modifier.weight(1f).focusRequester(tabFocus[FOLDERS])) { show(FOLDERS) }
+            Row(
+                Modifier.fillMaxWidth().background(GalleryTheme.colors.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 5.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Tab(GalleryIcons.TabPhotos, stringResource(R.string.tab_photos), tab == PHOTOS, Modifier.weight(1f)) { show(PHOTOS) }
+                Tab(GalleryIcons.TabFolders, stringResource(R.string.tab_folders), tab == FOLDERS, Modifier.weight(1f)) { show(FOLDERS) }
             }
         }
     }
@@ -141,18 +143,16 @@ fun HomeScreen(
 private fun Tab(icon: ImageVector, label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val colors = GalleryTheme.colors
     val tint = if (selected) Color.White else colors.textMuted
-    Column(
-        modifier = modifier.clickable(onClick = onClick).padding(vertical = 5.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(18.dp))
+            .background(if (selected) colors.surfaceAlt else Color.Transparent)
+            .clickable(onClick = onClick)
+            .height(36.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier
-                .background(if (selected) colors.surfaceAlt else Color.Transparent, RoundedCornerShape(12.dp))
-                .padding(horizontal = 14.dp, vertical = 3.dp),
-        ) {
-            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.width(18.dp))
-        }
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.width(18.dp))
         Text(label, style = GalleryTheme.type.label, color = tint)
     }
 }

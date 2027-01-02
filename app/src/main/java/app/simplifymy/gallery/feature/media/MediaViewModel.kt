@@ -46,6 +46,7 @@ data class MediaUiState(
     val recent: Boolean = false,
     val target: String? = null,
     val refreshing: Boolean = false,
+    val ready: Boolean = false,
 ) {
     val selecting: Boolean get() = selected.isNotEmpty() || target != null
 }
@@ -90,6 +91,7 @@ class MediaViewModel @Inject constructor(
                 recent = route.bucketId.isVirtualBucket,
                 target = route.target,
                 refreshing = busy,
+                ready = true,
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MediaUiState(title = route.title))
 
