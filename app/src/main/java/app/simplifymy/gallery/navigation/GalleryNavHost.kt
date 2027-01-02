@@ -17,7 +17,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import app.simplifymy.gallery.feature.about.AboutScreen
 import app.simplifymy.gallery.feature.editor.EditorScreen
 import app.simplifymy.gallery.feature.editor.VideoEditorScreen
 import app.simplifymy.gallery.core.model.MediaType
@@ -72,8 +71,7 @@ object ActionBars
 @Serializable
 object Trash
 
-@Serializable
-object About
+
 
 @Serializable
 object PrivateFolders
@@ -206,7 +204,6 @@ fun GalleryNavHost(
                         SettingsPage.Viewer -> navController.navigate(ViewerSettings)
                     }
                 },
-                onOpenAbout = { navController.navigate(About) },
             )
         }
         composable<AppearanceSettings> {
@@ -223,9 +220,6 @@ fun GalleryNavHost(
                 onBack = navController::popBackStack,
                 onOpenActionBars = { navController.navigate(ActionBars) },
             )
-        }
-        composable<About> {
-            AboutScreen(onBack = navController::popBackStack)
         }
         composable<ActionBars> {
             ActionBarsScreen(onBack = navController::popBackStack)

@@ -87,18 +87,6 @@
     <string name="section_grid">Grelha</string>
     <string name="section_folders">Pastas</string>
     <string name="section_video">Vídeo</string>
-    <string name="section_backup">Cópia de segurança</string>
-    <string name="setting_export">Exportar definições</string>
-    <string name="setting_export_hint">Também guarda favoritos e opções de pastas</string>
-    <string name="setting_import">Importar definições</string>
-    <string name="setting_import_hint">Substitui o que tem agora</string>
-    <string name="backup_import_confirm">As definições, favoritos e pastas fixadas e ocultas atuais serão substituídos pelos da cópia.</string>
-    <string name="backup_import_action">Escolher ficheiro</string>
-    <string name="backup_exported">Cópia guardada</string>
-    <string name="backup_export_failed">Não foi possível guardar a cópia</string>
-    <string name="backup_imported">Definições restauradas</string>
-    <string name="backup_import_failed">Este ficheiro não é uma cópia do Simplify Gallery</string>
-    <string name="section_support">Suporte</string>
 
     <!-- Settings rows -->
     <string name="setting_mode">Modo</string>
@@ -147,7 +135,6 @@
     <string name="setting_background_playback_hint">Controlado a partir da notificação</string>
     <string name="setting_hold_speed">Manter para acelerar</string>
     <string name="hold_speed_off">Não</string>
-    <string name="setting_contact">Contacte-nos</string>
 
     <!-- Folder preview -->
     <string name="preview_label">PRÉ-VISUALIZAÇÃO</string>
@@ -451,18 +438,6 @@
     <string name="actions_in_menu">No menu</string>
     <string name="setting_actions_hint">Ordem, menu e ações ocultas</string>
     <string name="actions_overflow_hint">Se a barra ficar sem espaço, as últimas ações passam sozinhas para ⋮ e voltam quando houver espaço.</string>
-    <string name="setting_about">Acerca</string>
-    <string name="about_tagline">Uma galeria que respeita a sua privacidade. Sem internet, sem conta, sem anúncios.</string>
-    <string name="about_version">Versão</string>
-    <string name="about_badges">SEM ANÚNCIOS · SEM CONTA · SEM REDE</string>
-    <string name="about_info">O Simplify my Gallery abre nas suas pastas, tal como estão no telemóvel, em vez de uma cronologia que alguém ordenou por si. As fotos e os vídeos são lidos diretamente do MediaStore e nunca saem do dispositivo. Não há análises, relatórios de falhas nem conta, e não há permissão de rede no manifesto que torne isso possível.</string>
-    <string name="about_license">Licença</string>
-    <string name="about_section_app">Sobre a app</string>
-    <string name="about_section_credits">Código aberto</string>
-    <string name="about_credits_hint">O Simplify my Gallery é código aberto sob a Mozilla Public License 2.0 e assenta no trabalho destes projetos.</string>
-    <string name="about_section_links">Ligações</string>
-    <string name="about_website">Website</string>
-    <string name="about_website_hint">simplifymy.app</string>
     <string name="trash_title">Lixeira</string>
     <string name="trash_hint">Os itens apagados são removidos de vez após 30 dias</string>
     <string name="trash_empty">A lixeira está vazia</string>
@@ -494,38 +469,6 @@
     <string name="action_pause">Pausar</string>
     <string name="action_mute">Silenciar</string>
     <string name="action_unmute">Ativar som</string>
-    <string name="egg_kicker">simplify my gallery · easter egg</string>
-    <string name="egg_found">Você encontrou\no easter egg</string>
-    <string name="egg_tap_to_play">toque para jogar</string>
-    <string name="egg_credit">space duck · música: Overclocked Heart</string>
-    <string name="egg_quack">quá</string>
-    <string name="egg_mute">mudo</string>
-    <string name="egg_sound">som</string>
-    <string name="egg_exit">sair</string>
-    <string name="egg_steer">Pilotar</string>
-    <string name="egg_scroll">SIMPLIFY MY GALLERY APRESENTA ... SPACE DUCK ... VOCÊ TOCOU NO PATO CINCO VEZES E AGORA ESTÁ AQUI ... ANTERIORMENTE: ALGUÉM PUXOU A TAMPA E O BANHEIRO INTEIRO ENTROU EM ÓRBITA. O PATO COLOCOU UM CAPACETE. O PATO ESTÁ BEM ... O PATO TEM UM BLASTER DE BOLHAS. HÁ OUTRO FLUTUANDO POR AÍ - PEGUE-O PARA TER O DOBRO DE BOLHAS ... ESTOURE O SABÃO CONGELADO, DESVIE DO XAMPU, RESGATE OS PATINHOS, FIQUE LONGE DOS RALOS E NÃO CONFIE NA TAMPA ... ALAVANCA PARA VOAR, QUÁ PARA ATIRAR. OU APENAS ASSISTA, O PATO SABE O QUE FAZ ... A MÚSICA É OVERCLOCKED HEART, UMA MELODIA DE KEYGEN TOCADA AO VIVO DE UM ARQUIVO .XM ... SEM ANÚNCIOS, SEM CONTA, SEM REDE. O PATO TAMBÉM NÃO COLETA NADA, EXCETO PATINHOS ... SAUDAÇÕES A TODOS OS ASTRONAUTAS DE BANHEIRA, E A VOCÊ POR ENCONTRAR ISTO ♥ ... QUÁ</string>
-    <string name="egg_blaster_incoming">UM BLASTER VEM FLUTUANDO</string>
-    <string name="egg_plug_awakens">A TAMPA DESPERTA</string>
-    <string name="egg_spaghettified">ESPAGUETIFICADO!</string>
-    <string name="egg_double_blaster">BLASTER DUPLO!</string>
-    <string name="egg_drain_cleared">RALO DESENTUPIDO!</string>
-    <string name="egg_popped">ESTOURADOS</string>
-    <string name="egg_ducklings">PATINHOS</string>
-    <string name="egg_bath_plug">TAMPA</string>
-    <string name="egg_muted">MUDO</string>
-    <string name="egg_tap_to_squeak">TOQUE PARA GUINCHAR</string>
-    <string-array name="egg_bonks">
-        <item>BONC!</item>
-        <item>UF!</item>
-        <item>SQUIC?!</item>
-        <item>QUE GROSSO!</item>
-    </string-array>
-    <string-array name="egg_quacks">
-        <item>QUÁ!</item>
-        <item>SALVO!</item>
-        <item>PIU!</item>
-        <item>+1 PATINHO</item>
-    </string-array>
 
     <string name="menu_sort_layout">Ordenação e vista</string>
     <string name="sort_path">Caminho</string>

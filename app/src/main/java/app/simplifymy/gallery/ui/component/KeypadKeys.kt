@@ -14,6 +14,11 @@ object KeypadKeys {
 
     fun remove(handler: (KeyEvent) -> Boolean) { handlers.remove(handler) }
 
+    /** As if the Menu key were pressed, for the key hint box. */
+    fun openMenu() {
+        dispatch(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MENU))
+    }
+
     /** The handler added last, so the one on the newest screen, gets the key first. */
     fun dispatch(event: KeyEvent): Boolean = handlers.asReversed().toList().any { it(event) }
 }

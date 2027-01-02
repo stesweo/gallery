@@ -2,11 +2,9 @@ package app.simplifymy.gallery.feature.settings
 
 import app.simplifymy.gallery.core.model.PhotoPaging
 import app.simplifymy.gallery.core.model.HoldSpeed
-import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import app.simplifymy.gallery.core.backup.BackupRepository
 import app.simplifymy.gallery.core.model.BarLayout
 import app.simplifymy.gallery.core.model.DateFormat
 import app.simplifymy.gallery.core.model.Grouping
@@ -40,7 +38,6 @@ import javax.inject.Inject
 class SettingsViewModel @Inject constructor(
     private val repository: SettingsRepository,
     private val appIcons: AppIconManager,
-    private val backup: BackupRepository,
     media: MediaRepository,
 ) : ViewModel() {
 
@@ -103,8 +100,6 @@ class SettingsViewModel @Inject constructor(
         onApplied()
     }
 
-    fun exportBackup(uri: Uri, onDone: (Boolean) -> Unit) = viewModelScope.launch { onDone(backup.export(uri)) }
-    fun importBackup(uri: Uri, onDone: (Boolean) -> Unit) = viewModelScope.launch { onDone(backup.import(uri)) }
 
     private fun update(block: suspend () -> Unit) = viewModelScope.launch { block() }
 }

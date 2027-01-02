@@ -87,18 +87,6 @@
     <string name="section_grid">Grille</string>
     <string name="section_folders">Dossiers</string>
     <string name="section_video">Vidéo</string>
-    <string name="section_backup">Sauvegarde</string>
-    <string name="setting_export">Exporter les réglages</string>
-    <string name="setting_export_hint">Enregistre aussi les favoris et les choix de dossiers</string>
-    <string name="setting_import">Importer les réglages</string>
-    <string name="setting_import_hint">Remplace ce que vous avez maintenant</string>
-    <string name="backup_import_confirm">Vos réglages, favoris et dossiers épinglés et masqués actuels seront remplacés par ceux de la sauvegarde.</string>
-    <string name="backup_import_action">Choisir un fichier</string>
-    <string name="backup_exported">Sauvegarde enregistrée</string>
-    <string name="backup_export_failed">Impossible d’enregistrer la sauvegarde</string>
-    <string name="backup_imported">Réglages restaurés</string>
-    <string name="backup_import_failed">Ce fichier n’est pas une sauvegarde de Simplify Gallery</string>
-    <string name="section_support">Assistance</string>
 
     <!-- Settings rows -->
     <string name="setting_mode">Mode</string>
@@ -147,7 +135,6 @@
     <string name="setting_background_playback_hint">Contrôlée depuis la notification</string>
     <string name="setting_hold_speed">Maintenir pour accélérer</string>
     <string name="hold_speed_off">Non</string>
-    <string name="setting_contact">Nous contacter</string>
 
     <!-- Folder preview -->
     <string name="preview_label">APERÇU</string>
@@ -451,18 +438,6 @@
     <string name="actions_in_menu">Dans le menu</string>
     <string name="setting_actions_hint">Ordre, menu et actions masquées</string>
     <string name="actions_overflow_hint">Si la barre manque de place, les dernières actions passent d’elles-mêmes dans ⋮ et reviennent quand il y a de la place.</string>
-    <string name="setting_about">À propos</string>
-    <string name="about_tagline">Une galerie qui respecte votre vie privée. Sans internet, sans compte, sans pub.</string>
-    <string name="about_version">Version</string>
-    <string name="about_badges">SANS PUB · SANS COMPTE · SANS RÉSEAU</string>
-    <string name="about_info">Simplify my Gallery s’ouvre sur vos dossiers, tels qu’ils sont sur le téléphone, plutôt que sur une chronologie triée par quelqu’un d’autre. Les photos et vidéos sont lues directement depuis MediaStore et ne quittent jamais l’appareil. Pas d’analyse, pas de rapports de plantage, pas de compte, et aucune permission réseau dans le manifeste pour rendre cela possible.</string>
-    <string name="about_license">Licence</string>
-    <string name="about_section_app">À propos de l’app</string>
-    <string name="about_section_credits">Open source</string>
-    <string name="about_credits_hint">Simplify my Gallery est open source sous la Mozilla Public License 2.0 et repose sur le travail de ces projets.</string>
-    <string name="about_section_links">Liens</string>
-    <string name="about_website">Site web</string>
-    <string name="about_website_hint">simplifymy.app</string>
     <string name="trash_title">Corbeille</string>
     <string name="trash_hint">Les éléments supprimés sont effacés définitivement après 30 jours</string>
     <string name="trash_empty">La corbeille est vide</string>
@@ -494,38 +469,6 @@
     <string name="action_pause">Pause</string>
     <string name="action_mute">Couper le son</string>
     <string name="action_unmute">Activer le son</string>
-    <string name="egg_kicker">simplify my gallery · easter egg</string>
-    <string name="egg_found">Vous avez trouvé\nl’easter egg</string>
-    <string name="egg_tap_to_play">touchez pour jouer</string>
-    <string name="egg_credit">space duck · musique : Overclocked Heart</string>
-    <string name="egg_quack">coin</string>
-    <string name="egg_mute">muet</string>
-    <string name="egg_sound">son</string>
-    <string name="egg_exit">quitter</string>
-    <string name="egg_steer">Diriger</string>
-    <string name="egg_scroll">SIMPLIFY MY GALLERY PRÉSENTE ... SPACE DUCK ... VOUS AVEZ TOUCHÉ LE CANARD CINQ FOIS ET VOUS VOILÀ ICI ... PRÉCÉDEMMENT : QUELQU’UN A RETIRÉ LA BONDE ET TOUTE LA SALLE DE BAIN EST PARTIE EN ORBITE. LE CANARD A MIS UN CASQUE. LE CANARD VA BIEN ... LE CANARD A UN BLASTER À BULLES. UN SECOND FLOTTE QUELQUE PART - ATTRAPEZ-LE POUR DEUX FOIS PLUS DE BULLES ... ÉCLATEZ LE SAVON GELÉ, ESQUIVEZ LE SHAMPOING, SAUVEZ LES CANETONS, RESTEZ LOIN DES SIPHONS ET NE FAITES PAS CONFIANCE À LA BONDE ... LE STICK POUR VOLER, COIN POUR TIRER. OU REGARDEZ SIMPLEMENT, LE CANARD SAIT CE QU’IL FAIT ... LA MUSIQUE EST OVERCLOCKED HEART, UN AIR DE KEYGEN JOUÉ EN DIRECT DEPUIS UN FICHIER .XM ... PAS DE PUB, PAS DE COMPTE, PAS DE RÉSEAU. LE CANARD NE COLLECTE RIEN NON PLUS, SAUF DES CANETONS ... SALUTATIONS À TOUS LES ASTRONAUTES DE BAIGNOIRE, ET À VOUS POUR AVOIR TROUVÉ CECI ♥ ... COIN</string>
-    <string name="egg_blaster_incoming">UN BLASTER FLOTTE PAR ICI</string>
-    <string name="egg_plug_awakens">LA BONDE SE RÉVEILLE</string>
-    <string name="egg_spaghettified">SPAGHETTIFIÉ !</string>
-    <string name="egg_double_blaster">DOUBLE BLASTER !</string>
-    <string name="egg_drain_cleared">SIPHON DÉBOUCHÉ !</string>
-    <string name="egg_popped">ÉCLATÉS</string>
-    <string name="egg_ducklings">CANETONS</string>
-    <string name="egg_bath_plug">BONDE</string>
-    <string name="egg_muted">MUET</string>
-    <string name="egg_tap_to_squeak">TOUCHEZ POUR COUINER</string>
-    <string-array name="egg_bonks">
-        <item>BONG !</item>
-        <item>OUF !</item>
-        <item>COUIC ?!</item>
-        <item>MALPOLI !</item>
-    </string-array>
-    <string-array name="egg_quacks">
-        <item>COIN !</item>
-        <item>SAUVÉ !</item>
-        <item>PIOU !</item>
-        <item>+1 CANETON</item>
-    </string-array>
 
     <string name="menu_sort_layout">Tri et affichage</string>
     <string name="sort_path">Chemin</string>

@@ -32,7 +32,6 @@ abstract class GalleryDatabase : RoomDatabase() {
     abstract fun folderViewDao(): FolderViewDao
     abstract fun folderOrderDao(): FolderOrderDao
     abstract fun vaultDao(): VaultDao
-    abstract fun backupDao(): BackupDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {

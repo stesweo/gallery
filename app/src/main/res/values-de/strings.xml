@@ -85,18 +85,6 @@
     <string name="section_grid">Raster</string>
     <string name="section_folders">Ordner</string>
     <string name="section_video">Video</string>
-    <string name="section_backup">Sicherung</string>
-    <string name="setting_export">Einstellungen exportieren</string>
-    <string name="setting_export_hint">Sichert auch Favoriten und Ordnerauswahl</string>
-    <string name="setting_import">Einstellungen importieren</string>
-    <string name="setting_import_hint">Ersetzt die aktuellen Einstellungen</string>
-    <string name="backup_import_confirm">Deine aktuellen Einstellungen, Favoriten sowie angehefteten und ausgeblendeten Ordner werden durch die aus der Sicherung ersetzt.</string>
-    <string name="backup_import_action">Datei wählen</string>
-    <string name="backup_exported">Sicherung gespeichert</string>
-    <string name="backup_export_failed">Sicherung konnte nicht gespeichert werden</string>
-    <string name="backup_imported">Einstellungen wiederhergestellt</string>
-    <string name="backup_import_failed">Diese Datei ist keine Simplify-Gallery-Sicherung</string>
-    <string name="section_support">Support</string>
 
     <!-- Settings rows -->
     <string name="setting_mode">Modus</string>
@@ -145,7 +133,6 @@
     <string name="setting_background_playback_hint">Steuerung über die Benachrichtigung</string>
     <string name="setting_hold_speed">Halten zum Beschleunigen</string>
     <string name="hold_speed_off">Aus</string>
-    <string name="setting_contact">Kontakt</string>
 
     <!-- Folder preview -->
     <string name="preview_label">VORSCHAU</string>
@@ -446,18 +433,6 @@
     <string name="actions_in_menu">Im Menü</string>
     <string name="setting_actions_hint">Reihenfolge, Menü und ausgeblendete Aktionen</string>
     <string name="actions_overflow_hint">Wenn der Platz in der Leiste nicht reicht, wandern die letzten Aktionen von selbst nach ⋮ und kommen zurück, sobald Platz ist.</string>
-    <string name="setting_about">Über die App</string>
-    <string name="about_tagline">Eine Galerie, die deine Privatsphäre achtet. Kein Internet, kein Konto, keine Werbung.</string>
-    <string name="about_version">Version</string>
-    <string name="about_badges">KEINE WERBUNG · KEIN KONTO · KEIN NETZWERK</string>
-    <string name="about_info">Simplify my Gallery öffnet deine Ordner so, wie sie auf dem Handy liegen, statt einer Zeitleiste, die jemand für dich sortiert hat. Fotos und Videos werden direkt aus MediaStore gelesen und verlassen nie das Gerät. Keine Analyse, keine Absturzberichte, kein Konto – und keine Netzwerkberechtigung im Manifest, die so etwas überhaupt ermöglichen würde.</string>
-    <string name="about_license">Lizenz</string>
-    <string name="about_section_app">Über die App</string>
-    <string name="about_section_credits">Open Source</string>
-    <string name="about_credits_hint">Simplify my Gallery ist Open Source unter der Mozilla Public License 2.0 und baut auf der Arbeit dieser Projekte auf.</string>
-    <string name="about_section_links">Links</string>
-    <string name="about_website">Website</string>
-    <string name="about_website_hint">simplifymy.app</string>
     <string name="trash_title">Papierkorb</string>
     <string name="trash_hint">Gelöschte Elemente werden nach 30 Tagen endgültig entfernt</string>
     <string name="trash_empty">Papierkorb ist leer</string>
@@ -488,38 +463,6 @@
     <string name="action_pause">Pause</string>
     <string name="action_mute">Ton aus</string>
     <string name="action_unmute">Ton an</string>
-    <string name="egg_kicker">simplify my gallery · easter egg</string>
-    <string name="egg_found">Du hast das\nEaster Egg gefunden</string>
-    <string name="egg_tap_to_play">tippen zum Spielen</string>
-    <string name="egg_credit">space duck · musik: Overclocked Heart</string>
-    <string name="egg_quack">quak</string>
-    <string name="egg_mute">stumm</string>
-    <string name="egg_sound">ton</string>
-    <string name="egg_exit">zurück</string>
-    <string name="egg_steer">Steuern</string>
-    <string name="egg_scroll">SIMPLIFY MY GALLERY PRÄSENTIERT ... SPACE DUCK ... DU HAST FÜNFMAL AUF DIE ENTE GETIPPT UND JETZT BIST DU HIER ... WAS BISHER GESCHAH: JEMAND HAT DEN STÖPSEL GEZOGEN UND DAS GANZE BADEZIMMER GING IN DEN ORBIT. DIE ENTE HAT EINEN HELM AUFGESETZT. DER ENTE GEHT ES GUT ... DIE ENTE HAT EINEN SEIFENBLASEN-BLASTER. EIN ZWEITER TREIBT IRGENDWO DA DRAUSSEN - SCHNAPP IHN DIR FÜR DOPPELT SO VIELE BLASEN ... ZERPLATZE DIE GEFRORENE SEIFE, WEICH DEM SHAMPOO AUS, RETTE DIE KÜKEN, HALTE DICH VON DEN ABFLÜSSEN FERN UND TRAU DEM STÖPSEL NICHT ... STICK ZUM FLIEGEN, QUAK ZUM SCHIESSEN. ODER SCHAU EINFACH ZU, DIE ENTE WEISS, WAS SIE TUT ... DIE MUSIK IST OVERCLOCKED HEART, EINE KEYGEN-MELODIE, LIVE AUS EINER .XM-DATEI GESPIELT ... KEINE WERBUNG, KEIN KONTO, KEIN NETZWERK. DIE ENTE SAMMELT AUCH NICHTS, AUSSER KÜKEN ... GRÜSSE AN ALLE BADEWANNEN-ASTRONAUTEN UND AN DICH, WEIL DU DAS GEFUNDEN HAST ♥ ... QUAK</string>
-    <string name="egg_blaster_incoming">EIN BLASTER TREIBT HERAN</string>
-    <string name="egg_plug_awakens">DER STÖPSEL ERWACHT</string>
-    <string name="egg_spaghettified">SPAGHETTISIERT!</string>
-    <string name="egg_double_blaster">DOPPEL-BLASTER!</string>
-    <string name="egg_drain_cleared">ABFLUSS FREI!</string>
-    <string name="egg_popped">GEPLATZT</string>
-    <string name="egg_ducklings">KÜKEN</string>
-    <string name="egg_bath_plug">STÖPSEL</string>
-    <string name="egg_muted">STUMM</string>
-    <string name="egg_tap_to_squeak">TIPPEN ZUM QUIETSCHEN</string>
-    <string-array name="egg_bonks">
-        <item>BONG!</item>
-        <item>UFF!</item>
-        <item>QUIETSCH?!</item>
-        <item>FRECH!</item>
-    </string-array>
-    <string-array name="egg_quacks">
-        <item>QUAK!</item>
-        <item>GERETTET!</item>
-        <item>PIEP!</item>
-        <item>+1 KÜKEN</item>
-    </string-array>
 
     <string name="menu_sort_layout">Sortierung und Ansicht</string>
     <string name="sort_path">Pfad</string>
