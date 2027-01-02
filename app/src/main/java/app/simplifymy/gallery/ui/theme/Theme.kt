@@ -20,11 +20,9 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.invalidateDraw
@@ -86,7 +84,7 @@ fun GalleryTheme(content: @Composable () -> Unit) {
     }
 }
 
-/** A white outline on whatever the keypad has selected, and a soft grey while pressed. */
+/** A rounded dark grey highlight on whatever the keypad has selected, or while pressed. */
 private object KeypadIndication : IndicationNodeFactory {
     override fun create(interactionSource: InteractionSource): DelegatableNode = KeypadIndicationNode(interactionSource)
     override fun equals(other: Any?): Boolean = other === this
@@ -117,25 +115,12 @@ private class KeypadIndicationNode(private val source: InteractionSource) : Modi
 
     override fun ContentDrawScope.draw() {
         drawContent()
-        if (pressed) drawRect(Color.White.copy(alpha = 0.12f))
-        if (focused) {
-            val line = 2.dp.toPx()
-            drawRect(
-                color = Color.White,
-                topLeft = Offset(line / 2, line / 2),
-                size = Size(size.width - line, size.height - line),
-                style = Stroke(line),
-            )
-            val inner = 1.dp.toPx()
-            drawRect(
-                color = Color.Black,
-                topLeft = Offset(line + inner / 2, line + inner / 2),
-                size = Size(size.width - 2 * line - inner, size.height - 2 * line - inner),
-                style = Stroke(inner),
-            )
-        }
+        // Laid over the item, so it shows on black, on grey cards and on white buttons alike.
+        if (focused || pressed) drawRoundRect(Highlight, cornerRadius = CornerRadius(HighlightCorner.toPx()))
     }
 }
+
+private val Highlight = Color(0xFF8E8E93).copy(alpha = 0.3f)
 
 private val PressGlow = RippleAlpha(
     pressedAlpha = 0.16f,

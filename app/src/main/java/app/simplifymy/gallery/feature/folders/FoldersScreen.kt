@@ -1,5 +1,9 @@
 package app.simplifymy.gallery.feature.folders
 
+import app.simplifymy.gallery.ui.theme.HighlightCorner
+import app.simplifymy.gallery.ui.theme.CoverRadius
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalView
@@ -25,7 +29,6 @@ import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -478,9 +481,10 @@ private fun FolderCard(
     val captioned = showName || showDetails
 
     if (captioned && !below) {
-        Box(modifier.selectable(selected, !arranging, onClick, onLongClick)) {
-            MediaThumbnail(model = folder.coverUri, crop = crop, modifier = Modifier.fillMaxWidth())
+        Box(modifier.selectable(selected, !arranging, onClick, onLongClick).clip(RoundedCornerShape(CoverRadius))) {
+            MediaThumbnail(model = folder.coverUri, crop = crop, corner = CoverRadius, modifier = Modifier.fillMaxWidth())
             if (folder.isPinned) PinBadge(Modifier.align(Alignment.TopEnd))
+            if (selected) SelectedBadge(Modifier.align(Alignment.TopStart))
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
@@ -499,12 +503,21 @@ private fun FolderCard(
         verticalArrangement = Arrangement.spacedBy(Spacing.base),
     ) {
         Box {
-            MediaThumbnail(model = folder.coverUri, crop = crop, modifier = Modifier.fillMaxWidth())
+            MediaThumbnail(model = folder.coverUri, crop = crop, corner = CoverRadius, modifier = Modifier.fillMaxWidth())
             if (folder.isPinned) PinBadge(Modifier.align(Alignment.TopEnd))
+            if (selected) SelectedBadge(Modifier.align(Alignment.TopStart))
         }
         if (captioned) {
             Caption(folder, showName, showDetails, compact, colors.text, colors.textMuted)
         }
+    }
+}
+
+@Composable
+private fun SelectedBadge(modifier: Modifier = Modifier) {
+    val colors = GalleryTheme.colors
+    Box(modifier.padding(6.dp).size(18.dp).background(colors.accent, CircleShape), contentAlignment = Alignment.Center) {
+        Icon(GalleryIcons.Check, contentDescription = null, tint = colors.onAccent, modifier = Modifier.size(12.dp))
     }
 }
 
@@ -529,12 +542,12 @@ private const val LIFTED_SCALE = 1.05f
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun Modifier.selectable(selected: Boolean, enabled: Boolean, onClick: () -> Unit, onLongClick: () -> Unit): Modifier {
-    val accent = GalleryTheme.colors.accent
+    val highlight = GalleryTheme.colors.hairline
     return this
         .combinedClickable(enabled = enabled, onClick = onClick, onLongClick = onLongClick)
-        // Room around the cover and its name, so the outline never runs over them.
-        .then(if (selected) Modifier.border(2.dp, accent, RoundedCornerShape(4.dp)) else Modifier)
-        .padding(4.dp)
+        // Room around the cover and its name, so the highlight frames them.
+        .then(if (selected) Modifier.background(highlight, RoundedCornerShape(HighlightCorner)) else Modifier)
+        .padding(5.dp)
 }
 
 @Composable

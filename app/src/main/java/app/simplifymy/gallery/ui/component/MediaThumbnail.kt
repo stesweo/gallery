@@ -1,5 +1,6 @@
 package app.simplifymy.gallery.ui.component
 
+import androidx.compose.ui.unit.Dp
 import android.net.Uri
 import android.provider.MediaStore
 import androidx.compose.foundation.layout.Box
@@ -31,6 +32,7 @@ fun MediaThumbnail(
     crop: Boolean = true,
     aspectRatio: Float = 1f,
     description: String? = null,
+    corner: Dp = GalleryTheme.corners.radius,
 ) {
     val context = LocalPlatformContext.current
     val request = remember(model) {
@@ -40,7 +42,7 @@ fun MediaThumbnail(
     Box(
         modifier = modifier
             .aspectRatio(aspectRatio)
-            .clip(RoundedCornerShape(GalleryTheme.corners.radius))
+            .clip(RoundedCornerShape(corner))
             .background(GalleryTheme.colors.surface),
         contentAlignment = Alignment.Center,
     ) {

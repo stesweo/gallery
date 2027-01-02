@@ -1,5 +1,8 @@
 package app.simplifymy.gallery.feature.media
 
+import app.simplifymy.gallery.ui.theme.HighlightCorner
+import app.simplifymy.gallery.ui.theme.CoverRadius
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalView
@@ -553,10 +556,13 @@ internal fun MediaTile(
     // Keypad only. Touch is handled by the grid, which also does drag selection.
     var keyDown by remember { mutableStateOf(false) }
     var keyHeld by remember { mutableStateOf(false) }
+    val focused by interactions.collectIsFocusedAsState()
+    // Selected pictures shrink into a rounded dark grey frame.
+    val framed = selected || focused
     Box(
         modifier = modifier
             .aspectRatio(1f)
-            .background(if (selected) colors.accent else Color.Transparent)
+            .background(if (framed) colors.hairline else Color.Transparent, RoundedCornerShape(HighlightCorner))
             .onKeyEvent { event ->
                 if (event.key != Key.DirectionCenter && event.key != Key.Enter && event.key != Key.NumPadEnter) {
                     return@onKeyEvent false
@@ -587,7 +593,8 @@ internal fun MediaTile(
             model = medium.uri,
             crop = crop,
             description = medium.name,
-            modifier = Modifier.fillMaxSize().then(if (selected) Modifier.padding(SELECTION_BORDER) else Modifier),
+            corner = if (framed) CoverRadius else 0.dp,
+            modifier = Modifier.fillMaxSize().then(if (framed) Modifier.padding(SELECTION_INSET) else Modifier),
         )
         if (medium.type == MediaType.Video && showDuration) {
             Row(
@@ -632,7 +639,7 @@ internal fun MediaTile(
     }
 }
 
-private val SELECTION_BORDER = 3.dp
+private val SELECTION_INSET = 5.dp
 private val AUTO_SCROLL_EDGE = 64.dp
 private const val AUTO_SCROLL_SPEED = 24f
 
