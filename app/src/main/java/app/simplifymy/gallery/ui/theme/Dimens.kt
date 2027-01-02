@@ -25,6 +25,12 @@ enum class CornerStyle(val radius: Dp) {
 
 val ControlRadius = 9.dp
 
+/** Album covers, and a picture the keypad is on. */
+val CoverRadius = 8.dp
+
+/** The dark grey behind or over what is selected. */
+val HighlightCorner = 10.dp
+
 enum class RowDensity(@StringRes val labelRes: Int, val rowHeight: Dp, val rowPadding: Dp, val sectionGap: Dp) {
     Compact(R.string.density_compact, 46.dp, 4.dp, 14.dp),
     Comfortable(R.string.density_comfortable, 56.dp, 8.dp, 20.dp),

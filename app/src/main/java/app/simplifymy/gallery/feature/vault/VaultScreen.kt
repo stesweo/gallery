@@ -1,5 +1,6 @@
 package app.simplifymy.gallery.feature.vault
 
+import app.simplifymy.gallery.ui.theme.CoverRadius
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -102,10 +103,10 @@ fun VaultScreen(onBack: () -> Unit, onOpenFolder: (VaultFolder) -> Unit, viewMod
         ) {
             items(folders, key = VaultFolder::id) { folder ->
                 Column(
-                    modifier = Modifier.clickable { onOpenFolder(folder) },
+                    modifier = Modifier.clickable { onOpenFolder(folder) }.padding(5.dp),
                     verticalArrangement = Arrangement.spacedBy(Spacing.base),
                 ) {
-                    MediaThumbnail(model = folder.cover, crop = settings.cropThumbnails, modifier = Modifier.fillMaxWidth())
+                    MediaThumbnail(model = folder.cover, crop = settings.cropThumbnails, corner = CoverRadius, modifier = Modifier.fillMaxWidth())
                     Column {
                         Text(folder.name, style = GalleryTheme.type.label, color = GalleryTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(formatCount(folder.itemCount), style = GalleryTheme.type.meta, color = GalleryTheme.colors.textMuted)

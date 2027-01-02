@@ -1,5 +1,11 @@
 package app.simplifymy.gallery.feature.search
 
+import app.simplifymy.gallery.ui.theme.HighlightCorner
+import app.simplifymy.gallery.ui.theme.CoverRadius
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
 import app.simplifymy.gallery.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -107,8 +113,19 @@ fun SearchScreen(
             verticalArrangement = Arrangement.spacedBy(Spacing.gridGutter),
         ) {
             items(results, key = { it.id }) { medium ->
-                Box(Modifier.clickable { onOpenMedium(medium) }) {
-                    MediaThumbnail(model = medium.uri, crop = settings.cropThumbnails, modifier = Modifier.fillMaxWidth())
+                val interactions = remember { MutableInteractionSource() }
+                val focused by interactions.collectIsFocusedAsState()
+                Box(
+                    Modifier
+                        .clickable(interactionSource = interactions, indication = LocalIndication.current) { onOpenMedium(medium) }
+                        .then(if (focused) Modifier.background(colors.hairline, RoundedCornerShape(HighlightCorner)).padding(5.dp) else Modifier),
+                ) {
+                    MediaThumbnail(
+                        model = medium.uri,
+                        crop = settings.cropThumbnails,
+                        corner = if (focused) CoverRadius else 0.dp,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                     if (medium.type == MediaType.Video) {
                         Text(
                             formatDuration(medium.durationMs),
