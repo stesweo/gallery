@@ -126,7 +126,7 @@ fun FoldersScreen(
     var sortingOpen by remember { mutableStateOf(false) }
     val labelled = state.settings.showFolderNames
     val below = state.settings.detailsPlacement == DetailsPlacement.Below
-    val gap = if (tab) 12.dp else state.settings.thumbnailSpacing.gap
+    val gap = if (tab) 8.dp else state.settings.thumbnailSpacing.gap
     LaunchedEffect(state.selecting) { onSelecting(state.selecting) }
     val captioned = labelled || state.settings.showFolderDetails
 
@@ -201,6 +201,7 @@ fun FoldersScreen(
         } else if (state.selecting && tab) {
             PageHeader(
                 title = stringResource(R.string.selection_count, state.selected.size),
+                arrows = true,
                 leading = { IconAction(GalleryIcons.Close, onClick = viewModel::clearSelection) },
             ) {
                 HeaderButton(stringResource(R.string.action_select_all)) {
@@ -531,7 +532,9 @@ private fun Modifier.selectable(selected: Boolean, enabled: Boolean, onClick: ()
     val accent = GalleryTheme.colors.accent
     return this
         .combinedClickable(enabled = enabled, onClick = onClick, onLongClick = onLongClick)
-        .then(if (selected) Modifier.border(2.dp, accent, RoundedCornerShape(4.dp)).padding(3.dp) else Modifier)
+        // Room around the cover and its name, so the outline never runs over them.
+        .then(if (selected) Modifier.border(2.dp, accent, RoundedCornerShape(4.dp)) else Modifier)
+        .padding(4.dp)
 }
 
 @Composable
