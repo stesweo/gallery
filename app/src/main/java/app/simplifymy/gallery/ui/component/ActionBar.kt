@@ -1,5 +1,21 @@
 package app.simplifymy.gallery.ui.component
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextOverflow
+import app.simplifymy.gallery.R
+import app.simplifymy.gallery.ui.theme.ControlRadius
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -37,24 +53,49 @@ fun ActionBar(
     onAction: (BarAction) -> Unit,
     modifier: Modifier = Modifier,
     tint: Color = GalleryTheme.colors.text,
+    favorite: Boolean = false,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val fitted = layout.fitting((maxWidth / (GalleryTheme.hitTarget + 12.dp)).toInt())
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        val fitted = layout.fitting((maxWidth / 60.dp).toInt())
+        var menu by remember { mutableStateOf(false) }
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             fitted.bar.forEach { action ->
-                IconAction(action.icon, onClick = { onAction(action) }, label = stringResource(action.labelRes), tint = tint)
+                BarButton(
+                    icon = if (action == BarAction.Favorite && favorite) GalleryIcons.HeartFilled else action.icon,
+                    label = stringResource(action.labelRes),
+                    tint = tint,
+                    modifier = Modifier.weight(1f),
+                ) { onAction(action) }
             }
             if (fitted.menu.isNotEmpty()) {
-                OverflowMenu(tint = tint) { dismiss ->
-                    fitted.menu.forEach { action ->
-                        MenuEntry(stringResource(action.labelRes), icon = action.icon) { dismiss(); onAction(action) }
+                Box(Modifier.weight(1f)) {
+                    OnKeypadKey { event -> event.asksForMenu().also { if (it) menu = true } }
+                    BarButton(GalleryIcons.More, stringResource(R.string.bar_more), tint, Modifier.fillMaxWidth()) { menu = true }
+                    DropdownMenu(
+                        expanded = menu,
+                        onDismissRequest = { menu = false },
+                        shape = RoundedCornerShape(12.dp),
+                        containerColor = GalleryTheme.colors.surface,
+                        border = BorderStroke(1.dp, GalleryTheme.colors.hairline),
+                    ) {
+                        fitted.menu.forEach { action ->
+                            MenuEntry(stringResource(action.labelRes), icon = action.icon) { menu = false; onAction(action) }
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun BarButton(icon: ImageVector, label: String, tint: Color, modifier: Modifier, onClick: () -> Unit) {
+    Column(
+        modifier = modifier.clip(RoundedCornerShape(ControlRadius)).clickable(onClick = onClick).padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.iconSize(20.dp))
+        Text(label, style = GalleryTheme.type.meta, color = tint, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

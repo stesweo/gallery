@@ -120,6 +120,7 @@ object GalleryIcons {
     val FastForward = icon("M2.5 5l7 5-7 5zM10 5l7 5-7 5z", filled = true)
     val Trash = icon("M3 6h14M8 6V4h4v2M5.5 6l.8 10.5h7.4L14.5 6")
     val Heart = icon("M10 2.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z")
+    val HeartFilled = icon("M10 2.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z", filled = true)
     val TabPhotos = icon("M3.5 4h13v12h-13zM3.5 13.5l4-4 3.5 3.5 2-2 3.5 3.5M12.5 7.5h.01")
     val TabFolders = icon("M2.5 5.5h5l1.5 2h8.5v8.5h-15z")
     val Move = icon("M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h3.5l1.5 2h7a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1 -1.5 1.5h-12a1.5 1.5 0 0 1 -1.5 -1.5zM7 11h5.5M10.5 9l2 2-2 2")

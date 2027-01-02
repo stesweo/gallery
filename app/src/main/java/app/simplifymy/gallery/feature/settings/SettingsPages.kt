@@ -313,7 +313,6 @@ fun LibrarySettingsScreen(onBack: () -> Unit, onOpenIgnored: () -> Unit, viewMod
             SegmentedPicker(listOf(false, true), photos, { photos = it }, Modifier.fillMaxWidth(), fill = true) {
                 stringResource(if (it) R.string.tab_photos else R.string.section_folders)
             }
-            LibraryPreview(settings, photos)
         },
     ) {
         if (!photos) {
@@ -667,7 +666,7 @@ fun ViewerSettingsScreen(onBack: () -> Unit, onOpenActionBars: () -> Unit, viewM
     SettingsPageScaffold(
         title = stringResource(R.string.settings_viewer),
         onBack = onBack,
-        pinned = { ViewerPreview(settings.viewerScrim) },
+        pinned = {},
     ) {
         Section(stringResource(R.string.section_viewer)) {
             ShadeSlider(

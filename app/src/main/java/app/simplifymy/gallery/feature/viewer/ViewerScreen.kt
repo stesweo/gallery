@@ -1,5 +1,21 @@
 package app.simplifymy.gallery.feature.viewer
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.focusable
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalView
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.delay
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.wrapContentSize
 import app.simplifymy.gallery.core.model.HoldSpeed
@@ -155,6 +171,11 @@ fun ViewerScreen(
     val swipeThreshold = with(density) { SWIPE_THRESHOLD.toPx() }
     val scope = rememberCoroutineScope()
 
+    val pictureFocus = remember { FocusRequester() }
+    val barFocus = remember { FocusRequester() }
+    var playToggles by remember { mutableIntStateOf(0) }
+    var okDown by remember { mutableStateOf(false) }
+    BackHandler(enabled = info) { info = false }
     val moveToTrash = rememberMoveToTrash { allGone ->
         if (allGone && state.media.size <= 1) onBack()
     }
@@ -183,6 +204,11 @@ fun ViewerScreen(
     }
 
     SystemBars(visible = chrome)
+
+    LaunchedEffect(Unit) {
+        delay(150)
+        runCatching { pictureFocus.requestFocus() }
+    }
 
     val pageAtEdge by rememberUpdatedState<(Float) -> Int?> { x ->
         val step = when {
@@ -216,7 +242,43 @@ fun ViewerScreen(
             key = { page -> state.media[page].id },
             userScrollEnabled = sphere == null && (video || state.paging.swipes),
             beyondViewportPageCount = if (state.paging.taps) 1 else 0,
-            modifier = Modifier.fillMaxSize().instantTap { start, size ->
+            modifier = Modifier.fillMaxSize().focusRequester(pictureFocus).onKeyEvent { event ->
+                val down = event.type == KeyEventType.KeyDown
+                when (event.key) {
+                    Key.DirectionLeft, Key.DirectionRight -> {
+                        val next = pagerState.currentPage + if (event.key == Key.DirectionLeft) -1 else 1
+                        if (down && next in state.media.indices) scope.launch { pagerState.animateScrollToPage(next) }
+                        true
+                    }
+                    Key.DirectionDown -> {
+                        if (down) {
+                            chrome = true
+                            scope.launch {
+                                delay(80)
+                                runCatching { barFocus.requestFocus() }
+                            }
+                        }
+                        true
+                    }
+                    Key.DirectionUp -> {
+                        if (down) {
+                            chrome = true
+                            info = !info
+                        }
+                        true
+                    }
+                    Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> {
+                        // Only a press that began here counts, not the one that opened this page.
+                        if (down) okDown = true
+                        else if (okDown) {
+                            okDown = false
+                            if (video) playToggles++ else chrome = !chrome
+                        }
+                        true
+                    }
+                    else -> false
+                }
+            }.focusable().instantTap { start, size ->
                 pageAtEdge(start.x / size.width)?.let { page -> { scope.launch { pagerState.scrollToPage(page) } } }
             }.graphicsLayer {
                 translationY = pull.value
@@ -248,6 +310,7 @@ fun ViewerScreen(
                         panorama = sphere,
                         controlsBottom = bottomBarHeight,
                         scrim = state.scrim,
+                        playToggles = playToggles,
                     )
                 } else {
                     VideoPoster(medium) { chrome = !chrome }
@@ -310,10 +373,17 @@ fun ViewerScreen(
             },
         ) {
             BottomChrome(
+                favorite = current.isFavorite,
+                modifier = Modifier.focusRequester(barFocus).onKeyEvent { event ->
+                    if (event.key != Key.DirectionUp) return@onKeyEvent false
+                    if (event.type == KeyEventType.KeyDown) runCatching { pictureFocus.requestFocus() }
+                    true
+                }.focusGroup(),
                 scrim = state.scrim,
                 layout = state.actions.only { it.fits(current.type) },
                 onAction = { action ->
                     when (action) {
+                        BarAction.Favorite -> viewModel.toggleFavorite(current)
                         BarAction.Share -> context.startActivity(Intent.createChooser(shareIntent(current), null))
                         BarAction.Edit -> onEdit(current)
                         BarAction.SetAs -> runCatching { context.startActivity(setAsIntent(current)) }
@@ -580,18 +650,23 @@ private fun TopChrome(
     ) {
         BackAction(onClick = onBack, tint = CHROME_TEXT)
         Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
-            Text(
-                medium.name,
-                style = GalleryTheme.type.meta,
-                color = CHROME_TEXT,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
             val taken = medium.dateTaken.toZoned()
             Text(
-                "${dateLabel(taken)} · ${timeLabel(taken)}",
+                taken.format(
+                    DateTimeFormatter.ofPattern(
+                        if (taken.year == LocalDate.now().year) "d MMMM" else "d MMMM yyyy",
+                        LocalConfiguration.current.locales[0],
+                    )
+                ),
+                style = GalleryTheme.type.title,
+                color = CHROME_TEXT,
+                maxLines = 1,
+            )
+            Text(
+                "${timeLabel(taken)} · ${formatSize(medium.size)}",
                 style = GalleryTheme.type.meta,
                 color = CHROME_TEXT.copy(alpha = 0.72f),
+                maxLines = 1,
             )
         }
         if (panorama) PanoramaToggle(panoramaOn, onTogglePanorama)
@@ -615,15 +690,16 @@ private fun TopChrome(
 }
 
 @Composable
-private fun BottomChrome(scrim: Float, layout: BarLayout, onAction: (BarAction) -> Unit) {
+private fun BottomChrome(scrim: Float, layout: BarLayout, favorite: Boolean, modifier: Modifier, onAction: (BarAction) -> Unit) {
     ActionBar(
         layout = layout,
         onAction = onAction,
         tint = CHROME_TEXT,
-        modifier = Modifier
+        favorite = favorite,
+        modifier = modifier
             .background(bottomScrim(scrim))
             .windowInsetsPadding(BOTTOM_INSETS)
-            .padding(vertical = 12.dp),
+            .padding(horizontal = 4.dp, vertical = 6.dp),
     )
 }
 

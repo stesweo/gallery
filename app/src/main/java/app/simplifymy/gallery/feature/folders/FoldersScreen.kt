@@ -1,5 +1,11 @@
 package app.simplifymy.gallery.feature.folders
 
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalView
+import kotlinx.coroutines.delay
+import app.simplifymy.gallery.ui.component.PageHeader
+import app.simplifymy.gallery.ui.component.HeaderButton
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.layout.height
@@ -134,6 +140,14 @@ fun FoldersScreen(
             folder.name.equals("Screenshots", ignoreCase = true) && albums.any { it.bucketId == SCREENSHOTS_BUCKET_ID }
         }
         .map { if (it.isRecent) it.copy(name = recentName) else it }
+    val view = LocalView.current
+    val cardFocus = remember { FocusRequester() }
+    val firstCard = (albums.firstOrNull() ?: folders.firstOrNull())?.bucketId
+    LaunchedEffect(firstCard != null) {
+        if (!tab || firstCard == null) return@LaunchedEffect
+        delay(120)
+        if (!view.isInTouchMode) runCatching { cardFocus.requestFocus() }
+    }
     val arrange = {
         viewModel.clearSelection()
         arrangement.open(state.folders)
@@ -184,6 +198,24 @@ fun FoldersScreen(
                     modifier = Modifier.island(overlay).clickable(onClick = arrangement::close).padding(8.dp),
                 )
             }
+        } else if (state.selecting && tab) {
+            PageHeader(
+                title = stringResource(R.string.selection_count, state.selected.size),
+                leading = { IconAction(GalleryIcons.Close, onClick = viewModel::clearSelection) },
+            ) {
+                HeaderButton(stringResource(R.string.action_select_all)) {
+                    viewModel.selectAll(folders.map { it.bucketId }.toSet())
+                }
+            }
+        } else if (tab) {
+            PageHeader(stringResource(R.string.tab_folders)) {
+                HeaderButton(
+                    stringResource(
+                        state.settings.folderSorting.key.let { if (it == FolderSortKey.DateTaken) R.string.sort_recent else it.labelRes }
+                    )
+                ) { sortingOpen = true }
+                OverflowMenu { dismiss -> menuEntries(dismiss) }
+            }
         } else if (state.selecting) {
             Row(
                 modifier = Modifier
@@ -212,7 +244,7 @@ fun FoldersScreen(
                     modifier = Modifier.island(overlay).clickable { viewModel.selectAll(folders.map { it.bucketId }.toSet()) }.padding(8.dp),
                 )
             }
-        } else if (!tab) Row(
+        } else Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = Spacing.screen, end = 14.dp, top = islandGap(overlay), bottom = 16.dp),
@@ -264,49 +296,16 @@ fun FoldersScreen(
             ) {
                 if (tab && !arrangement.active) {
                     item(key = "shortcuts", span = { GridItemSpan(maxLineSpan) }) {
-                        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(Modifier.fillMaxWidth().padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Shortcut(GalleryIcons.Heart, stringResource(R.string.folder_favourites), onOpenFavourites, Modifier.weight(1f))
                             Shortcut(GalleryIcons.Trash, stringResource(R.string.trash_title), onOpenTrash, Modifier.weight(1f))
-                        }
-                    }
-                    item(key = "heading", span = { GridItemSpan(maxLineSpan) }) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                stringResource(R.string.tab_folders),
-                                style = GalleryTheme.type.title,
-                                color = colors.text,
-                                modifier = Modifier.weight(1f),
-                            )
-                            Row(
-                                modifier = Modifier.clickable { sortingOpen = true }.padding(8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(
-                                    stringResource(
-                                        state.settings.folderSorting.key.let {
-                                            if (it == FolderSortKey.DateTaken) R.string.sort_recent else it.labelRes
-                                        }
-                                    ),
-                                    style = GalleryTheme.type.label,
-                                    color = colors.textMuted,
-                                )
-                                Icon(
-                                    GalleryIcons.SortDescending,
-                                    contentDescription = null,
-                                    tint = colors.textMuted,
-                                    modifier = Modifier
-                                        .rotate(if (state.settings.folderSorting.descending) 0f else 180f)
-                                        .iconSize(16.dp),
-                                )
-                            }
-                            OverflowMenu { dismiss -> menuEntries(dismiss) }
                         }
                     }
                 }
                 if (!arrangement.active) {
                     items(albums, key = { it.bucketId }) { album ->
                         FolderCard(
-                            modifier = Modifier,
+                            modifier = if (album.bucketId == firstCard) Modifier.focusRequester(cardFocus) else Modifier,
                             arranging = false,
                             folder = album,
                             selected = false,
@@ -338,7 +337,7 @@ fun FoldersScreen(
                                     }
                                 }
                                 .animateItem(placementSpec = if (lifted) null else spring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntOffset.VisibilityThreshold))
-                        } else Modifier,
+                        } else if (folder.bucketId == firstCard) Modifier.focusRequester(cardFocus) else Modifier,
                         arranging = arrangement.active,
                         folder = folder,
                         selected = folder.bucketId in state.selected,

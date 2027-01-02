@@ -120,6 +120,7 @@ fun VideoPlayer(
     scrim: Float = 0f,
     resumeAt: Long = 0L,
     onLeave: (position: Long, duration: Long) -> Unit = { _, _ -> },
+    playToggles: Int = 0,
 ) {
     val context = LocalContext.current
     var softwareDecoding by remember(uri) { mutableStateOf(false) }
@@ -209,6 +210,15 @@ fun VideoPlayer(
             currentOnLeave(player.currentPosition, player.duration)
             player.removeListener(listener)
             player.release()
+        }
+    }
+
+    // OK on the keypad.
+    var seenToggles by remember(uri) { mutableIntStateOf(playToggles) }
+    LaunchedEffect(playToggles) {
+        if (playToggles != seenToggles) {
+            seenToggles = playToggles
+            if (player.isPlaying) player.pause() else player.play()
         }
     }
 

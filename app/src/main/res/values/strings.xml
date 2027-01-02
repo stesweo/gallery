@@ -10,8 +10,8 @@
     <string name="pinned">Pinned</string>
     <string name="action_delete">Delete</string>
     <string name="action_share">Share</string>
-    <string name="action_favorite">Favorite</string>
-    <string name="action_select_all">All</string>
+    <string name="action_favorite">Favourite</string>
+    <string name="action_select_all">Select all</string>
     <string name="selection_count">%1$d selected</string>
     <string name="selection_hint_long_press">Long press to select</string>
     <string name="selection_hint_tap">Tap to add or remove</string>
@@ -608,4 +608,7 @@
     <string name="folder_favourites">Favourites</string>
     <string name="from_all_folders">From all folders · %1$s items</string>
     <string name="sort_recent">Recent</string>
+    <string name="bar_more">More</string>
+    <string name="empty_album">Nothing here yet</string>
+    <string name="empty_favourites">Tap the star on a photo to keep it here</string>
 </resources>

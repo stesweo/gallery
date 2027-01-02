@@ -1,5 +1,14 @@
 package app.simplifymy.gallery.feature.media
 
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.runtime.saveable.rememberSaveable
+import java.time.LocalDate
+import app.simplifymy.gallery.core.model.FAVOURITES_BUCKET_ID
+import app.simplifymy.gallery.ui.component.PageHeader
+import app.simplifymy.gallery.ui.component.HeaderButton
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.indication
@@ -168,7 +177,18 @@ fun MediaScreen(
     val canSelect = pick == null || pick.multiple
     val sections = remember(state.items) { state.items.indices.filter { state.items[it] is GridItem.Header } }
     val rows = remember(state.items, pinch.columns) { GridRows(state.items.map { it is GridItem.Header }, pinch.columns) }
+    val view = LocalView.current
+    val tileFocus = remember { FocusRequester() }
+    var lastOpened by rememberSaveable { mutableStateOf<Long?>(null) }
+    val firstId = remember(state.items) { state.items.firstNotNullOfOrNull { (it as? GridItem.Item)?.medium?.id } }
+    val focusId = (viewedId ?: lastOpened)?.takeIf { id -> state.items.any { (it as? GridItem.Item)?.medium?.id == id } } ?: firstId
+    LaunchedEffect(firstId != null) {
+        if (firstId == null) return@LaunchedEffect
+        delay(120)
+        if (!view.isInTouchMode) runCatching { tileFocus.requestFocus() }
+    }
     val openOrToggle: (Medium) -> Unit = {
+        lastOpened = it.id
         when {
             state.selecting || pick?.multiple == true -> viewModel.toggle(it.id)
             pick != null -> onPick(listOf(it))
@@ -220,36 +240,30 @@ fun MediaScreen(
 
     val bar: @Composable () -> Unit = {
         if (state.selecting) {
-            SelectionBar(
-                count = state.selected.size,
-                island = overlay,
-                hint = stringResource(if (state.target != null) R.string.new_folder_hint else R.string.selection_hint_tap),
-                onClose = if (state.target != null) onBack else viewModel::clearSelection,
-                actionEnabled = (state.target == null && pick == null) || state.selected.isNotEmpty(),
-                actionLabel = stringResource(
-                    when {
-                        pick != null -> R.string.action_done
-                        state.target != null -> R.string.action_create
-                        else -> R.string.action_select_all
-                    }
-                ),
-                onAction = when {
-                    pick != null -> ({ onPick(viewModel.selectedMedia()) })
-                    state.target != null -> ({ fileAction = FileAction.Move })
-                    else -> viewModel::selectAll
-                },
-            )
-        } else if (home) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 13.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
+            PageHeader(
+                title = stringResource(R.string.selection_count, state.selected.size),
+                subtitle = if (state.target != null) stringResource(R.string.new_folder_hint) else null,
+                leading = { IconAction(GalleryIcons.Close, onClick = if (state.target != null) onBack else viewModel::clearSelection) },
             ) {
-                Text(
-                    stringResource(R.string.app_name),
-                    style = GalleryTheme.type.display,
-                    color = colors.text,
-                    modifier = Modifier.weight(1f),
-                )
+                HeaderButton(
+                    stringResource(
+                        when {
+                            pick != null -> R.string.action_done
+                            state.target != null -> R.string.action_create
+                            else -> R.string.action_select_all
+                        }
+                    ),
+                    enabled = (state.target == null && pick == null) || state.selected.isNotEmpty(),
+                ) {
+                    when {
+                        pick != null -> onPick(viewModel.selectedMedia())
+                        state.target != null -> fileAction = FileAction.Move
+                        else -> viewModel.selectAll()
+                    }
+                }
+            }
+        } else if (home) {
+            PageHeader(stringResource(R.string.app_name)) {
                 OverflowMenu { dismiss ->
                     MenuEntry(stringResource(R.string.action_search)) { dismiss(); onOpenSearch() }
                     MenuEntry(stringResource(R.string.menu_refresh)) { dismiss(); viewModel.refresh() }
@@ -258,39 +272,24 @@ fun MediaScreen(
                 }
             }
         } else {
-            BrowseBar(
+            PageHeader(
                 title = state.title,
                 subtitle = if (viewModel.bucketId == VIDEOS_BUCKET_ID || viewModel.bucketId == SCREENSHOTS_BUCKET_ID) {
                     stringResource(R.string.from_all_folders, formatCount(state.totalCount))
-                } else stringResource(
-                    R.string.media_summary,
-                    formatCount(state.totalCount),
-                    formatSize(state.totalSize),
-                ),
-                island = overlay,
-                titleFaded = overlay && scrolled,
-                onBack = onBack,
-                menu = {
-                    IconAction(
-                        GalleryIcons.Search,
-                        onClick = onOpenSearch,
-                        modifier = Modifier.island(overlay),
-                        label = stringResource(R.string.action_search),
-                    )
-                    OverflowMenu(Modifier.island(overlay)) { dismiss ->
-                        MenuEntry(stringResource(R.string.menu_refresh)) { dismiss(); viewModel.refresh() }
-                        MenuEntry(stringResource(R.string.menu_sort_layout)) {
-                            dismiss()
-                            arranging = true
-                        }
-                        if (!state.recent) {
-                            MenuEntry(stringResource(R.string.menu_rename_folder)) { dismiss(); renamingFolder = true }
-                            MenuEntry(stringResource(R.string.menu_ignore_folder)) { dismiss(); viewModel.ignoreFolder(); onBack() }
-                        }
-                        MenuEntry(stringResource(R.string.menu_settings)) { dismiss(); onOpenSettings() }
+                } else stringResource(R.string.media_summary, formatCount(state.totalCount), formatSize(state.totalSize)),
+                leading = { BackAction(onClick = onBack) },
+            ) {
+                OverflowMenu { dismiss ->
+                    MenuEntry(stringResource(R.string.action_search)) { dismiss(); onOpenSearch() }
+                    MenuEntry(stringResource(R.string.menu_refresh)) { dismiss(); viewModel.refresh() }
+                    MenuEntry(stringResource(R.string.menu_sort_layout)) { dismiss(); arranging = true }
+                    if (!state.recent) {
+                        MenuEntry(stringResource(R.string.menu_rename_folder)) { dismiss(); renamingFolder = true }
+                        MenuEntry(stringResource(R.string.menu_ignore_folder)) { dismiss(); viewModel.ignoreFolder(); onBack() }
                     }
-                },
-            )
+                    MenuEntry(stringResource(R.string.menu_settings)) { dismiss(); onOpenSettings() }
+                }
+            }
         }
     }
 
@@ -364,8 +363,31 @@ fun MediaScreen(
                             crop = state.settings.cropThumbnails,
                             onTap = { openOrToggle(item.medium) },
                             onHold = { if (canSelect) viewModel.toggle(item.medium.id) },
+                            modifier = if (item.medium.id == focusId) Modifier.focusRequester(tileFocus) else Modifier,
                         )
                     }
+                }
+            }
+
+            if (state.ready && state.items.isEmpty() && state.target == null) {
+                val favourites = viewModel.bucketId == FAVOURITES_BUCKET_ID
+                Column(
+                    modifier = Modifier.align(Alignment.Center).padding(32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(
+                        if (favourites) GalleryIcons.Heart else GalleryIcons.TabPhotos,
+                        contentDescription = null,
+                        tint = colors.textFaint,
+                        modifier = Modifier.size(36.dp),
+                    )
+                    Text(
+                        stringResource(if (favourites) R.string.empty_favourites else R.string.empty_album),
+                        style = GalleryTheme.type.body,
+                        color = colors.textMuted,
+                        textAlign = TextAlign.Center,
+                    )
                 }
             }
 
@@ -392,6 +414,7 @@ fun MediaScreen(
 
         if (state.selecting && state.target == null && pick == null) {
             ActionBar(
+                favorite = viewModel.selectedMedia().let { it.isNotEmpty() && it.all(Medium::isFavorite) },
                 layout = state.settings.selectionBar.only { action ->
                     when (action) {
                         BarAction.Rename -> state.selected.size == 1
@@ -424,7 +447,7 @@ fun MediaScreen(
                 },
                 modifier = Modifier
                     .background(GalleryTheme.colors.surface)
-                    .padding(vertical = Spacing.base),
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
             )
         }
     }
@@ -479,66 +502,6 @@ fun MediaScreen(
     )
 }
 
-@Composable
-private fun BrowseBar(
-    title: String,
-    subtitle: String,
-    island: Boolean,
-    titleFaded: Boolean,
-    onBack: () -> Unit,
-    menu: @Composable () -> Unit,
-) {
-    val colors = GalleryTheme.colors
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 14.dp, top = islandGap(island), bottom = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(islandGap(island)),
-    ) {
-        BackAction(onClick = onBack, modifier = Modifier.island(island))
-        Column(Modifier.weight(1f).padding(horizontal = 4.dp).fadedOut(titleFaded)) {
-            Text(
-                title,
-                style = GalleryTheme.type.title.shadowed(island),
-                color = colors.text,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(subtitle, style = GalleryTheme.type.meta.shadowed(island), color = colors.textMuted)
-        }
-        menu()
-    }
-}
-
-@Composable
-private fun SelectionBar(
-    count: Int,
-    island: Boolean,
-    hint: String,
-    onClose: () -> Unit,
-    actionEnabled: Boolean,
-    actionLabel: String,
-    onAction: () -> Unit,
-) {
-    val colors = GalleryTheme.colors
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = Spacing.screen, top = islandGap(island), bottom = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(islandGap(island)),
-    ) {
-        IconAction(GalleryIcons.Close, onClick = onClose, modifier = Modifier.island(island))
-        Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
-            Text(stringResource(R.string.selection_count, count), style = GalleryTheme.type.title.shadowed(island), color = colors.accent)
-            Text(hint, style = GalleryTheme.type.meta.shadowed(island), color = colors.textMuted)
-        }
-        Text(
-            actionLabel,
-            style = GalleryTheme.type.label,
-            color = if (actionEnabled) colors.text else colors.textMuted,
-            modifier = Modifier.island(island).clickable(enabled = actionEnabled, onClick = onAction).padding(8.dp),
-        )
-    }
-}
-
 private fun Context.copyToClipboard(text: String) {
     getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(getString(R.string.action_copy_path), text))
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
@@ -551,7 +514,12 @@ private fun headerLabel(header: GridItem.Header): String {
     return when (header.kind) {
         HeaderKind.Today -> stringResource(R.string.group_today)
         HeaderKind.Yesterday -> stringResource(R.string.group_yesterday)
-        HeaderKind.Month -> header.date.format(DateTimeFormatter.ofPattern("LLLL yyyy", LocalConfiguration.current.locales[0]))
+        HeaderKind.Month -> header.date.format(
+            DateTimeFormatter.ofPattern(
+                if (header.date.year == LocalDate.now().year) "LLLL" else "LLLL yyyy",
+                LocalConfiguration.current.locales[0],
+            )
+        )
         HeaderKind.Day -> dateLabel(header.date)
     }
 }
@@ -563,7 +531,7 @@ private fun GroupHeader(header: GridItem.Header) {
         label,
         style = GalleryTheme.type.title,
         color = GalleryTheme.colors.text,
-        modifier = Modifier.padding(start = 12.dp, top = 12.dp, bottom = 7.dp),
+        modifier = Modifier.padding(start = 11.dp, top = 10.dp, bottom = 6.dp),
     )
 }
 
@@ -576,6 +544,7 @@ internal fun MediaTile(
     crop: Boolean,
     onTap: () -> Unit,
     onHold: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = GalleryTheme.colors
     val interactions = remember { MutableInteractionSource() }
@@ -583,7 +552,7 @@ internal fun MediaTile(
     var keyDown by remember { mutableStateOf(false) }
     var keyHeld by remember { mutableStateOf(false) }
     Box(
-        modifier = Modifier
+        modifier = modifier
             .aspectRatio(1f)
             .background(if (selected) colors.accent else Color.Transparent)
             .onKeyEvent { event ->

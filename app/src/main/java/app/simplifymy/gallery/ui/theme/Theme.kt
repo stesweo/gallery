@@ -126,6 +126,13 @@ private class KeypadIndicationNode(private val source: InteractionSource) : Modi
                 size = Size(size.width - line, size.height - line),
                 style = Stroke(line),
             )
+            val inner = 1.dp.toPx()
+            drawRect(
+                color = Color.Black,
+                topLeft = Offset(line + inner / 2, line + inner / 2),
+                size = Size(size.width - 2 * line - inner, size.height - 2 * line - inner),
+                style = Stroke(inner),
+            )
         }
     }
 }
