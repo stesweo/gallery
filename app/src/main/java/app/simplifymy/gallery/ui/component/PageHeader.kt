@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.simplifymy.gallery.ui.theme.GalleryTheme
@@ -21,11 +22,14 @@ fun PageHeader(
     title: String,
     subtitle: String? = null,
     leading: (@Composable () -> Unit)? = null,
+    // Back and Menu are real keys, so the arrows skip headers and go straight to the pictures.
+    arrows: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = GalleryTheme.colors
     Row(
         modifier = Modifier
+            .focusProperties { canFocus = arrows }
             .fillMaxWidth()
             .height(52.dp)
             .padding(start = if (leading == null) 12.dp else 2.dp, end = 4.dp),

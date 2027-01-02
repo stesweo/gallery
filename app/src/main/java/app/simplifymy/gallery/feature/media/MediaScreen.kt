@@ -243,6 +243,7 @@ fun MediaScreen(
             PageHeader(
                 title = stringResource(R.string.selection_count, state.selected.size),
                 subtitle = if (state.target != null) stringResource(R.string.new_folder_hint) else null,
+                arrows = true,
                 leading = { IconAction(GalleryIcons.Close, onClick = if (state.target != null) onBack else viewModel::clearSelection) },
             ) {
                 HeaderButton(
