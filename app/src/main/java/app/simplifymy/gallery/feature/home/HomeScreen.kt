@@ -1,6 +1,10 @@
 package app.simplifymy.gallery.feature.home
 
-import androidx.compose.foundation.layout.height
+import app.simplifymy.gallery.ui.theme.HighlightCorner
+import app.simplifymy.gallery.ui.component.KeypadKeys
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.draw.clip
 import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
@@ -17,9 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,10 +30,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -45,7 +45,6 @@ import app.simplifymy.gallery.feature.folders.FoldersScreen
 import app.simplifymy.gallery.feature.folders.FoldersViewModel
 import app.simplifymy.gallery.feature.media.MediaScreen
 import app.simplifymy.gallery.feature.media.PickRequest
-import app.simplifymy.gallery.ui.component.GalleryIcons
 import app.simplifymy.gallery.ui.component.OnKeypadKey
 import app.simplifymy.gallery.ui.theme.GalleryTheme
 
@@ -128,31 +127,45 @@ fun HomeScreen(
             }
         }
         if (!selecting) {
-            Row(
-                Modifier.fillMaxWidth().background(GalleryTheme.colors.surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 5.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Tab(GalleryIcons.TabPhotos, stringResource(R.string.tab_photos), tab == PHOTOS, Modifier.weight(1f)) { show(PHOTOS) }
-                Tab(GalleryIcons.TabFolders, stringResource(R.string.tab_folders), tab == FOLDERS, Modifier.weight(1f)) { show(FOLDERS) }
-            }
+            KeyHints(
+                listOf(
+                    KeyHint("1", stringResource(R.string.hint_home), tab == PHOTOS) { show(PHOTOS) },
+                    KeyHint("3", stringResource(R.string.tab_folders), tab == FOLDERS) { show(FOLDERS) },
+                    KeyHint("*", stringResource(R.string.hint_search), false, onOpenSearch),
+                    KeyHint("hold #", stringResource(R.string.hint_menu), false) { KeypadKeys.openMenu() },
+                ),
+            )
         }
     }
 }
 
+private class KeyHint(val key: String, val label: String, val current: Boolean, val onClick: () -> Unit)
+
+/** What the number keys do here, in one rounded box. Each entry can also be tapped. */
 @Composable
-private fun Tab(icon: ImageVector, label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun KeyHints(hints: List<KeyHint>) {
     val colors = GalleryTheme.colors
-    val tint = if (selected) Color.White else colors.textMuted
     Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(if (selected) colors.surfaceAlt else Color.Transparent)
-            .clickable(onClick = onClick)
-            .height(36.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
+        Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 8.dp, vertical = 5.dp)
+            .clip(RoundedCornerShape(HighlightCorner))
+            .background(colors.surface)
+            .padding(horizontal = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.width(18.dp))
-        Text(label, style = GalleryTheme.type.label, color = tint)
+        hints.forEach { hint ->
+            Text(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(color = Color.White)) { append(hint.key) }
+                    append(": " + hint.label)
+                },
+                style = GalleryTheme.type.meta,
+                color = if (hint.current) Color.White else colors.textMuted,
+                maxLines = 1,
+                modifier = Modifier.clickable(onClick = hint.onClick).padding(horizontal = 6.dp, vertical = 8.dp),
+            )
+        }
     }
 }

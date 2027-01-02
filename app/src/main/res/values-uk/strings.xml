@@ -89,18 +89,6 @@
     <string name="section_grid">Сітка</string>
     <string name="section_folders">Теки</string>
     <string name="section_video">Відео</string>
-    <string name="section_backup">Резервна копія</string>
-    <string name="setting_export">Експорт налаштувань</string>
-    <string name="setting_export_hint">Також зберігає обране й вибір папок</string>
-    <string name="setting_import">Імпорт налаштувань</string>
-    <string name="setting_import_hint">Замінює те, що є зараз</string>
-    <string name="backup_import_confirm">Поточні налаштування, обране, закріплені та приховані папки буде замінено даними з резервної копії.</string>
-    <string name="backup_import_action">Вибрати файл</string>
-    <string name="backup_exported">Резервну копію збережено</string>
-    <string name="backup_export_failed">Не вдалося зберегти резервну копію</string>
-    <string name="backup_imported">Налаштування відновлено</string>
-    <string name="backup_import_failed">Цей файл не є резервною копією Simplify Gallery</string>
-    <string name="section_support">Підтримка</string>
 
     <!-- Рядки налаштувань -->
     <string name="setting_mode">Режим</string>
@@ -149,7 +137,6 @@
     <string name="setting_background_playback_hint">Керування зі сповіщення</string>
     <string name="setting_hold_speed">Утримуйте для прискорення</string>
     <string name="hold_speed_off">Вимк.</string>
-    <string name="setting_contact">Звʼязатися з нами</string>
 
     <!-- Попередній перегляд тек -->
     <string name="preview_label">ПЕРЕГЛЯД</string>
@@ -456,18 +443,6 @@
     <string name="actions_in_menu">У меню</string>
     <string name="setting_actions_hint">Порядок, меню і приховані дії</string>
     <string name="actions_overflow_hint">Якщо на панелі бракує місця, останні дії самі переходять у ⋮ і повертаються, коли місце з’явиться.</string>
-    <string name="setting_about">Про застосунок</string>
-    <string name="about_tagline">Галерея, що береже приватність. Без інтернету, без акаунта, без реклами.</string>
-    <string name="about_version">Версія</string>
-    <string name="about_badges">БЕЗ РЕКЛАМИ · БЕЗ АКАУНТА · БЕЗ МЕРЕЖІ</string>
-    <string name="about_info">Simplify my Gallery відкривається на ваших папках, такими, якими вони є на телефоні, а не на стрічці, яку хтось упорядкував за вас. Фото й відео читаються напряму з MediaStore і ніколи не залишають пристрій. Немає аналітики, звітів про збої чи акаунта, а в маніфесті немає дозволу на мережу, щоб усе це взагалі було можливим.</string>
-    <string name="about_license">Ліцензія</string>
-    <string name="about_section_app">Про застосунок</string>
-    <string name="about_section_credits">Відкритий код</string>
-    <string name="about_credits_hint">Simplify my Gallery — відкритий код за ліцензією Mozilla Public License 2.0, і він побудований на роботі цих проєктів.</string>
-    <string name="about_section_links">Посилання</string>
-    <string name="about_website">Вебсайт</string>
-    <string name="about_website_hint">simplifymy.app</string>
     <string name="trash_title">Кошик</string>
     <string name="trash_hint">Видалені файли зникають назавжди через 30 днів</string>
     <string name="trash_empty">Кошик порожній</string>
@@ -500,38 +475,6 @@
     <string name="action_pause">Пауза</string>
     <string name="action_mute">Вимкнути звук</string>
     <string name="action_unmute">Увімкнути звук</string>
-    <string name="egg_kicker">simplify my gallery · пасхалка</string>
-    <string name="egg_found">Ви знайшли\nпасхалку</string>
-    <string name="egg_tap_to_play">торкніться, щоб грати</string>
-    <string name="egg_credit">космічна качка · музика: Overclocked Heart</string>
-    <string name="egg_quack">кря</string>
-    <string name="egg_mute">тихо</string>
-    <string name="egg_sound">звук</string>
-    <string name="egg_exit">вийти</string>
-    <string name="egg_steer">Керування</string>
-    <string name="egg_scroll">SIMPLIFY MY GALLERY ПРЕДСТАВЛЯЄ ... КОСМІЧНА КАЧКА ... ВИ ТОРКНУЛИСЯ КАЧКИ П’ЯТЬ РАЗІВ, І ОСЬ ВИ ТУТ ... У ПОПЕРЕДНІХ СЕРІЯХ: ХТОСЬ ВИСМИКНУВ ПРОБКУ, І ВСЯ ВАННА КІМНАТА ВИЙШЛА НА ОРБІТУ. КАЧКА ВДЯГЛА ШОЛОМ. З КАЧКОЮ ВСЕ ГАРАЗД ... КАЧКА ОЗБРОЄНА БУЛЬБАШКОВИМ БЛАСТЕРОМ. ДЕСЬ ПОРУЧ ПЛАВАЄ ДРУГИЙ - ЗЛОВІТЬ ЙОГО, І БУЛЬБАШОК СТАНЕ ВДВІЧІ БІЛЬШЕ ... ЛУСКАЙТЕ ЗАМЕРЗЛЕ МИЛО, УХИЛЯЙТЕСЯ ВІД ШАМПУНЮ, РЯТУЙТЕ КАЧЕНЯТ, ТРИМАЙТЕСЯ ПОДАЛІ ВІД ЗЛИВІВ І НЕ ДОВІРЯЙТЕ ПРОБЦІ ... ДЖОЙСТИК - ЛЕТІТИ, КРЯ - СТРІЛЯТИ. АБО ПРОСТО ДИВІТЬСЯ, КАЧКА ЗНАЄ, ЩО РОБИТЬ ... МУЗИКА - OVERCLOCKED HEART, КЕЙГЕН-МЕЛОДІЯ, ЯКА ГРАЄ НАЖИВО З ФАЙЛУ .XM ... БЕЗ РЕКЛАМИ, БЕЗ АКАУНТА, БЕЗ МЕРЕЖІ. КАЧКА ТЕЖ НІЧОГО НЕ ЗБИРАЄ, КРІМ КАЧЕНЯТ ... ВІТАННЯ ВСІМ ВАННИМ АСТРОНАВТАМ І ВАМ, БО ВИ ЦЕ ЗНАЙШЛИ ♥ ... КРЯ</string>
-    <string name="egg_blaster_incoming">СЮДИ ПЛИВЕ БЛАСТЕР</string>
-    <string name="egg_plug_awakens">ПРОБКА ПРОКИДАЄТЬСЯ</string>
-    <string name="egg_spaghettified">СПАГЕТИФІКАЦІЯ!</string>
-    <string name="egg_double_blaster">ПОДВІЙНИЙ БЛАСТЕР!</string>
-    <string name="egg_drain_cleared">ЗЛИВ ПРОЧИЩЕНО!</string>
-    <string name="egg_popped">ЛУСНУТО</string>
-    <string name="egg_ducklings">КАЧЕНЯТА</string>
-    <string name="egg_bath_plug">ПРОБКА</string>
-    <string name="egg_muted">БЕЗ ЗВУКУ</string>
-    <string name="egg_tap_to_squeak">ТОРКНІТЬСЯ, ЩОБ ПИСНУТИ</string>
-    <string-array name="egg_bonks">
-        <item>БАМ!</item>
-        <item>ОЙ!</item>
-        <item>ПІСК?!</item>
-        <item>ГРУБО!</item>
-    </string-array>
-    <string-array name="egg_quacks">
-        <item>КРЯ!</item>
-        <item>ВРЯТОВАНО!</item>
-        <item>ПІ!</item>
-        <item>+1 КАЧЕНЯ</item>
-    </string-array>
 
     <string name="menu_sort_layout">Сортування й вигляд</string>
     <string name="sort_path">Шляхом</string>

@@ -1,10 +1,6 @@
 package app.simplifymy.gallery.feature.settings
 
-import android.widget.Toast
 import androidx.activity.compose.LocalActivity
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
-import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -36,8 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -50,10 +44,7 @@ import app.simplifymy.gallery.core.model.DateFormat
 import app.simplifymy.gallery.core.model.Folder
 import app.simplifymy.gallery.core.model.RECENT_BUCKET_ID
 import app.simplifymy.gallery.core.settings.Language
-import app.simplifymy.gallery.core.settings.storedLanguage
-import app.simplifymy.gallery.core.settings.withLanguage
 import app.simplifymy.gallery.feature.permission.SkipMediaPromptsRow
-import app.simplifymy.gallery.ui.component.ConfirmDialog
 import app.simplifymy.gallery.ui.component.DropdownSetting
 import app.simplifymy.gallery.ui.component.GalleryIcons
 import app.simplifymy.gallery.ui.component.GallerySheet
@@ -70,13 +61,7 @@ import app.simplifymy.gallery.ui.theme.Spacing
 import java.time.LocalDate
 import java.util.Locale
 
-private const val CONTACT_URL = "https://www.simplifymy.app/contact/"
 private val SAMPLE_DATE = LocalDate.of(1981, 1, 31)
-private const val BACKUP_MIME = "application/json"
-private val BACKUP_OPEN_TYPES = arrayOf(BACKUP_MIME, "application/octet-stream", "text/plain")
-
-private fun backupFileName() = "simplify-gallery-${LocalDate.now()}.json"
-
 enum class SettingsPage(val titleRes: Int) {
     Appearance(R.string.settings_appearance),
     Library(R.string.settings_library),
@@ -116,42 +101,18 @@ private val SEARCH_INDEX: List<Pair<Int, SettingsPage?>> = listOf(
     R.string.setting_language to null,
     R.string.setting_date_format to null,
     R.string.setting_skip_prompts to null,
-    R.string.setting_export to null,
-    R.string.setting_import to null,
-    R.string.setting_contact to null,
-    R.string.setting_about to null,
 )
 
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
     onOpenPage: (SettingsPage) -> Unit,
-    onOpenAbout: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val colors = GalleryTheme.colors
     var query by rememberSaveable { mutableStateOf("") }
-    var confirmImport by remember { mutableStateOf(false) }
     val activity = LocalActivity.current
-    val uriHandler = LocalUriHandler.current
-    val context = LocalContext.current
-    val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
-    val exportLauncher = rememberLauncherForActivityResult(CreateDocument(BACKUP_MIME)) { uri ->
-        uri ?: return@rememberLauncherForActivityResult
-        viewModel.exportBackup(uri) { saved ->
-            Toast.makeText(context, if (saved) R.string.backup_exported else R.string.backup_export_failed, Toast.LENGTH_SHORT).show()
-        }
-    }
-    val importLauncher = rememberLauncherForActivityResult(OpenDocument()) { uri ->
-        uri ?: return@rememberLauncherForActivityResult
-        viewModel.importBackup(uri) { restored ->
-            val localized = context.withLanguage(context.storedLanguage())
-            Toast.makeText(localized, if (restored) R.string.backup_imported else R.string.backup_import_failed, Toast.LENGTH_SHORT).show()
-            if (restored) activity?.recreate()
-        }
-    }
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -211,37 +172,8 @@ fun SettingsScreen(
                 ) { if (it == DateFormat.Device) stringResource(R.string.date_format_device) else it.format(SAMPLE_DATE, Locale.ROOT) }
                 SkipMediaPromptsRow()
             }
-            Section(stringResource(R.string.section_backup)) {
-                LinkRow(
-                    stringResource(R.string.setting_export),
-                    onClick = { exportLauncher.launch(backupFileName()) },
-                    hint = stringResource(R.string.setting_export_hint),
-                )
-                LinkRow(
-                    stringResource(R.string.setting_import),
-                    onClick = { confirmImport = true },
-                    hint = stringResource(R.string.setting_import_hint),
-                )
-            }
-            Section(stringResource(R.string.section_support)) {
-                LinkRow(stringResource(R.string.setting_contact), onClick = { uriHandler.openUri(CONTACT_URL) })
-                LinkRow(stringResource(R.string.setting_about), onClick = onOpenAbout, value = version)
-            }
             Spacer(Modifier.height(16.dp))
         }
-    }
-
-    if (confirmImport) {
-        ConfirmDialog(
-            title = stringResource(R.string.setting_import),
-            message = stringResource(R.string.backup_import_confirm),
-            confirmLabel = stringResource(R.string.backup_import_action),
-            onConfirm = {
-                confirmImport = false
-                importLauncher.launch(BACKUP_OPEN_TYPES)
-            },
-            onDismiss = { confirmImport = false },
-        )
     }
 }
 
