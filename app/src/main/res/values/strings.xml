@@ -554,7 +554,8 @@
     <string name="bar_more">More</string>
     <string name="empty_album">Nothing here yet</string>
     <string name="empty_favourites">Tap the star on a photo to keep it here</string>
-    <string name="hint_home">Home</string>
-    <string name="hint_search">Search</string>
-    <string name="hint_menu">Menu</string>
+    <string name="hint_home">home</string>
+    <string name="hint_search">search</string>
+    <string name="hint_menu">menu</string>
+    <string name="hint_folders">folders</string>
 </resources>
