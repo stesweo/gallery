@@ -159,6 +159,7 @@ fun MediaScreen(
     val overlay = state.settings.overlayUi
     LaunchedEffect(state.selecting) { onSelecting(state.selecting) }
     val gridState = rememberLazyGridState()
+    var lastOpened by rememberSaveable { mutableStateOf<Long?>(null) }
     var barHeight by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
     val scrolled by remember { derivedStateOf { gridState.canScrollBackward } }
@@ -179,7 +180,6 @@ fun MediaScreen(
     val rows = remember(state.items, pinch.columns) { GridRows(state.items.map { it is GridItem.Header }, pinch.columns) }
     val view = LocalView.current
     val tileFocus = remember { FocusRequester() }
-    var lastOpened by rememberSaveable { mutableStateOf<Long?>(null) }
     val firstId = remember(state.items) { state.items.firstNotNullOfOrNull { (it as? GridItem.Item)?.medium?.id } }
     val focusId = (viewedId ?: lastOpened)?.takeIf { id -> state.items.any { (it as? GridItem.Item)?.medium?.id == id } } ?: firstId
     LaunchedEffect(firstId != null) {
@@ -234,6 +234,7 @@ fun MediaScreen(
         val shown = layout.visibleItemsInfo.any {
             it.index == index && it.offset.y >= layout.viewportStartOffset && it.offset.y + it.size.height <= layout.viewportEndOffset
         }
+        lastOpened = id
         if (index >= 0 && !shown) gridState.scrollToItem(index, -(layout.viewportEndOffset - layout.viewportStartOffset) / 3)
         onViewedShown()
     }
@@ -600,7 +601,7 @@ internal fun MediaTile(
         }
         if (medium.isFavorite) {
             Icon(
-                GalleryIcons.Heart,
+                GalleryIcons.HeartFilled,
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(5.dp).size(12.dp),
